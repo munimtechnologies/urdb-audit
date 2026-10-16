@@ -45,6 +45,51 @@ def clean():
     }
 
 
+def bulk_clean():
+    """clean() as the bulk download (usurdb.json.gz) writes it."""
+    return {
+        "_id": {"$oid": "bulk111"},
+        "approved": True,
+        "utilityName": "Test Power",
+        "eiaId": 1,
+        "rateName": "R-1",
+        "sector": "Residential",
+        "effectiveDate": {"$date": "2020-01-01T00:00:00Z"},
+        "energyRateStrux": [
+            {"energyRateTiers": [{"max": 500, "unit": "kWh", "rate": 0.10}, {"rate": 0.15}]},
+            {"energyRateTiers": [{"rate": 0.30, "adj": 0.01}]},
+        ],
+        "energyWeekdaySched": sched(0, {(m, 17): 1 for m in range(12)}),
+        "energyWeekendSched": sched(0),
+        "fixedChargeFirstMeter": 10,
+        "fixedChargeUnits": "$/month",
+    }
+
+
+def prairie_land():
+    """The first record of the 2026-10-15 bulk file, which 0.1.0 flagged NO_CHARGES."""
+    return {
+        "_id": {"$oid": "539f6a0aec4f024411ec8aa3"},
+        "approved": True,
+        "demandKeyVals": [{"key": "Interruptible All kW of billing Demand/month", "val": "$7"}],
+        "demandMax": 5000.0,
+        "demandMin": 200.0,
+        "demandRateUnits": "kW",
+        "effectiveDate": {"$date": "2010-01-14T01:00:00Z"},
+        "eiaId": 13799,
+        "energyRateStrux": [{"energyRateTiers": [{"rate": 0.06159, "adj": 0.00144}]}],
+        "energyWeekdaySched": sched(0),
+        "energyWeekendSched": sched(0),
+        "rateName": "MKEC - Interruptible Industrial Service",
+        "sector": "Industrial",
+        "utilityName": "Prairie Land Electric Coop Inc",
+        "demandUnits": "kW",
+        "dgRules": "Net Metering",
+        "fixedChargeFirstMeter": 100.62,
+        "fixedChargeUnits": "$/month",
+    }
+
+
 def codes(rec):
     return [c for c, _ in ua.audit_rate(rec)]
 
@@ -209,6 +254,66 @@ class OtherTests(unittest.TestCase):
         self.assertEqual(codes({"label": "c", "sector": "Lighting"}), [])
 
 
+class BulkFormatTests(unittest.TestCase):
+    """The bulk download's camelCase names and {"...Tiers": [...]} periods."""
+
+    def test_api_form_passes_through(self):
+        self.assertEqual(ua.normalize(clean()), clean())
+
+    def test_normalize_matches_api_form(self):
+        rec = ua.normalize(ua.unwrap(bulk_clean()))
+        api = clean()
+        for field in ("energyratestructure", "energyweekdayschedule", "energyweekendschedule",
+                      "fixedchargefirstmeter", "fixedchargeunits", "utility", "eiaid", "name"):
+            self.assertEqual(rec[field], api[field], field)
+        self.assertEqual(rec["label"], "bulk111")
+        self.assertEqual(ua.to_epoch(rec["startdate"]), JAN_2020)
+        self.assertEqual(ua.audit_rate(rec), [])
+
+    def test_bulk_rate_row(self):
+        r = ua.rate_row(bulk_clean(), OCT_2026)
+        self.assertEqual((r["label"], r["utility"], r["eiaid"], r["name"], r["sector"],
+                          r["startdate"], r["enddate"], r["current"]),
+                         ("bulk111", "Test Power", "1", "R-1", "Residential", "2020-01-01", "", True))
+        self.assertEqual(r["codes"], {})
+
+    def test_bulk_end_date(self):
+        rec = bulk_clean()
+        rec["endDate"] = {"$date": "2021-01-01T00:00:00Z"}
+        r = ua.rate_row(rec, OCT_2026)
+        self.assertEqual((r["enddate"], r["current"]), ("2021-01-01", False))
+        self.assertEqual(r["codes"], {})
+
+    def test_bulk_checks_run(self):
+        rec = bulk_clean()
+        rec["energyWeekdaySched"] = sched(0, {(0, 0): 2, (3, 17): 1})
+        self.assertEqual(dict(ua.rate_row(rec, OCT_2026)["codes"]), {
+            "ENERGY_PERIOD_OUT_OF_RANGE":
+                ["weekday schedule uses period(s) 2; energyratestructure has 2", 1]})
+
+    def test_bulk_period_without_tiers(self):
+        rec = bulk_clean()
+        rec["energyRateStrux"][1] = {"note": "x"}
+        self.assertEqual(list(ua.rate_row(rec, OCT_2026)["codes"]), ["ENERGY_EMPTY_PERIOD"])
+
+    def test_bulk_flat_demand_and_min_charge(self):
+        rec = {"_id": {"$oid": "c"}, "sector": "Commercial",
+               "flatDemandStrux": [{"flatDemandTiers": [{"rate": 5}]},
+                                   {"flatDemandTiers": [{"rate": 8}]}],
+               "flatDemandMonths": [0] * 6 + [1] * 6}
+        self.assertEqual(ua.rate_row(rec, OCT_2026)["codes"], {})
+        rec = {"_id": {"$oid": "d"}, "sector": "Commercial"}
+        self.assertEqual(list(ua.rate_row(rec, OCT_2026)["codes"]), ["NO_CHARGES"])
+        rec["minCharge"] = 15
+        self.assertEqual(ua.rate_row(rec, OCT_2026)["codes"], {})
+
+    def test_prairie_land_has_charges(self):
+        r = ua.rate_row(prairie_land(), OCT_2026)
+        self.assertEqual((r["label"], r["eiaid"], r["startdate"], r["current"]),
+                         ("539f6a0aec4f024411ec8aa3", "13799", "2010-01-14", True))
+        self.assertEqual(r["codes"], {})
+
+
 class LoadAndSummaryTests(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp()
@@ -229,6 +334,21 @@ class LoadAndSummaryTests(unittest.TestCase):
         wrapped = self._write("w.json.gz", json.dumps({"items": [a, b]}))
         for path in (lines, array, wrapped):
             self.assertEqual([r["label"] for r in ua.iter_records(path)], ["aaa111", "bbb222"], path)
+
+    def test_bulk_file_end_to_end(self):
+        # Through the loader (ijson gives Decimals when installed) to the flags.
+        path = self._write("usurdb.json.gz", json.dumps([prairie_land(), bulk_clean()]))
+        rows = [ua.rate_row(r, OCT_2026) for r in ua.iter_records(path)]
+        self.assertEqual([r["label"] for r in rows], ["539f6a0aec4f024411ec8aa3", "bulk111"])
+        self.assertEqual([r["codes"] for r in rows], [{}, {}])
+
+    def test_schema_profile_nested_keys(self):
+        path = self._write("p.json.gz", json.dumps([bulk_clean()]))
+        prof = ua.schema_profile(path)
+        self.assertEqual(prof["nested_keys"], {
+            "energyRateStrux[]": {"energyRateTiers": 2},
+            "energyRateStrux[].energyRateTiers[]": {"adj": 1, "max": 1, "rate": 3, "unit": 1},
+        })
 
     def test_find_input_takes_largest_json(self):
         self._write("small.json.gz", "[]")

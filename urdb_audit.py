@@ -21,6 +21,12 @@ URDB API documentation states:
           charge above $500/month, a tier with no rate, a defined period no
           hour uses, flat-demand periods with no months, or no charge at all.
 
+The bulk download names its fields differently from the API (energyRateStrux,
+energyWeekdaySched, effectiveDate, utilityName, ...) and wraps each period's
+tiers in an object ({"energyRateTiers": [...]}). normalize() maps a bulk record
+to the API's names and shapes before any check runs; 0.1.0 did not, so it read
+no charges at all from the bulk file.
+
 A flag is a reason to look, not a verdict: utilities do publish odd tariffs,
 and the review thresholds are judgement calls stated here so anyone can move
 them. Standard library only (ijson is used for the bulk file when present).
@@ -28,7 +34,7 @@ them. Standard library only (ijson is used for the bulk file when present).
     python urdb_audit.py --data-dir=/data --out-dir=/out
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 import argparse
 import collections
@@ -69,6 +75,29 @@ PRICE_LIMITS = {
 }
 
 BILLED_SECTORS = ("Residential", "Commercial", "Industrial")
+
+# Bulk-download field -> API field. Fields not listed keep their name.
+BULK_FIELDS = {
+    "_id": "label",
+    "utilityName": "utility",
+    "eiaId": "eiaid",
+    "rateName": "name",
+    "effectiveDate": "startdate",
+    "endDate": "enddate",
+    "energyRateStrux": "energyratestructure",
+    "energyWeekdaySched": "energyweekdayschedule",
+    "energyWeekendSched": "energyweekendschedule",
+    "demandRateStrux": "demandratestructure",
+    "demandWeekdaySched": "demandweekdayschedule",
+    "demandWeekendSched": "demandweekendschedule",
+    "flatDemandStrux": "flatdemandstructure",
+    "flatDemandMonths": "flatdemandmonths",
+    "fixedChargeFirstMeter": "fixedchargefirstmeter",
+    "fixedChargeUnits": "fixedchargeunits",
+    "minCharge": "mincharge",
+}
+STRUCTURE_FIELDS = ("energyratestructure", "demandratestructure", "flatdemandstructure")
+BULK_STRUCTURES = ("energyRateStrux", "demandRateStrux", "flatDemandStrux", "coincidentRateStrux")
 
 
 def severity(code):
@@ -111,6 +140,41 @@ def as_json(v):
             except ValueError:
                 return v
     return v
+
+
+def bulk_periods(v):
+    """API-shaped periods (lists of tiers) from bulk {"...Tiers": [...]} objects.
+
+    A period object with no list under a key ending in "Tiers" becomes an empty
+    period; anything that is not a list passes through for read_structure to judge.
+    """
+    v = as_json(v)
+    if not isinstance(v, list):
+        return v
+    out = []
+    for p in v:
+        if isinstance(p, dict):
+            tiers = [x for k, x in p.items() if k.lower().endswith("tiers") and isinstance(x, list)]
+            p = tiers[0] if tiers else []
+        out.append(p)
+    return out
+
+
+def normalize(rec):
+    """A rate record with the API's field names and period shapes.
+
+    Records already in API form pass through unchanged. When a record holds both
+    names for one field, the first one met wins.
+    """
+    out = {}
+    for k, v in rec.items():
+        name = BULK_FIELDS.get(k, k)
+        if name in out:
+            continue
+        if name in STRUCTURE_FIELDS and k != name:
+            v = bulk_periods(v)
+        out[name] = v
+    return out
 
 
 def number(v):
@@ -309,7 +373,7 @@ def monthly_fixed_charge(rec):
 
 
 def audit_rate(rec):
-    """All (code, detail) flags for one URDB rate record."""
+    """All (code, detail) flags for one URDB rate record (API field names)."""
     out = []
     out += scheduled_checks(rec, "ENERGY", "energyratestructure",
                             "energyweekdayschedule", "energyweekendschedule")
@@ -326,8 +390,7 @@ def audit_rate(rec):
     elif fixed is not None and sector == "Residential" and fixed > RES_FIXED_MONTHLY_MAX:
         out.append(("FIXED_CHARGE_HIGH_RESIDENTIAL", "fixed charge %.2f $/month" % fixed))
     if sector in BILLED_SECTORS:
-        charged = any(read_structure(rec.get(f)) for f in
-                      ("energyratestructure", "demandratestructure", "flatdemandstructure"))
+        charged = any(read_structure(rec.get(f)) for f in STRUCTURE_FIELDS)
         if not charged and not fixed and not number(rec.get("mincharge")):
             out.append(("NO_CHARGES", "no energy, demand, fixed or minimum charge"))
     return out
@@ -408,7 +471,7 @@ def find_input(data_dir):
 
 def rate_row(rec, as_of):
     """The fields the summary keeps for one rate, plus its flags."""
-    rec = {k: unwrap(v) for k, v in rec.items()}
+    rec = normalize({k: unwrap(v) for k, v in rec.items()})
     try:
         flags = audit_rate(rec)
     except Exception as exc:  # one odd record must not stop the census
@@ -417,11 +480,14 @@ def rate_row(rec, as_of):
     for code, detail in flags:
         codes.setdefault(code, [detail, 0])[1] += 1
     end = to_epoch(rec.get("enddate"))
-    label = rec.get("label") or rec.get("_id") or ""
+    label = rec.get("label") or ""
+    eiaid = rec.get("eiaid")
+    if isinstance(eiaid, float) and eiaid.is_integer():
+        eiaid = int(eiaid)
     return {
         "label": str(label),
         "utility": str(rec.get("utility") or ""),
-        "eiaid": "" if rec.get("eiaid") is None else str(rec.get("eiaid")),
+        "eiaid": "" if eiaid is None else str(eiaid),
         "name": str(rec.get("name") or ""),
         "sector": str(rec.get("sector") or "(none)"),
         "startdate": iso_date(to_epoch(rec.get("startdate"))),
@@ -536,17 +602,31 @@ def write_flags_csv(rows, path):
 
 
 def schema_profile(path, limit=5000):
+    """Top-level keys and types, plus the keys inside bulk rate structures."""
     keys, types = collections.Counter(), collections.defaultdict(collections.Counter)
+    nested = collections.defaultdict(collections.Counter)
     n = 0
     for rec in iter_records(path):
         n += 1
         for k, v in rec.items():
             keys[k] += 1
             types[k][type(v).__name__] += 1
+        for k in BULK_STRUCTURES:
+            periods = rec.get(k)
+            for p in periods if isinstance(periods, list) else ():
+                if not isinstance(p, dict):
+                    nested[k + "[]"]["(%s)" % type(p).__name__] += 1
+                    continue
+                for pk, pv in p.items():
+                    nested[k + "[]"][pk] += 1
+                    for t in pv if isinstance(pv, list) else ():
+                        for tk in (t if isinstance(t, dict) else ()):
+                            nested["%s[].%s[]" % (k, pk)][tk] += 1
         if n >= limit:
             break
     return {"records_profiled": n, "keys": dict(keys.most_common()),
-            "types": {k: dict(v) for k, v in sorted(types.items())}}
+            "types": {k: dict(v) for k, v in sorted(types.items())},
+            "nested_keys": {k: dict(sorted(v.items())) for k, v in sorted(nested.items())}}
 
 
 def main(argv=None):

@@ -1,0 +1,1376 @@
+{
+ "tool": "urdb-audit 0.1.1",
+ "source": "https://apps.openei.org/USURDB/download/usurdb.json.gz",
+ "as_of": "2026-10-15",
+ "n_records": 63298,
+ "n_current": 32339,
+ "sectors": {
+  "(none)": {
+   "all": 21,
+   "current": 13
+  },
+  "Commercial": {
+   "all": 30693,
+   "current": 14227
+  },
+  "Industrial": {
+   "all": 11497,
+   "current": 5325
+  },
+  "Lighting": {
+   "all": 6380,
+   "current": 6107
+  },
+  "Residential": {
+   "all": 14707,
+   "current": 6667
+  }
+ },
+ "records_with_error": {
+  "all": 1726,
+  "current": 161
+ },
+ "records_with_review": {
+  "all": 1367,
+  "current": 560
+ },
+ "codes": {
+  "DATES_END_BEFORE_START": {
+   "severity": "error",
+   "all": 1197,
+   "current": 0,
+   "current_by_sector": {},
+   "examples": [
+    {
+     "label": "539f6a33ec4f024411ec8c4d",
+     "utility": "City of Riverside, California (Utility Company)",
+     "name": "Large General and Industrial Service",
+     "sector": "Commercial",
+     "current": false,
+     "detail": "end 2013-03-25 before start 2013-03-26",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6a33ec4f024411ec8c4d"
+    },
+    {
+     "label": "539f6a34ec4f024411ec8c7b",
+     "utility": "City of Marshall, Michigan (Utility Company)",
+     "name": "Commercial/Industrial Secondary Service B",
+     "sector": "Commercial",
+     "current": false,
+     "detail": "end 2012-08-19 before start 2012-08-20",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6a34ec4f024411ec8c7b"
+    },
+    {
+     "label": "539f6a55ec4f024411ec8e27",
+     "utility": "Kenergy Corp",
+     "name": "Schedule 35 - Large Industrial Customers Served Under Special Contract (Dedicated Delivery Points) - (Class C)",
+     "sector": "Industrial",
+     "current": false,
+     "detail": "end 2014-01-31 before start 2014-02-01",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6a55ec4f024411ec8e27"
+    },
+    {
+     "label": "539f6a9eec4f024411ec921f",
+     "utility": "Orlando Utilities Comm",
+     "name": "Wireless Internet Electric Service",
+     "sector": "Commercial",
+     "current": false,
+     "detail": "end 2012-09-29 before start 2012-10-01",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6a9eec4f024411ec921f"
+    },
+    {
+     "label": "539f6adbec4f024411ec952b",
+     "utility": "Southern Pine Elec Power Assn",
+     "name": "Commercial/Industrial Coincident Peak",
+     "sector": "Commercial",
+     "current": false,
+     "detail": "end 2011-12-31 before start 2012-01-01",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6adbec4f024411ec952b"
+    }
+   ]
+  },
+  "ENERGY_TIER_UNREACHABLE": {
+   "severity": "error",
+   "all": 305,
+   "current": 88,
+   "current_by_sector": {
+    "Commercial": 52,
+    "Industrial": 24,
+    "Residential": 12
+   },
+   "examples": [
+    {
+     "label": "539f6d4cec4f024411ecb403",
+     "utility": "City of Griffin, Georgia (Utility Company)",
+     "name": "LARGE POWER",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "period 0 tier 0 has no max but 4 tier(s) follow",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6d4cec4f024411ecb403"
+    },
+    {
+     "label": "539f6fbbec4f024411ecd205",
+     "utility": "Umatilla Electric Coop Assn",
+     "name": "Level Three Agricultrual Irrigation Rate - Individual Baseline",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "period 0 tier 0 has no max but 1 tier(s) follow",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6fbbec4f024411ecd205"
+    },
+    {
+     "label": "539f75f8ec4f024411ed1a41",
+     "utility": "Four County Elec Member Corp",
+     "name": "Residential Service - All Electric - Single Phase",
+     "sector": "Residential",
+     "current": true,
+     "detail": "period 1 tier 0 has no max but 2 tier(s) follow",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f75f8ec4f024411ed1a41"
+    },
+    {
+     "label": "539fb62cec4f024bc1dbfd7d",
+     "utility": "City of Griffin, Georgia (Utility Company)",
+     "name": "MEDIUM POWER",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "period 0 tier 0 has no max but 3 tier(s) follow",
+     "url": "https://apps.openei.org/USURDB/rate/view/539fb62cec4f024bc1dbfd7d"
+    },
+    {
+     "label": "539fb6c7ec4f024bc1dc0445",
+     "utility": "Seward County Rrl Pub Pwr Dist",
+     "name": "Urban General Service D28",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "period 0 tier 1 has no max but 1 tier(s) follow",
+     "url": "https://apps.openei.org/USURDB/rate/view/539fb6c7ec4f024bc1dc0445"
+    }
+   ]
+  },
+  "DEMAND_PERIOD_OUT_OF_RANGE": {
+   "severity": "error",
+   "all": 173,
+   "current": 44,
+   "current_by_sector": {
+    "Commercial": 15,
+    "Industrial": 24,
+    "Residential": 5
+   },
+   "examples": [
+    {
+     "label": "539f6aadec4f024411ec930b",
+     "utility": "Alpena Power Co",
+     "name": "Large Power Service (Less Than 13,200 Volts)",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "weekday schedule uses period(s) 1; demandratestructure has 1",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6aadec4f024411ec930b"
+    },
+    {
+     "label": "539f6abbec4f024411ec9367",
+     "utility": "City of Bowling Green, Ohio (Utility Company)",
+     "name": "Large General Service (On Peak/Off Peak Demand Rate)",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "weekday schedule uses period(s) 1; demandratestructure has 1",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6abbec4f024411ec9367"
+    },
+    {
+     "label": "539f6bdcec4f024411eca231",
+     "utility": "Southwest Rural Elec Assn Inc (Texas)",
+     "name": "Irrigation  Year 2",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "weekday schedule uses period(s) 1; demandratestructure has 1",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6bdcec4f024411eca231"
+    },
+    {
+     "label": "539f6c1bec4f024411eca5b1",
+     "utility": "Canadian Valley Elec Coop, Inc",
+     "name": "Large Power-2 ,Secondary  Service",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "weekday schedule uses period(s) 1; demandratestructure has 1",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6c1bec4f024411eca5b1"
+    },
+    {
+     "label": "539f6d1bec4f024411ecb1a3",
+     "utility": "City of Sturgeon Bay, Wisconsin (Utility Company)",
+     "name": "INDUSTRIAL POWER TOU",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "weekday schedule uses period(s) 1; demandratestructure has 1",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6d1bec4f024411ecb1a3"
+    }
+   ]
+  },
+  "ENERGY_TIER_MAX_NOT_INCREASING": {
+   "severity": "error",
+   "all": 22,
+   "current": 12,
+   "current_by_sector": {
+    "Commercial": 9,
+    "Industrial": 1,
+    "Residential": 2
+   },
+   "examples": [
+    {
+     "label": "539f6cd9ec4f024411ecaed7",
+     "utility": "City of Holyoke, Massachusetts (Utility Company)",
+     "name": "GENERAL SERVICE ELECTRIC SCHEDULE (COMMERCIAL)",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "period 0 tier 3 max 200 <= tier 2 max 100000",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6cd9ec4f024411ecaed7"
+    },
+    {
+     "label": "539f74d3ec4f024411ed0c8b",
+     "utility": "Tri-County Elec Member Corp",
+     "name": "Church Demand - Single Phase",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "period 0 tier 3 max 200 <= tier 2 max 200000",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f74d3ec4f024411ed0c8b"
+    },
+    {
+     "label": "539fb58eec4f024bc1dbf611",
+     "utility": "Borough of Grove City, Pennsylvania (Utility Company)",
+     "name": "Residential Electric Heating",
+     "sector": "Residential",
+     "current": true,
+     "detail": "period 0 tier 1 max 150 <= tier 0 max 150",
+     "url": "https://apps.openei.org/USURDB/rate/view/539fb58eec4f024bc1dbf611"
+    },
+    {
+     "label": "539fb836ec4f024bc1dc14cf",
+     "utility": "City of Adel, Georgia (Utility Company)",
+     "name": "Medium Power Service- Commercial",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "period 0 tier 3 max 0 <= tier 2 max 400",
+     "url": "https://apps.openei.org/USURDB/rate/view/539fb836ec4f024bc1dc14cf"
+    },
+    {
+     "label": "539fba8bec4f024bc1dc2f03",
+     "utility": "Town of High Point, North Carolina (Utility Company)",
+     "name": "Industrial Service, New Construction- Time of Use (Rate 43)",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "period 0 tier 2 max 125 <= tier 1 max 90000",
+     "url": "https://apps.openei.org/USURDB/rate/view/539fba8bec4f024bc1dc2f03"
+    }
+   ]
+  },
+  "ENERGY_PERIOD_OUT_OF_RANGE": {
+   "severity": "error",
+   "all": 14,
+   "current": 5,
+   "current_by_sector": {
+    "Commercial": 3,
+    "Industrial": 2
+   },
+   "examples": [
+    {
+     "label": "539f73e5ec4f024411ed023b",
+     "utility": "Hartford Electric",
+     "name": "Cp-2 Large Power Time-of-Day Service",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "weekday schedule uses period(s) 1; energyratestructure has 1",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f73e5ec4f024411ed023b"
+    },
+    {
+     "label": "539fc149ec4f024c27d8a517",
+     "utility": "Surprise Valley Electrification Corp. (Nevada)",
+     "name": "SCHEDULE PA - Agricultural Irrigation Service",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "weekend schedule uses period(s) 1; energyratestructure has 1",
+     "url": "https://apps.openei.org/USURDB/rate/view/539fc149ec4f024c27d8a517"
+    },
+    {
+     "label": "539fc4eeec4f024c27d8cbed",
+     "utility": "Juneau Utility Comm",
+     "name": "Cp-1 TOD Small Power Optional Time-of-Day Service",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "weekday schedule uses period(s) 1; energyratestructure has 1",
+     "url": "https://apps.openei.org/USURDB/rate/view/539fc4eeec4f024c27d8cbed"
+    },
+    {
+     "label": "539fc814ec4f024d2f53e2a4",
+     "utility": "Surprise Valley Electrification Corp.",
+     "name": "SCHEDULE PA - Agricultural Irrigation Service",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "weekend schedule uses period(s) 1; energyratestructure has 1",
+     "url": "https://apps.openei.org/USURDB/rate/view/539fc814ec4f024d2f53e2a4"
+    },
+    {
+     "label": "5612acd55457a33d4635c496",
+     "utility": "City of Lebanon, Missouri (Utility Company)",
+     "name": "SMALL COMMERCIAL ELECTRIC HEAT",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "weekday schedule uses period(s) 1; energyratestructure has 1",
+     "url": "https://apps.openei.org/USURDB/rate/view/5612acd55457a33d4635c496"
+    }
+   ]
+  },
+  "FLATDEMAND_PERIOD_OUT_OF_RANGE": {
+   "severity": "error",
+   "all": 14,
+   "current": 8,
+   "current_by_sector": {
+    "Commercial": 5,
+    "Industrial": 3
+   },
+   "examples": [
+    {
+     "label": "539f6fa8ec4f024411ecd09d",
+     "utility": "Freeborn-Mower Coop Services (Iowa)",
+     "name": "IRRIGATION SERVICE - THREE PHASE METER",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "flatdemandmonths uses period(s) 1; flatdemandstructure has 1",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6fa8ec4f024411ecd09d"
+    },
+    {
+     "label": "539f722eec4f024411eceedf",
+     "utility": "South Plains Electric Coop Inc",
+     "name": "Industrial Large Power Over 50,000 KW",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "flatdemandmonths uses period(s) 1; flatdemandstructure has 1",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f722eec4f024411eceedf"
+    },
+    {
+     "label": "539f74e5ec4f024411ed0da5",
+     "utility": "City of Alliance, Nebraska (Utility Company)",
+     "name": "Irrigation- Three Day Control",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "flatdemandmonths uses period(s) 1; flatdemandstructure has 1",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f74e5ec4f024411ed0da5"
+    },
+    {
+     "label": "539f761cec4f024411ed1ba9",
+     "utility": "Seward County Rrl Pub Pwr Dist",
+     "name": "Industrial Service",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "flatdemandmonths uses period(s) 1; flatdemandstructure has 1",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f761cec4f024411ed1ba9"
+    },
+    {
+     "label": "539fb48cec4f024bc1dbeb09",
+     "utility": "City of Alliance, Nebraska (Utility Company)",
+     "name": "Irrigation- Full Load Control",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "flatdemandmonths uses period(s) 1; flatdemandstructure has 1",
+     "url": "https://apps.openei.org/USURDB/rate/view/539fb48cec4f024bc1dbeb09"
+    }
+   ]
+  },
+  "FLATDEMAND_TIER_UNREACHABLE": {
+   "severity": "error",
+   "all": 6,
+   "current": 2,
+   "current_by_sector": {
+    "Industrial": 1,
+    "Residential": 1
+   },
+   "examples": [
+    {
+     "label": "539f747dec4f024411ed092d",
+     "utility": "Moon Lake Electric Assn Inc",
+     "name": "Large Power Service",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "period 0 tier 0 has no max but 1 tier(s) follow",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f747dec4f024411ed092d"
+    },
+    {
+     "label": "5b5f45fe5457a39779409a7f",
+     "utility": "UNS Electric, Inc",
+     "name": "Residential Service Demand Time of Use",
+     "sector": "Residential",
+     "current": true,
+     "detail": "period 0 tier 0 has no max but 1 tier(s) follow",
+     "url": "https://apps.openei.org/USURDB/rate/view/5b5f45fe5457a39779409a7f"
+    },
+    {
+     "label": "574f5d075457a30e485e629e",
+     "utility": "Consolidated Edison Co-NY Inc",
+     "name": "SC-9 - General Large High Tension Service [Westchester]",
+     "sector": "Commercial",
+     "current": false,
+     "detail": "period 0 tier 0 has no max but 1 tier(s) follow",
+     "url": "https://apps.openei.org/USURDB/rate/view/574f5d075457a30e485e629e"
+    },
+    {
+     "label": "57741abd5457a3e977ff4c7e",
+     "utility": "Duquesne Light Co",
+     "name": "General Service Medium Heating More than 25 kW",
+     "sector": "Commercial",
+     "current": false,
+     "detail": "period 0 tier 0 has no max but 1 tier(s) follow",
+     "url": "https://apps.openei.org/USURDB/rate/view/57741abd5457a3e977ff4c7e"
+    },
+    {
+     "label": "640113c87f760336f90f56ef",
+     "utility": "PacifiCorp (Oregon)",
+     "name": "Schedule 28 - Secondary (51-100kW)",
+     "sector": "Commercial",
+     "current": false,
+     "detail": "period 0 tier 0 has no max but 1 tier(s) follow",
+     "url": "https://apps.openei.org/USURDB/rate/view/640113c87f760336f90f56ef"
+    }
+   ]
+  },
+  "FLATDEMAND_TIER_MAX_NOT_INCREASING": {
+   "severity": "error",
+   "all": 4,
+   "current": 2,
+   "current_by_sector": {
+    "Commercial": 1,
+    "Industrial": 1
+   },
+   "examples": [
+    {
+     "label": "539f6d4cec4f024411ecb435",
+     "utility": "City of Sylvania, Georgia (Utility Company)",
+     "name": "Electric Over 500",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "period 0 tier 1 max 200 <= tier 0 max 200",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6d4cec4f024411ecb435"
+    },
+    {
+     "label": "687f50a13fd671cc400aab00",
+     "utility": "Northern Indiana Pub Serv Co",
+     "name": "Off-Peak Service- Subtransmission and Transmission Service (Rate 626)",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "period 0 tier 2 max 200 <= tier 1 max 700",
+     "url": "https://apps.openei.org/USURDB/rate/view/687f50a13fd671cc400aab00"
+    },
+    {
+     "label": "58d28bf85457a37f1fd557ef",
+     "utility": "Northern Indiana Pub Serv Co",
+     "name": "Off-Peak Service- Subtransmission and Transmission Service (Rate 726)",
+     "sector": "Industrial",
+     "current": false,
+     "detail": "period 0 tier 2 max 200 <= tier 1 max 700",
+     "url": "https://apps.openei.org/USURDB/rate/view/58d28bf85457a37f1fd557ef"
+    },
+    {
+     "label": "6675ef671d5c3afaad0aaf97",
+     "utility": "Northern Indiana Pub Serv Co",
+     "name": "Off-Peak Service- Subtransmission and Transmission Service (Rate 526)",
+     "sector": "Industrial",
+     "current": false,
+     "detail": "period 0 tier 2 max 200 <= tier 1 max 700",
+     "url": "https://apps.openei.org/USURDB/rate/view/6675ef671d5c3afaad0aaf97"
+    }
+   ]
+  },
+  "DEMAND_TIER_UNREACHABLE": {
+   "severity": "error",
+   "all": 3,
+   "current": 0,
+   "current_by_sector": {},
+   "examples": [
+    {
+     "label": "5727d0455457a35c70ade1d3",
+     "utility": "Mississippi Power Co",
+     "name": "Large Power - High Load Factor (LPO-41)",
+     "sector": "Industrial",
+     "current": false,
+     "detail": "period 0 tier 0 has no max but 1 tier(s) follow",
+     "url": "https://apps.openei.org/USURDB/rate/view/5727d0455457a35c70ade1d3"
+    },
+    {
+     "label": "5a593d815457a3371c423a80",
+     "utility": "Arizona Public Service Co",
+     "name": "Residential Service (Pilot Technology Rate)",
+     "sector": "Residential",
+     "current": false,
+     "detail": "period 0 tier 0 has no max but 1 tier(s) follow",
+     "url": "https://apps.openei.org/USURDB/rate/view/5a593d815457a3371c423a80"
+    },
+    {
+     "label": "5caccd925457a31a537780e2",
+     "utility": "Arizona Public Service Co",
+     "name": "Residential Service (Pilot Technology Rate) R-Tech",
+     "sector": "Residential",
+     "current": false,
+     "detail": "period 0 tier 0 has no max but 1 tier(s) follow",
+     "url": "https://apps.openei.org/USURDB/rate/view/5caccd925457a31a537780e2"
+    }
+   ]
+  },
+  "DEMAND_TIER_MAX_NOT_INCREASING": {
+   "severity": "error",
+   "all": 1,
+   "current": 1,
+   "current_by_sector": {
+    "Industrial": 1
+   },
+   "examples": [
+    {
+     "label": "5b7471115457a3e632af0aea",
+     "utility": "City of Johnson City, Tennessee (Utility Company)",
+     "name": "GENERAL POWER RATE - GSA  (Rate 55)",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "period 1 tier 1 max 200 <= tier 0 max 1000",
+     "url": "https://apps.openei.org/USURDB/rate/view/5b7471115457a3e632af0aea"
+    }
+   ]
+  },
+  "ENERGY_TIER_NO_PRICE": {
+   "severity": "review",
+   "all": 377,
+   "current": 178,
+   "current_by_sector": {
+    "Commercial": 99,
+    "Industrial": 28,
+    "Lighting": 36,
+    "Residential": 15
+   },
+   "examples": [
+    {
+     "label": "539f6a34ec4f024411ec8ccd",
+     "utility": "Broad River Electric Coop, Inc",
+     "name": "Rate Code 60,100 Watt",
+     "sector": "Lighting",
+     "current": true,
+     "detail": "period 0 tier 0 has no rate or adj",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6a34ec4f024411ec8ccd"
+    },
+    {
+     "label": "539f6a55ec4f024411ec8e73",
+     "utility": "Piedmont Electric Member Corp",
+     "name": "MEDIUM RENEWABLE GENERATION NET METERING RIDER(MRG-NM)",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "period 0 tier 0 has no rate or adj",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6a55ec4f024411ec8e73"
+    },
+    {
+     "label": "539f6a63ec4f024411ec8f1b",
+     "utility": "French Broad Elec Member Corp",
+     "name": "Commercial Generation: Single Phase",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "period 0 tier 0 has no rate or adj",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6a63ec4f024411ec8f1b"
+    },
+    {
+     "label": "539f6b34ec4f024411ec99ed",
+     "utility": "Wisconsin Power & Light Co",
+     "name": "Parallel Generation (20 kW - 200 kW) Transmission Voltage PgS-1",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "period 0 tier 0 has no rate or adj",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6b34ec4f024411ec99ed"
+    },
+    {
+     "label": "539f6b73ec4f024411ec9d1f",
+     "utility": "City of Newton, North Carolina (Utility Company)",
+     "name": "Electric Renewable Energy Credit Rider - RECR - 1 - Wind and Biomass - Variable",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "period 0 tier 0 has no rate or adj",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6b73ec4f024411ec9d1f"
+    }
+   ]
+  },
+  "ENERGY_PRICE_NEGATIVE": {
+   "severity": "review",
+   "all": 260,
+   "current": 52,
+   "current_by_sector": {
+    "Commercial": 24,
+    "Industrial": 18,
+    "Residential": 10
+   },
+   "examples": [
+    {
+     "label": "539f6d6eec4f024411ecb61d",
+     "utility": "Dakota Valley Elec Coop Inc",
+     "name": "Controlled Water Heaters - Storage Capacity over 80 Gallons with Sub-meter",
+     "sector": "Residential",
+     "current": true,
+     "detail": "period 0 tier 0 price -0.03",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6d6eec4f024411ecb61d"
+    },
+    {
+     "label": "539f6dedec4f024411ecbc17",
+     "utility": "Village of Beach City, Ohio (Utility Company)",
+     "name": "RESIDENTlAL-IN",
+     "sector": "Residential",
+     "current": true,
+     "detail": "period 0 tier 2 price -4.26725",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6dedec4f024411ecbc17"
+    },
+    {
+     "label": "539f6e8dec4f024411ecc37f",
+     "utility": "West River Electric Assn Inc",
+     "name": "Electric Heat- Commercial Submetered Heat Credit",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "period 0 tier 0 price -0.009",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6e8dec4f024411ecc37f"
+    },
+    {
+     "label": "539f71f9ec4f024411ecebdd",
+     "utility": "Lincoln Electric System",
+     "name": "Cogeneration & Small Power Production Purchase",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "period 0 tier 0 price -0.0162",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f71f9ec4f024411ecebdd"
+    },
+    {
+     "label": "539f71faec4f024411ecec7f",
+     "utility": "4-County Electric Power Assn",
+     "name": "Manufacturing Service Rates (5000 kW - 15000 kW)",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "period 1 tier 2 price -0.01137",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f71faec4f024411ecec7f"
+    }
+   ]
+  },
+  "FLATDEMAND_MONTHS_MISSING": {
+   "severity": "review",
+   "all": 195,
+   "current": 0,
+   "current_by_sector": {},
+   "examples": [
+    {
+     "label": "539f6a34ec4f024411ec8cb9",
+     "utility": "City of Frederick, Oklahoma (Utility Company)",
+     "name": "Large Commercial: (Loads between than 25 - 100kw)",
+     "sector": "Commercial",
+     "current": false,
+     "detail": "flatdemandmonths missing",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6a34ec4f024411ec8cb9"
+    },
+    {
+     "label": "539f6a34ec4f024411ec8cd3",
+     "utility": "H-D Electric Coop Inc",
+     "name": "Hamlin Education Electric Heat",
+     "sector": "Industrial",
+     "current": false,
+     "detail": "flatdemandmonths missing",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6a34ec4f024411ec8cd3"
+    },
+    {
+     "label": "539f6a8eec4f024411ec9121",
+     "utility": "Parke County Rural E M C",
+     "name": "LARGE COMMERCIAL RATE (Rate 3,4)",
+     "sector": "Commercial",
+     "current": false,
+     "detail": "flatdemandmonths missing",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6a8eec4f024411ec9121"
+    },
+    {
+     "label": "539f6a8fec4f024411ec9157",
+     "utility": "City of Gallup, New Mexico (Utility Company)",
+     "name": "General Service-Medium (Single Phase Non-residential) Rate",
+     "sector": "Commercial",
+     "current": false,
+     "detail": "flatdemandmonths missing",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6a8fec4f024411ec9157"
+    },
+    {
+     "label": "539f6accec4f024411ec9427",
+     "utility": "Fort Payne Improvement Auth",
+     "name": "Commercial",
+     "sector": "Commercial",
+     "current": false,
+     "detail": "flatdemandmonths missing",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6accec4f024411ec9427"
+    }
+   ]
+  },
+  "ENERGY_PRICE_OVER_1": {
+   "severity": "review",
+   "all": 176,
+   "current": 128,
+   "current_by_sector": {
+    "(none)": 1,
+    "Commercial": 26,
+    "Industrial": 10,
+    "Lighting": 72,
+    "Residential": 19
+   },
+   "examples": [
+    {
+     "label": "539f6a0bec4f024411ec8b17",
+     "utility": "Avista Corp",
+     "name": "Company Owned Street Lighting - DHPS 400 W Pedestal Base",
+     "sector": "Lighting",
+     "current": true,
+     "detail": "period 0 tier 0 price 3.50506",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6a0bec4f024411ec8b17"
+    },
+    {
+     "label": "539f6a9eec4f024411ec9261",
+     "utility": "Avista Corp",
+     "name": "Company Owned Street Lighting - SHPS 250 W Pedestal Base",
+     "sector": "Lighting",
+     "current": true,
+     "detail": "period 0 tier 0 price 1.48281",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6a9eec4f024411ec9261"
+    },
+    {
+     "label": "539f6b16ec4f024411ec9817",
+     "utility": "Avista Corp",
+     "name": "Residential and Farm Area Lighting - R&F AL DSV-100W Post Top",
+     "sector": "Lighting",
+     "current": true,
+     "detail": "period 0 tier 0 price 1.10673",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6b16ec4f024411ec9817"
+    },
+    {
+     "label": "539f6b25ec4f024411ec98c7",
+     "utility": "City of Laurinburg, North Carolina (Utility Company)",
+     "name": "MEDIUM COMMERCIAL - Schedule LA",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "period 0 tier 0 price 5.93388",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6b25ec4f024411ec98c7"
+    },
+    {
+     "label": "539f6b25ec4f024411ec990b",
+     "utility": "Avista Corp",
+     "name": "Company Owned Street Lighting - SHPS 400 W Developer Contributed",
+     "sector": "Lighting",
+     "current": true,
+     "detail": "period 0 tier 0 price 1.33364",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6b25ec4f024411ec990b"
+    }
+   ]
+  },
+  "NO_CHARGES": {
+   "severity": "review",
+   "all": 151,
+   "current": 113,
+   "current_by_sector": {
+    "Commercial": 78,
+    "Industrial": 21,
+    "Residential": 14
+   },
+   "examples": [
+    {
+     "label": "539f6a22ec4f024411ec8b75",
+     "utility": "City of Longmont, Colorado (Utility Company)",
+     "name": "Commercial Contract Rate (CC)",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "no energy, demand, fixed or minimum charge",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6a22ec4f024411ec8b75"
+    },
+    {
+     "label": "539f6acdec4f024411ec94a9",
+     "utility": "Taylor Electric Coop",
+     "name": "Controlled Water Heater Rate",
+     "sector": "Residential",
+     "current": true,
+     "detail": "no energy, demand, fixed or minimum charge",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6acdec4f024411ec94a9"
+    },
+    {
+     "label": "539f6b81ec4f024411ec9d59",
+     "utility": "City of Fosston, Minnesota (Utility Company)",
+     "name": "GENERATOR ELECTRIC (PEAKING)",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "no energy, demand, fixed or minimum charge",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6b81ec4f024411ec9d59"
+    },
+    {
+     "label": "539f6becec4f024411eca2f9",
+     "utility": "Idaho Cnty L&P Coop Assn, Inc",
+     "name": "General Service",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "no energy, demand, fixed or minimum charge",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6becec4f024411eca2f9"
+    },
+    {
+     "label": "539f6becec4f024411eca35f",
+     "utility": "Greer Commission of Public Wks",
+     "name": "Large Commercial Service Rate, Demand less than 30 KW",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "no energy, demand, fixed or minimum charge",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6becec4f024411eca35f"
+    }
+   ]
+  },
+  "FLATDEMAND_PRICE_NEGATIVE": {
+   "severity": "review",
+   "all": 86,
+   "current": 33,
+   "current_by_sector": {
+    "Commercial": 21,
+    "Industrial": 10,
+    "Residential": 2
+   },
+   "examples": [
+    {
+     "label": "539f6bcdec4f024411eca165",
+     "utility": "Progress Energy Florida Inc",
+     "name": "IST-2 Optional Time of Use (Secondary Service)",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "period 0 tier 0 price -1.33",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6bcdec4f024411eca165"
+    },
+    {
+     "label": "539f6bfaec4f024411eca3bf",
+     "utility": "City of Medford, Wisconsin (Utility Company)",
+     "name": "Cp-1 Small Power Service Primary Metering and Transformer Ownership Discount",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "period 0 tier 0 price -0.01",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6bfaec4f024411eca3bf"
+    },
+    {
+     "label": "539f6c58ec4f024411eca831",
+     "utility": "Kiwash Electric Coop, Inc",
+     "name": "STC04 Large Power Service",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "period 0 tier 0 price -1.5",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6c58ec4f024411eca831"
+    },
+    {
+     "label": "539f6c59ec4f024411eca8b5",
+     "utility": "Village of Pardeeville, Wisconsin (Utility Company)",
+     "name": "Cp-1 Small Power Service Primary Metering and Transformer Ownership Discount",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "period 0 tier 0 price -0.15",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6c59ec4f024411eca8b5"
+    },
+    {
+     "label": "539f6d8bec4f024411ecb723",
+     "utility": "Clay Electric Cooperative, Inc",
+     "name": "Rate Schedule - INT-T (Primary Metering Voltage)",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "period 0 tier 0 price -3.31",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6d8bec4f024411ecb723"
+    }
+   ]
+  },
+  "FLATDEMAND_PRICE_OVER_100": {
+   "severity": "review",
+   "all": 44,
+   "current": 19,
+   "current_by_sector": {
+    "Industrial": 17,
+    "Residential": 2
+   },
+   "examples": [
+    {
+     "label": "539fc3c5ec4f024c27d8bfc3",
+     "utility": "Polk County Rural Pub Pwr Dist",
+     "name": "Seasonal/Cabin- CYC1 - Single Phase",
+     "sector": "Residential",
+     "current": true,
+     "detail": "period 0 tier 0 price 102.84",
+     "url": "https://apps.openei.org/USURDB/rate/view/539fc3c5ec4f024c27d8bfc3"
+    },
+    {
+     "label": "539fc3d6ec4f024c27d8c02d",
+     "utility": "Polk County Rural Pub Pwr Dist",
+     "name": "Seasonal/Cabin - CYC1 - Three Phase",
+     "sector": "Residential",
+     "current": true,
+     "detail": "period 0 tier 0 price 258.58",
+     "url": "https://apps.openei.org/USURDB/rate/view/539fc3d6ec4f024c27d8c02d"
+    },
+    {
+     "label": "53dbb7075257a3b319d75c96",
+     "utility": "Southwestern Public Service Co (Texas)",
+     "name": "Metal Melting Service (Secondary)",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "period 0 tier 0 price 1760",
+     "url": "https://apps.openei.org/USURDB/rate/view/53dbb7075257a3b319d75c96"
+    },
+    {
+     "label": "62e193e64ae16462f52d716a",
+     "utility": "City of Columbia, Missouri (Utility Company)",
+     "name": "Large General Electric Service Rate",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "period 0 tier 0 price 369.04",
+     "url": "https://apps.openei.org/USURDB/rate/view/62e193e64ae16462f52d716a"
+    },
+    {
+     "label": "62e194bcc06ea362e736ed05",
+     "utility": "City of Columbia, Missouri (Utility Company)",
+     "name": "Industrial Electric Service Rate",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "period 0 tier 0 price 16705.9",
+     "url": "https://apps.openei.org/USURDB/rate/view/62e194bcc06ea362e736ed05"
+    }
+   ]
+  },
+  "FLATDEMAND_TIER_NO_PRICE": {
+   "severity": "review",
+   "all": 24,
+   "current": 12,
+   "current_by_sector": {
+    "Commercial": 7,
+    "Industrial": 3,
+    "Residential": 2
+   },
+   "examples": [
+    {
+     "label": "539f6f22ec4f024411eccaeb",
+     "utility": "Town of High Point, North Carolina (Utility Company)",
+     "name": "General Service- New Construction (Rate 41)",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "period 0 tier 0 has no rate or adj",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6f22ec4f024411eccaeb"
+    },
+    {
+     "label": "539fb774ec4f024bc1dc0c55",
+     "utility": "Entergy New Orleans Inc",
+     "name": "Large Interruptible Service (LIS-11)",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "period 0 tier 0 has no rate or adj",
+     "url": "https://apps.openei.org/USURDB/rate/view/539fb774ec4f024bc1dc0c55"
+    },
+    {
+     "label": "539fba8bec4f024bc1dc2f03",
+     "utility": "Town of High Point, North Carolina (Utility Company)",
+     "name": "Industrial Service, New Construction- Time of Use (Rate 43)",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "period 0 tier 0 has no rate or adj",
+     "url": "https://apps.openei.org/USURDB/rate/view/539fba8bec4f024bc1dc2f03"
+    },
+    {
+     "label": "54b680685357a3ce0d3893df",
+     "utility": "City of Kinston, North Carolina (Utility Company)",
+     "name": "Medium General Service Commercial (E14) - Single Phase",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "period 0 tier 0 has no rate or adj",
+     "url": "https://apps.openei.org/USURDB/rate/view/54b680685357a3ce0d3893df"
+    },
+    {
+     "label": "58f917815457a36a04156660",
+     "utility": "Entergy Gulf States Louisiana LLC",
+     "name": "High Load Factor Service - 69KV (HLFS-G)",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "period 0 tier 0 has no rate or adj",
+     "url": "https://apps.openei.org/USURDB/rate/view/58f917815457a36a04156660"
+    }
+   ]
+  },
+  "DEMAND_PRICE_NEGATIVE": {
+   "severity": "review",
+   "all": 22,
+   "current": 9,
+   "current_by_sector": {
+    "Commercial": 5,
+    "Industrial": 4
+   },
+   "examples": [
+    {
+     "label": "539f712bec4f024411ece339",
+     "utility": "Clay Electric Cooperative, Inc",
+     "name": "Rate Schedule - INT (Transmission Metering Voltage)",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "period 0 tier 0 price -3.31",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f712bec4f024411ece339"
+    },
+    {
+     "label": "539fb5b0ec4f024bc1dbf7cf",
+     "utility": "Clay Electric Cooperative, Inc",
+     "name": "Rate Schedule - INT-T (Transmission Metering Voltage)",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "period 0 tier 0 price -0.24",
+     "url": "https://apps.openei.org/USURDB/rate/view/539fb5b0ec4f024bc1dbf7cf"
+    },
+    {
+     "label": "539fb61aec4f024bc1dbfc69",
+     "utility": "City of Public Works Comm- Fayetteville, North Carolina (Utility Company)",
+     "name": "Rate Code 187 Large Power Service, Owning Transmission",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "period 1 tier 0 price -0.5",
+     "url": "https://apps.openei.org/USURDB/rate/view/539fb61aec4f024bc1dbfc69"
+    },
+    {
+     "label": "539fb91aec4f024bc1dc1ec9",
+     "utility": "Clay Electric Cooperative, Inc",
+     "name": "Rate Schedule - INT (Secondary Metering Voltage)",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "period 0 tier 0 price -3.31",
+     "url": "https://apps.openei.org/USURDB/rate/view/539fb91aec4f024bc1dc1ec9"
+    },
+    {
+     "label": "5b2d38095457a31002e5d862",
+     "utility": "Otter Tail Power Co",
+     "name": "Large General Service - Time of Day - Secondary (Greater than 1000 kW)",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "period 0 tier 0 price -0.096",
+     "url": "https://apps.openei.org/USURDB/rate/view/5b2d38095457a31002e5d862"
+    }
+   ]
+  },
+  "FIXED_CHARGE_HIGH_RESIDENTIAL": {
+   "severity": "review",
+   "all": 17,
+   "current": 5,
+   "current_by_sector": {
+    "Residential": 5
+   },
+   "examples": [
+    {
+     "label": "539f701dec4f024411ecd63b",
+     "utility": "City of Hickman, Kentucky (Utility Company)",
+     "name": "Seasonal kW/Energy to 15,000 kW- SDE GSB, Class 56",
+     "sector": "Residential",
+     "current": true,
+     "detail": "fixed charge 1500.00 $/month",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f701dec4f024411ecd63b"
+    },
+    {
+     "label": "53dfd6245257a38847bfd38b",
+     "utility": "City of Giltner, Nebraska (Utility Company)",
+     "name": "Rate 1 (Residential)",
+     "sector": "Residential",
+     "current": true,
+     "detail": "fixed charge 534.82 $/month",
+     "url": "https://apps.openei.org/USURDB/rate/view/53dfd6245257a38847bfd38b"
+    },
+    {
+     "label": "6998ceddaa5e5193ff0c8e63",
+     "utility": "Avista Corp",
+     "name": "22 Residential and Farm Large General Service - Secondary",
+     "sector": "Residential",
+     "current": true,
+     "detail": "fixed charge 900.00 $/month",
+     "url": "https://apps.openei.org/USURDB/rate/view/6998ceddaa5e5193ff0c8e63"
+    },
+    {
+     "label": "6998d1513d908a00f40abeed",
+     "utility": "Avista Corp",
+     "name": "22 Residential and Farm Large General Service - Primary",
+     "sector": "Residential",
+     "current": true,
+     "detail": "fixed charge 900.00 $/month",
+     "url": "https://apps.openei.org/USURDB/rate/view/6998d1513d908a00f40abeed"
+    },
+    {
+     "label": "69ef9f6fc69da2aefa0c2f0d",
+     "utility": "Puget Sound Energy Inc",
+     "name": "10 (Residential and Farm Primary General Service)",
+     "sector": "Residential",
+     "current": true,
+     "detail": "fixed charge 605.21 $/month",
+     "url": "https://apps.openei.org/USURDB/rate/view/69ef9f6fc69da2aefa0c2f0d"
+    }
+   ]
+  },
+  "FIXED_CHARGE_NEGATIVE": {
+   "severity": "review",
+   "all": 15,
+   "current": 13,
+   "current_by_sector": {
+    "Commercial": 8,
+    "Residential": 5
+   },
+   "examples": [
+    {
+     "label": "539f6cf9ec4f024411ecb007",
+     "utility": "City of Blue Earth, Minnesota (Utility Company)",
+     "name": "Load Management Credit - Water Heater",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "fixed charge -2 $/month",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6cf9ec4f024411ecb007"
+    },
+    {
+     "label": "539f6d1bec4f024411ecb181",
+     "utility": "Grand Rapids Public Util Comm",
+     "name": "CONTROLLED WATER HEATING (RURAL)",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "fixed charge -5 $/month",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6d1bec4f024411ecb181"
+    },
+    {
+     "label": "539f6d7dec4f024411ecb6dd",
+     "utility": "Thumb Electric Coop of Mich",
+     "name": "CONTROLLED WATER HEATER SERVICE - Opt 1",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "fixed charge -7.5 $/month",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6d7dec4f024411ecb6dd"
+    },
+    {
+     "label": "539f6fa8ec4f024411ecd0c1",
+     "utility": "City of Elbow Lake, Minnesota (Utility Company)",
+     "name": "Controlled Central Air Conditioning",
+     "sector": "Commercial",
+     "current": true,
+     "detail": "fixed charge -1.375 $/month",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6fa8ec4f024411ecd0c1"
+    },
+    {
+     "label": "539f6ffdec4f024411ecd4cf",
+     "utility": "Dakota Valley Elec Coop Inc",
+     "name": "Controlled Water Heaters - Storage Capacity over 80 Gallons with No Sub-meter",
+     "sector": "Residential",
+     "current": true,
+     "detail": "fixed charge -6 $/month",
+     "url": "https://apps.openei.org/USURDB/rate/view/539f6ffdec4f024411ecd4cf"
+    }
+   ]
+  },
+  "DEMAND_TIER_NO_PRICE": {
+   "severity": "review",
+   "all": 7,
+   "current": 1,
+   "current_by_sector": {
+    "Industrial": 1
+   },
+   "examples": [
+    {
+     "label": "68b07b2364ab6d32de0b1f9c",
+     "utility": "Appalachian Power Co (Virginia)",
+     "name": "General Service (Standard) Transmission Voltage",
+     "sector": "Industrial",
+     "current": true,
+     "detail": "period 0 tier 0 has no rate or adj",
+     "url": "https://apps.openei.org/USURDB/rate/view/68b07b2364ab6d32de0b1f9c"
+    },
+    {
+     "label": "5c475e405457a3cb4042792f",
+     "utility": "Appalachian Power Co (West Virginia)",
+     "name": "Schedule GS: General Service (Transmission)",
+     "sector": "Commercial",
+     "current": false,
+     "detail": "period 0 tier 0 has no rate or adj",
+     "url": "https://apps.openei.org/USURDB/rate/view/5c475e405457a3cb4042792f"
+    },
+    {
+     "label": "63dae73f69f03dd81006cbe4",
+     "utility": "Appalachian Power Co (Virginia)",
+     "name": "General Service (Standard) Transmission Voltage",
+     "sector": "Industrial",
+     "current": false,
+     "detail": "period 0 tier 0 has no rate or adj",
+     "url": "https://apps.openei.org/USURDB/rate/view/63dae73f69f03dd81006cbe4"
+    },
+    {
+     "label": "667ae674a92b7efb6602187e",
+     "utility": "Appalachian Power Co (Virginia)",
+     "name": "General Service (Standard) Transmission Voltage",
+     "sector": "Industrial",
+     "current": false,
+     "detail": "period 0 tier 0 has no rate or adj",
+     "url": "https://apps.openei.org/USURDB/rate/view/667ae674a92b7efb6602187e"
+    },
+    {
+     "label": "667c2c782cf639a1870eb1be",
+     "utility": "Appalachian Power Co (West Virginia)",
+     "name": "Schedule GS: General Service (Subtransmission)",
+     "sector": "Commercial",
+     "current": false,
+     "detail": "period 0 tier 0 has no rate or adj",
+     "url": "https://apps.openei.org/USURDB/rate/view/667c2c782cf639a1870eb1be"
+    }
+   ]
+  },
+  "DEMAND_PRICE_OVER_100": {
+   "severity": "review",
+   "all": 4,
+   "current": 2,
+   "current_by_sector": {
+    "Residential": 2
+   },
+   "examples": [
+    {
+     "label": "53bb0833ec4f0222744ff5a0",
+     "utility": "Polk County Rural Pub Pwr Dist",
+     "name": "Residential CYC2/Rev1 - Single Phase",
+     "sector": "Residential",
+     "current": true,
+     "detail": "period 0 tier 8 price 103.08",
+     "url": "https://apps.openei.org/USURDB/rate/view/53bb0833ec4f0222744ff5a0"
+    },
+    {
+     "label": "53bedfaf5257a37b15b4ba01",
+     "utility": "Polk County Rural Pub Pwr Dist",
+     "name": "Residential CYC2/Rev1 - Three Phase",
+     "sector": "Residential",
+     "current": true,
+     "detail": "period 0 tier 10 price 113.8",
+     "url": "https://apps.openei.org/USURDB/rate/view/53bedfaf5257a37b15b4ba01"
+    },
+    {
+     "label": "539fbe46ec4f024c27d884ef",
+     "utility": "PacifiCorp (Oregon)",
+     "name": "Schedule 48-Transmission (Less Than or Equal to 4,000kW)",
+     "sector": "Commercial",
+     "current": false,
+     "detail": "period 1 tier 0 price 142.66",
+     "url": "https://apps.openei.org/USURDB/rate/view/539fbe46ec4f024c27d884ef"
+    },
+    {
+     "label": "53bad15a5257a383130b9a6f",
+     "utility": "Wisconsin Electric Power Co (Michigan)",
+     "name": "General PrimaryTime-Of-USe Rate With Self-Directed Plan-CP1(4,160 to 69,000 volts)",
+     "sector": "Industrial",
+     "current": false,
+     "detail": "period 0 tier 0 price 4231",
+     "url": "https://apps.openei.org/USURDB/rate/view/53bad15a5257a383130b9a6f"
+    }
+   ]
+  }
+ },
+ "top_utilities_current_errors": [
+  {
+   "utility": "Cleveland Electric Illum Co",
+   "eiaid": "3755",
+   "current_records": 18,
+   "current_with_error": 18
+  },
+  {
+   "utility": "City of Sturgeon Bay, Wisconsin (Utility Company)",
+   "eiaid": "18249",
+   "current_records": 30,
+   "current_with_error": 13
+  },
+  {
+   "utility": "Mississippi Power Co",
+   "eiaid": "12686",
+   "current_records": 24,
+   "current_with_error": 12
+  },
+  {
+   "utility": "Canadian Valley Elec Coop, Inc",
+   "eiaid": "2911",
+   "current_records": 11,
+   "current_with_error": 5
+  },
+  {
+   "utility": "Consolidated Edison Co-NY Inc",
+   "eiaid": "4226",
+   "current_records": 128,
+   "current_with_error": 5
+  },
+  {
+   "utility": "Southwest Rural Elec Assn Inc (Texas)",
+   "eiaid": "17681",
+   "current_records": 30,
+   "current_with_error": 5
+  },
+  {
+   "utility": "Georgia Power Co",
+   "eiaid": "7140",
+   "current_records": 27,
+   "current_with_error": 4
+  },
+  {
+   "utility": "Jackson Electric Member Corp",
+   "eiaid": "9601",
+   "current_records": 14,
+   "current_with_error": 4
+  },
+  {
+   "utility": "Pennsylvania Electric Co (New York)",
+   "eiaid": "14711",
+   "current_records": 17,
+   "current_with_error": 4
+  },
+  {
+   "utility": "City of Alliance, Nebraska (Utility Company)",
+   "eiaid": "367",
+   "current_records": 21,
+   "current_with_error": 3
+  },
+  {
+   "utility": "City of Griffin, Georgia (Utility Company)",
+   "eiaid": "7679",
+   "current_records": 22,
+   "current_with_error": 3
+  },
+  {
+   "utility": "Lockhart Power Co",
+   "eiaid": "11118",
+   "current_records": 5,
+   "current_with_error": 3
+  },
+  {
+   "utility": "UNS Electric, Inc",
+   "eiaid": "19728",
+   "current_records": 34,
+   "current_with_error": 3
+  },
+  {
+   "utility": "Umatilla Electric Coop Assn",
+   "eiaid": "19325",
+   "current_records": 36,
+   "current_with_error": 3
+  },
+  {
+   "utility": "Alabama Power Co",
+   "eiaid": "195",
+   "current_records": 38,
+   "current_with_error": 2
+  },
+  {
+   "utility": "Alpena Power Co",
+   "eiaid": "392",
+   "current_records": 24,
+   "current_with_error": 2
+  },
+  {
+   "utility": "Avista Corp",
+   "eiaid": "20169",
+   "current_records": 146,
+   "current_with_error": 2
+  },
+  {
+   "utility": "City of Traverse City, Michigan (Utility Company)",
+   "eiaid": "19125",
+   "current_records": 10,
+   "current_with_error": 2
+  },
+  {
+   "utility": "Duke Energy Carolinas, LLC",
+   "eiaid": "5416",
+   "current_records": 19,
+   "current_with_error": 2
+  },
+  {
+   "utility": "Duke Energy Carolinas, LLC (South Carolina)",
+   "eiaid": "5416",
+   "current_records": 16,
+   "current_with_error": 2
+  }
+ ]
+}

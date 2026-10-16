@@ -1,0 +1,273 @@
+{
+ "keys": {
+  "_id": 5000,
+  "approved": 5000,
+  "basicComments": 381,
+  "coincidentRateStrux": 27,
+  "coincidentRateUnits": 26,
+  "coincidentSched": 27,
+  "demandComments": 290,
+  "demandHist": 83,
+  "demandKeyVals": 81,
+  "demandMax": 510,
+  "demandMin": 547,
+  "demandRatchetPercentage": 42,
+  "demandRateStrux": 416,
+  "demandRateUnits": 4946,
+  "demandReactPwrCharge": 130,
+  "demandUnits": 5000,
+  "demandWeekdaySched": 416,
+  "demandWeekendSched": 416,
+  "demandWindow": 15,
+  "description": 3015,
+  "dgRules": 349,
+  "effectiveDate": 4489,
+  "eiaId": 5000,
+  "endDate": 1674,
+  "enddate": 1,
+  "energyComments": 590,
+  "energyHist": 21,
+  "energyKeyVals": 33,
+  "energyMax": 53,
+  "energyMin": 69,
+  "energyRateStrux": 4087,
+  "energyWeekdaySched": 4087,
+  "energyWeekendSched": 4087,
+  "fixedChargeFirstMeter": 4414,
+  "fixedChargeUnits": 4425,
+  "fixedKeyVals": 96,
+  "flatDemandMonths": 1414,
+  "flatDemandStrux": 1447,
+  "flatDemandUnits": 2927,
+  "is_default": 24,
+  "lookbackMonths": 42,
+  "lookbackPercent": 42,
+  "lookbackRange": 42,
+  "minCharge": 42,
+  "minChargeUnits": 42,
+  "phaseWiring": 1000,
+  "rateName": 5000,
+  "revisions": 5000,
+  "sector": 5000,
+  "serviceMax": 128,
+  "serviceMin": 145,
+  "serviceType": 24,
+  "sourceParent": 1253,
+  "sourceReference": 4969,
+  "supercedes": 510,
+  "utilityName": 5000,
+  "voltageCategory": 553
+ },
+ "nested_keys": {
+  "coincidentRateStrux[]": {
+   "coincidentRateTiers": 37
+  },
+  "coincidentRateStrux[].coincidentRateTiers[]": {
+   "adj": 2,
+   "rate": 36
+  },
+  "demandRateStrux[]": {
+   "demandRateTiers": 794
+  },
+  "demandRateStrux[].demandRateTiers[]": {
+   "adj": 130,
+   "max": 27,
+   "rate": 820
+  },
+  "energyRateStrux[]": {
+   "energyRateTiers": 5744
+  },
+  "energyRateStrux[].energyRateTiers[]": {
+   "adj": 2562,
+   "max": 2880,
+   "rate": 8495,
+   "sell": 433,
+   "unit": 7449
+  },
+  "flatDemandStrux[]": {
+   "flatDemandTiers": 1698
+  },
+  "flatDemandStrux[].flatDemandTiers[]": {
+   "adj": 190,
+   "max": 373,
+   "rate": 2067
+  }
+ },
+ "records_profiled": 5000,
+ "types": {
+  "_id": {
+   "dict": 5000
+  },
+  "approved": {
+   "bool": 5000
+  },
+  "basicComments": {
+   "str": 381
+  },
+  "coincidentRateStrux": {
+   "list": 27
+  },
+  "coincidentRateUnits": {
+   "str": 26
+  },
+  "coincidentSched": {
+   "list": 27
+  },
+  "demandComments": {
+   "str": 290
+  },
+  "demandHist": {
+   "Decimal": 83
+  },
+  "demandKeyVals": {
+   "list": 81
+  },
+  "demandMax": {
+   "Decimal": 510
+  },
+  "demandMin": {
+   "Decimal": 547
+  },
+  "demandRatchetPercentage": {
+   "list": 42
+  },
+  "demandRateStrux": {
+   "list": 416
+  },
+  "demandRateUnits": {
+   "str": 4946
+  },
+  "demandReactPwrCharge": {
+   "Decimal": 130
+  },
+  "demandUnits": {
+   "str": 5000
+  },
+  "demandWeekdaySched": {
+   "list": 416
+  },
+  "demandWeekendSched": {
+   "list": 416
+  },
+  "demandWindow": {
+   "Decimal": 15
+  },
+  "description": {
+   "str": 3015
+  },
+  "dgRules": {
+   "str": 349
+  },
+  "effectiveDate": {
+   "dict": 4489
+  },
+  "eiaId": {
+   "Decimal": 7,
+   "int": 4993
+  },
+  "endDate": {
+   "dict": 1674
+  },
+  "enddate": {
+   "dict": 1
+  },
+  "energyComments": {
+   "str": 590
+  },
+  "energyHist": {
+   "int": 2,
+   "str": 19
+  },
+  "energyKeyVals": {
+   "list": 33
+  },
+  "energyMax": {
+   "Decimal": 53
+  },
+  "energyMin": {
+   "Decimal": 69
+  },
+  "energyRateStrux": {
+   "list": 4087
+  },
+  "energyWeekdaySched": {
+   "list": 4087
+  },
+  "energyWeekendSched": {
+   "list": 4087
+  },
+  "fixedChargeFirstMeter": {
+   "Decimal": 4414
+  },
+  "fixedChargeUnits": {
+   "str": 4425
+  },
+  "fixedKeyVals": {
+   "list": 96
+  },
+  "flatDemandMonths": {
+   "list": 1414
+  },
+  "flatDemandStrux": {
+   "list": 1447
+  },
+  "flatDemandUnits": {
+   "str": 2927
+  },
+  "is_default": {
+   "bool": 24
+  },
+  "lookbackMonths": {
+   "list": 42
+  },
+  "lookbackPercent": {
+   "Decimal": 42
+  },
+  "lookbackRange": {
+   "int": 42
+  },
+  "minCharge": {
+   "Decimal": 42
+  },
+  "minChargeUnits": {
+   "str": 42
+  },
+  "phaseWiring": {
+   "str": 1000
+  },
+  "rateName": {
+   "str": 5000
+  },
+  "revisions": {
+   "list": 5000
+  },
+  "sector": {
+   "str": 5000
+  },
+  "serviceMax": {
+   "Decimal": 128
+  },
+  "serviceMin": {
+   "Decimal": 145
+  },
+  "serviceType": {
+   "str": 24
+  },
+  "sourceParent": {
+   "str": 1253
+  },
+  "sourceReference": {
+   "str": 4969
+  },
+  "supercedes": {
+   "dict": 253,
+   "str": 257
+  },
+  "utilityName": {
+   "str": 5000
+  },
+  "voltageCategory": {
+   "str": 553
+  }
+ }
+}
