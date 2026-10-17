@@ -7,8 +7,8 @@ tariffs that REopt, SAM, dGen and many bill calculators price electricity
 with. A tariff is billed by looking up, for every hour of every month, a
 period index in a 12 x 24 weekday or weekend schedule, then the tiers of that
 period in energyratestructure (and the same for demand charges). This module
-reads the bulk download and checks every approved rate against the rules the
-URDB API documentation states:
+reads the bulk download and checks every rate record in it (approved or not)
+against the rules the URDB API documentation states:
 
   error   the rate cannot be billed as documented: a schedule that is not
           12 x 24 integers, a schedule that points at a period the structure
@@ -34,7 +34,7 @@ them. Standard library only (ijson is used for the bulk file when present).
     python urdb_audit.py --data-dir=/data --out-dir=/out
 """
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 import argparse
 import collections
@@ -557,7 +557,7 @@ def render_markdown(s):
     lines = [
         "# URDB structural audit (%s)" % s["tool"],
         "",
-        "Source: %s, read %s. Records: %d approved rates, %d current (no end date, or one after %s)."
+        "Source: %s, read %s. Records: %d rate records (approved or not), %d current (no end date, or one after %s)."
         % (s["source"] or "URDB bulk download", s["as_of"], n, nc, s["as_of"]),
         "",
         "- Rates with at least one **error** (cannot be billed as documented): %d of %d (%s); current %d of %d (%s)."
