@@ -55,6 +55,15 @@ If the waiting records were approved and the Progress rates carried 3046, the li
 rise from 85.8% to 93.2%. `results/2026-10-16/listed_stale_rates.csv` lists every residential record under the 16
 ids, approved or not, each with its URDB link.
 
+## Review queue (added in 0.3.0)
+
+`pending.py` reads all 4,360 unapproved records in the same bulk file
+([docs/pending.md](pending.md), pre-registered). The queue is mostly old: the median record was last edited about
+7.4 years before the file was read, and only 8.9% take effect in 2025 or later. Counting every waiting record
+would lift the in-scope share with a 2025+ residential rate from 67.9% to at most 72.7% (73.8% with the Progress
+rates under 3046). On the list that is 85.8% to 93.2%, as above; off the list only 7.6% to 8.5%. So the gap off the
+list is mostly rates that were never entered, not rates waiting for review.
+
 ## Merged utilities
 
 URDB keeps some merged utilities' rates under the old number. A successor is applied only if the old number has

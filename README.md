@@ -11,11 +11,13 @@ period index in a 12 x 24 weekday or weekend schedule. That index selects a peri
 the schedule points at a period that doesn't exist, or a tier can never be reached, a
 calculator has to fail or guess.
 
-Two tools:
+Three tools:
 
-- `urdb_audit.py` (0.1.1) checks the structure of every rate in the bulk download.
-- `freshness.py` (0.2.0, new) measures how current URDB's residential rates are, weighted by the
+- `urdb_audit.py` (0.1.2) checks the structure of every rate in the bulk download.
+- `freshness.py` (0.2.0) measures how current URDB's residential rates are, weighted by the
   households each utility serves (EIA-861). See [docs/freshness.md](docs/freshness.md).
+- `pending.py` (0.1.0, new in 0.3.0) counts URDB's unapproved records and how much of the freshness gap they
+  explain. See [docs/pending.md](docs/pending.md).
 
 ## Freshness (bulk file read 2026-10-16, EIA-861 2025)
 
@@ -33,6 +35,21 @@ Full write-up: [docs/freshness.md](docs/freshness.md). Outputs: [results/2026-10
   is from 2013.
 - All 4 consistency checks and all 8 predictions written before the run held. An old effective date is a reason
   to look, not proof that a tariff changed. No utility has been checked against its tariff sheets.
+
+## Review queue (same bulk file)
+
+Full write-up: [docs/pending.md](docs/pending.md); pre-registration: [docs/pending-preregistration.md](docs/pending-preregistration.md).
+
+- **4,360 of 63,298 records (6.9%) have `approved = false`**, 62% of them commercial. The queue is an old backlog:
+  the median record was last edited about 7.4 years before the file was read, 55.8% in 2015-2019, and only 8.9%
+  take effect in 2025 or later.
+- **Approving all of it would close little of the gap.** The in-scope share with a 2025+ residential rate would go
+  from 67.9% to at most 72.7% (73.8% with the Progress rates under 3046). Off OpenEI's list: 7.6% to 8.5%. The gap
+  off the list is mostly rates never entered, not rates waiting for review.
+- **The bulk link says "Download All Approved Rates"**, but the json.gz holds those 4,360 unapproved records. Filter
+  on `approved` if you want approved rates only.
+- All 5 consistency checks passed; 4 of the 8 predictions held. The 4 misses (we expected a recent queue) are
+  written up as misses. Two waiting records were checked against their URDB pages and match the bulk file.
 
 ## Structural audit (bulk file read 2026-10-15)
 
@@ -112,14 +129,15 @@ charge at all.
 ```
 python urdb_audit.py --out-dir=out                 # downloads usurdb.json.gz
 python urdb_audit.py --input=usurdb.json.gz --out-dir=out --as-of=2026-10-15
-python -m unittest -v test_urdb_audit test_freshness
+python -m unittest -v test_urdb_audit test_urdb_audit_wording test_freshness test_pending
 
 pip install ijson openpyxl                         # freshness.py reads the EIA-861 workbooks
 python freshness.py --data-dir=DATA --out-dir=out --as-of=2026-10-16
+python pending.py --data-dir=DATA --utilities=out/utilities.csv --out-dir=pending --as-of=2026-10-16
 ```
 
-`DATA` for `freshness.py` holds `usurdb.json.gz` and EIA's `f8612025.zip`. `listed_utilities.csv` is OpenEI's
-list of annually updated utilities, copied from the wiki on 2026-10-16.
+`DATA` for `freshness.py` and `pending.py` holds `usurdb.json.gz` and EIA's `f8612025.zip`. `listed_utilities.csv`
+is OpenEI's list of annually updated utilities, copied from the wiki on 2026-10-16.
 
 Audit outputs: `audit.md` and `audit.json` (counts per check, for all rates and for current ones,
 by sector, the utilities with the most current rates in error, examples linked to their
@@ -127,7 +145,8 @@ URDB pages), `flags.csv` (one row per rate and check), `schema_profile.json` and
 `raw_head.txt`. `urdb_audit.py` needs only the Python standard library; `ijson` is used for the bulk
 file when it's installed. The 2026-10-15 audit came from a sealed container run
 (python:3.12, ijson 3.3.0; unit tests passed first, then the audit took 34 s). The 2026-10-16 freshness census
-came from the same kind of run (23 unit tests passed, then 31 s).
+came from the same kind of run (23 unit tests passed, then 31 s), and so did the review-queue census (9 unit tests
+passed, then 21 s).
 
 ## Licence
 
