@@ -11,13 +11,38 @@ period index in a 12 x 24 weekday or weekend schedule. That index selects a peri
 the schedule points at a period that doesn't exist, or a tier can never be reached, a
 calculator has to fail or guess.
 
-Three tools:
+Four tools:
 
 - `urdb_audit.py` (0.1.2) checks the structure of every rate in the bulk download.
 - `freshness.py` (0.2.0) measures how current URDB's residential rates are, weighted by the
   households each utility serves (EIA-861). See [docs/freshness.md](docs/freshness.md).
-- `pending.py` (0.1.0, new in 0.3.0) counts URDB's unapproved records and how much of the freshness gap they
+- `pending.py` (0.1.0) counts URDB's unapproved records and how much of the freshness gap they
   explain. See [docs/pending.md](docs/pending.md).
+- `urdb_price.py` (0.2.0, new in 0.4.0) bills each utility's standard residential tariff for its average
+  household and compares the result with what EIA-861 says those households paid. See [docs/price.md](docs/price.md).
+
+## Price (bulk file read 2026-10-16, EIA-861 2025)
+
+Full write-up: [docs/price.md](docs/price.md); pre-registrations: [docs/price-preregistration.md](docs/price-preregistration.md)
+and [docs/price-preregistration-v2.md](docs/price-preregistration-v2.md). Outputs: [results/2026-10-16/price.md](results/2026-10-16/price.md),
+[price.csv](results/2026-10-16/price.csv) (one row per utility, with the URDB label used).
+
+- For 883 core utilities (87% of 99.7 M core households) a standard residential URDB rate could be chosen without
+  looking at any price and billed at the utility's average use. **Customer-weighted median ratio to EIA-861's
+  realised price: 0.98**; 88% of priced households are within 25%.
+- **Current entries reproduce the price; old ones run low.** Rates effective 2025 or later (100 utilities, 61.5 M
+  households): median 1.04, 95% within 25%. Rates from before 2023 (767 utilities, 22.4 M): median 0.81, with 32%
+  of those households at a utility whose tariff bills under three quarters of what they paid.
+- Utilities on OpenEI's annual-update list sit at a median 1.03; those off it at 0.82. Co-ops 0.83, municipals
+  0.89, investor-owned 1.04.
+- **The largest outliers are entry errors, found by hand check.** Elmhurst Mutual (WA) and Tri-County (OK) carry
+  energy prices of 0.503 and 0.728 $/kWh in expert-verified 2014 records; the co-ops' own pages give 0.069 and
+  0.1095 today. Mississippi Power's current record has a fixed charge of 8.34 $/day where the company's R-60
+  schedule says $1.23. Arizona Public Service was priced on a tariff for households under 600 kWh (a limit of the
+  name filter).
+- Rates now move to the utility they serve: Duke Energy Progress (filed under Duke Energy Carolinas' id) is priced
+  at 1.07, and the merged FirstEnergy Pennsylvania companies' rates sit under 66101.
+- All 5 consistency checks and all 8 predictions written before the run held.
 
 ## Freshness (bulk file read 2026-10-16, EIA-861 2025)
 
@@ -129,15 +154,17 @@ charge at all.
 ```
 python urdb_audit.py --out-dir=out                 # downloads usurdb.json.gz
 python urdb_audit.py --input=usurdb.json.gz --out-dir=out --as-of=2026-10-15
-python -m unittest -v test_urdb_audit test_urdb_audit_wording test_freshness test_pending
+python -m unittest -v test_urdb_audit test_urdb_audit_wording test_freshness test_pending test_urdb_price
 
 pip install ijson openpyxl                         # freshness.py reads the EIA-861 workbooks
 python freshness.py --data-dir=DATA --out-dir=out --as-of=2026-10-16
 python pending.py --data-dir=DATA --utilities=out/utilities.csv --out-dir=pending --as-of=2026-10-16
+python urdb_price.py --data-dir=DATA --out-dir=price --as-of=2026-10-16
 ```
 
-`DATA` for `freshness.py` and `pending.py` holds `usurdb.json.gz` and EIA's `f8612025.zip`. `listed_utilities.csv`
-is OpenEI's list of annually updated utilities, copied from the wiki on 2026-10-16.
+`DATA` for `freshness.py`, `pending.py` and `urdb_price.py` holds `usurdb.json.gz` and EIA's `f8612025.zip`.
+`listed_utilities.csv` is OpenEI's list of annually updated utilities, copied from the wiki on 2026-10-16.
+`urdb_price.py` imports `urdb_audit.py` and `freshness.py` from the same folder.
 
 Audit outputs: `audit.md` and `audit.json` (counts per check, for all rates and for current ones,
 by sector, the utilities with the most current rates in error, examples linked to their
@@ -146,7 +173,7 @@ URDB pages), `flags.csv` (one row per rate and check), `schema_profile.json` and
 file when it's installed. The 2026-10-15 audit came from a sealed container run
 (python:3.12, ijson 3.3.0; unit tests passed first, then the audit took 34 s). The 2026-10-16 freshness census
 came from the same kind of run (23 unit tests passed, then 31 s), and so did the review-queue census (9 unit tests
-passed, then 21 s).
+passed, then 21 s) and the price check (32 unit tests passed, then 18 s).
 
 ## Licence
 
