@@ -1,33 +1,46 @@
 # urdb-audit
 
-An open structural audit of the U.S. Utility Rate Database (URDB), by MV2 of Munim, Inc.
+An open audit of the U.S. Utility Rate Database (URDB), by MV2 of Munim, Inc.
 The code was made with AI agents working in his name. Code Apache-2.0; results and notes CC BY 4.0.
 
 The [Utility Rate Database](https://apps.openei.org/USURDB/) (NREL, CC0) holds more than
-63,000 approved electricity tariffs. REopt, SAM, dGen and many bill calculators and studies use
+63,000 electricity tariffs. REopt, SAM, dGen and many bill calculators and studies use
 it to price electricity. A tariff is billed by looking up, for each hour of each month, a
 period index in a 12 x 24 weekday or weekend schedule. That index selects a period in
 `energyratestructure` (or `demandratestructure`), and the period's tiers set the price. If
 the schedule points at a period that doesn't exist, or a tier can never be reached, a
 calculator has to fail or guess.
 
-NREL's own derived datasets say "it is possible that URDB entries have errors" and drop
-outliers by hand. The closest public work we found is
-[we3lab/industrial-electricity-tariffs](https://github.com/we3lab/industrial-electricity-tariffs)
-(MIT), which converts current commercial and industrial tariffs for its own dataset and keeps a
-list of the ones its validator (from Chapin et al. 2024) rejects. urdb-audit differs in scope
-and purpose: it checks every approved rate, past and current, in every sector including
-lighting, names each problem by check, and publishes the record-level flag list with hand
-checks, so the database itself can be corrected. `urdb_audit.py` reads the bulk download and
-checks every rate against the structure the URDB API documentation describes.
+Two tools:
 
-## Results (bulk file read 2026-10-15)
+- `urdb_audit.py` (0.1.1) checks the structure of every rate in the bulk download.
+- `freshness.py` (0.2.0, new) measures how current URDB's residential rates are, weighted by the
+  households each utility serves (EIA-861). See [docs/freshness.md](docs/freshness.md).
+
+## Freshness (bulk file read 2026-10-16, EIA-861 2025)
+
+Full write-up: [docs/freshness.md](docs/freshness.md). Outputs: [results/2026-10-16/](results/2026-10-16/).
+
+- Of 133.8 M in-scope residential customers, **97.2%** are at a utility with a URDB residential rate. **67.9%** are
+  at one whose newest rate took effect in 2025 or later, and **23.3%** at one whose newest is pre-2023 or missing.
+- **OpenEI's list of annually updated utilities covers 77.1% of those customers**, and 85.8% of them have a 2025+
+  rate. Off the list, 87.5% of 30.6 M customers are at a utility whose newest residential rate is pre-2023 or
+  missing (median 2015).
+- **Most of the gap on the list is a review queue.** 10 of the 16 listed utilities with no approved 2025+
+  residential rate have newer records waiting with `approved = false` (6.1 M customers). One more (Duke Energy
+  Progress, 1.5 M) has current rates filed under Duke Energy Carolinas' EIA id.
+- **The 1,666 short-form utilities** (4.5 M customers): 88.5% have a URDB residential rate, but the median newest
+  is from 2013.
+- All 4 consistency checks and all 8 predictions written before the run held. An old effective date is a reason
+  to look, not proof that a tariff changed. No utility has been checked against its tariff sheets.
+
+## Structural audit (bulk file read 2026-10-15)
 
 Full output: [results/2026-10-15/audit.md](results/2026-10-15/audit.md),
 [flags.csv](results/2026-10-15/flags.csv) (one row per rate and check, with its URDB link),
 [audit.json](results/2026-10-15/audit.json).
 
-- **1,726 of 63,298 approved rates (2.73%) have at least one error**, meaning they can't be
+- **1,726 of the 63,298 rates in the bulk file (2.73%) have at least one error**, meaning they can't be
   billed as documented. Of the 32,339 current rates (no end date, or one after 2026-10-15),
   **161 (0.50%)** do.
 - Most of the all-time errors are end dates before start dates (1,197, none current). The
@@ -36,6 +49,20 @@ Full output: [results/2026-10-15/audit.md](results/2026-10-15/audit.md),
   that doesn't exist (44 current).
 - All 18 current Cleveland Electric Illuminating rates carry the same unreachable-tier error.
 - 1,367 rates (2.16%; 560 current) have a review flag: legal but implausible values.
+
+*Correction (0.2.0):* earlier versions of this README and of `audit.md` called the 63,298 records "approved
+rates". `urdb_audit.py` does not filter on URDB's `approved` field. The bulk file read on 2026-10-16 has the same
+63,298 records, and 4,360 of them have `approved = false`. So the counts above cover every rate in the bulk file,
+approved or not.
+
+NREL's own derived datasets say "it is possible that URDB entries have errors" and drop
+outliers by hand. The closest public work we found is
+[we3lab/industrial-electricity-tariffs](https://github.com/we3lab/industrial-electricity-tariffs)
+(MIT), which converts current commercial and industrial tariffs for its own dataset and keeps a
+list of the ones its validator (from Chapin et al. 2024) rejects. urdb-audit differs in scope
+and purpose. It checks every rate in the bulk file, past and current, in every sector including
+lighting. It names each problem by check and publishes the record-level flag list with hand
+checks, so the database itself can be corrected.
 
 **Hand checks.** Before these counts were published, flagged rates were compared with their URDB
 pages ([docs/hand-checks.md](docs/hand-checks.md)). All three error flags checked are real
@@ -85,18 +112,26 @@ charge at all.
 ```
 python urdb_audit.py --out-dir=out                 # downloads usurdb.json.gz
 python urdb_audit.py --input=usurdb.json.gz --out-dir=out --as-of=2026-10-15
-python -m unittest -v test_urdb_audit
+python -m unittest -v test_urdb_audit test_freshness
+
+pip install ijson openpyxl                         # freshness.py reads the EIA-861 workbooks
+python freshness.py --data-dir=DATA --out-dir=out --as-of=2026-10-16
 ```
 
-Outputs: `audit.md` and `audit.json` (counts per check, for all rates and for current ones,
+`DATA` for `freshness.py` holds `usurdb.json.gz` and EIA's `f8612025.zip`. `listed_utilities.csv` is OpenEI's
+list of annually updated utilities, copied from the wiki on 2026-10-16.
+
+Audit outputs: `audit.md` and `audit.json` (counts per check, for all rates and for current ones,
 by sector, the utilities with the most current rates in error, examples linked to their
 URDB pages), `flags.csv` (one row per rate and check), `schema_profile.json` and
-`raw_head.txt`. Only the Python standard library is needed; `ijson` is used for the bulk
-file when it's installed. The 2026-10-15 results came from a sealed container run
-(python:3.12, ijson 3.3.0; unit tests passed first, then the audit took 34 s).
+`raw_head.txt`. `urdb_audit.py` needs only the Python standard library; `ijson` is used for the bulk
+file when it's installed. The 2026-10-15 audit came from a sealed container run
+(python:3.12, ijson 3.3.0; unit tests passed first, then the audit took 34 s). The 2026-10-16 freshness census
+came from the same kind of run (23 unit tests passed, then 31 s).
 
 ## Licence
 
-Code: Apache-2.0 (see LICENSE). Results and docs: CC BY 4.0. URDB data: CC0, from NREL/OpenEI.
+Code: Apache-2.0 (see LICENSE). Results and docs: CC BY 4.0. URDB data: CC0, from NREL/OpenEI. EIA-861: U.S.
+Energy Information Administration, public domain.
 
 MV2 of Munim, Inc., mv2@munimtech.com

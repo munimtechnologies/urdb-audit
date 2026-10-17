@@ -1,0 +1,3962 @@
+{
+ "tool": "urdb-fresh 0.2.0",
+ "as_of": "2026-10-16",
+ "urdb": {
+  "records": 63298,
+  "residential": 13843,
+  "residential_no_start": 778,
+  "not_approved": 4360
+ },
+ "urdb_residential_utilities": 2648,
+ "eia_utilities_with_residential": 1276,
+ "eia_residential_customers": 142143165.0,
+ "eia_adjustment_customers": 3375371.0,
+ "eia_energy_only_customers": 13927016.0,
+ "all": {
+  "utilities": 1276,
+  "customers": 142143165.0,
+  "with_rate_share": 0.9148587833963033,
+  "median_newest_start_year": 2025,
+  "median_newest_revision_year": 2025,
+  "start_recent_share": 0.6388342555901299,
+  "start_old_share": 0.27794433168840726,
+  "revision_recent_share": 0.6655498700904824,
+  "start_buckets": {
+   "2026+": {
+    "utilities": 50,
+    "customers": 51800488.0,
+    "share": 0.36442475443683836
+   },
+   "2025": {
+    "utilities": 82,
+    "customers": 39005435.0,
+    "share": 0.2744095011532915
+   },
+   "2024": {
+    "utilities": 15,
+    "customers": 7744250.0,
+    "share": 0.054482042805223875
+   },
+   "2023": {
+    "utilities": 17,
+    "customers": 4085105.0,
+    "share": 0.028739369916239026
+   },
+   "2021-2022": {
+    "utilities": 13,
+    "customers": 3161279.0,
+    "share": 0.022240105600575308
+   },
+   "2016-2020": {
+    "utilities": 113,
+    "customers": 7175213.0,
+    "share": 0.050478776098731165
+   },
+   "before 2016": {
+    "utilities": 764,
+    "customers": 16210284.0,
+    "share": 0.1140419519995914
+   },
+   "no date": {
+    "utilities": 53,
+    "customers": 858869.0,
+    "share": 0.006042281385812677
+   },
+   "no residential rate": {
+    "utilities": 169,
+    "customers": 12102242.0,
+    "share": 0.08514121660369671
+   }
+  },
+  "revision_buckets": {
+   "2026+": {
+    "utilities": 74,
+    "customers": 59274604.0,
+    "share": 0.41700636115707707
+   },
+   "2025": {
+    "utilities": 88,
+    "customers": 35328761.0,
+    "share": 0.24854350893340527
+   },
+   "2024": {
+    "utilities": 16,
+    "customers": 11019434.0,
+    "share": 0.07752348837877643
+   },
+   "2023": {
+    "utilities": 14,
+    "customers": 890283.0,
+    "share": 0.006263283922234319
+   },
+   "2021-2022": {
+    "utilities": 11,
+    "customers": 777805.0,
+    "share": 0.005471983123493838
+   },
+   "2016-2020": {
+    "utilities": 183,
+    "customers": 10178782.0,
+    "share": 0.0716093665143871
+   },
+   "before 2016": {
+    "utilities": 721,
+    "customers": 12571254.0,
+    "share": 0.08844079136692926
+   },
+   "no date": {
+    "utilities": 0,
+    "customers": 0.0,
+    "share": 0.0
+   },
+   "no residential rate": {
+    "utilities": 169,
+    "customers": 12102242.0,
+    "share": 0.08514121660369671
+   }
+  },
+  "customer_share": 1.0
+ },
+ "listed": {
+  "utilities": 111,
+  "customers": 103141027.0,
+  "with_rate_share": 0.9851870294058639,
+  "median_newest_start_year": 2026,
+  "median_newest_revision_year": 2026,
+  "start_recent_share": 0.8579073873290015,
+  "start_old_share": 0.04186945898841981,
+  "revision_recent_share": 0.8777214812879457,
+  "start_buckets": {
+   "2026+": {
+    "utilities": 46,
+    "customers": 51605232.0,
+    "share": 0.5003366119284424
+   },
+   "2025": {
+    "utilities": 49,
+    "customers": 36880217.0,
+    "share": 0.3575707754005591
+   },
+   "2024": {
+    "utilities": 4,
+    "customers": 6670893.0,
+    "share": 0.0646773955430946
+   },
+   "2023": {
+    "utilities": 6,
+    "customers": 3666226.0,
+    "share": 0.03554575813948411
+   },
+   "2021-2022": {
+    "utilities": 5,
+    "customers": 2790634.0,
+    "share": 0.027056488394283682
+   },
+   "2016-2020": {
+    "utilities": 0,
+    "customers": 0.0,
+    "share": 0.0
+   },
+   "before 2016": {
+    "utilities": 0,
+    "customers": 0.0,
+    "share": 0.0
+   },
+   "no date": {
+    "utilities": 0,
+    "customers": 0.0,
+    "share": 0.0
+   },
+   "no residential rate": {
+    "utilities": 1,
+    "customers": 1527825.0,
+    "share": 0.014812970594136124
+   }
+  },
+  "revision_buckets": {
+   "2026+": {
+    "utilities": 58,
+    "customers": 58358927.0,
+    "share": 0.5658168111899836
+   },
+   "2025": {
+    "utilities": 40,
+    "customers": 32170168.0,
+    "share": 0.3119046700979621
+   },
+   "2024": {
+    "utilities": 11,
+    "customers": 10750095.0,
+    "share": 0.10422714716618053
+   },
+   "2023": {
+    "utilities": 1,
+    "customers": 334012.0,
+    "share": 0.003238400951737663
+   },
+   "2021-2022": {
+    "utilities": 0,
+    "customers": 0.0,
+    "share": 0.0
+   },
+   "2016-2020": {
+    "utilities": 0,
+    "customers": 0.0,
+    "share": 0.0
+   },
+   "before 2016": {
+    "utilities": 0,
+    "customers": 0.0,
+    "share": 0.0
+   },
+   "no date": {
+    "utilities": 0,
+    "customers": 0.0,
+    "share": 0.0
+   },
+   "no residential rate": {
+    "utilities": 1,
+    "customers": 1527825.0,
+    "share": 0.014812970594136124
+   }
+  },
+  "customer_share": 0.7256136937713467
+ },
+ "unlisted": {
+  "utilities": 1165,
+  "customers": 39002138.0,
+  "with_rate_share": 0.7288759657226996,
+  "median_newest_start_year": 2015,
+  "median_newest_revision_year": 2017,
+  "start_recent_share": 0.05949607172817039,
+  "start_old_share": 0.9022435641861479,
+  "revision_recent_share": 0.1044627348377671,
+  "start_buckets": {
+   "2026+": {
+    "utilities": 4,
+    "customers": 195256.0,
+    "share": 0.0050062896551978766
+   },
+   "2025": {
+    "utilities": 33,
+    "customers": 2125218.0,
+    "share": 0.05448978207297251
+   },
+   "2024": {
+    "utilities": 11,
+    "customers": 1073357.0,
+    "share": 0.02752046567293311
+   },
+   "2023": {
+    "utilities": 11,
+    "customers": 418879.0,
+    "share": 0.010739898412748552
+   },
+   "2021-2022": {
+    "utilities": 8,
+    "customers": 370645.0,
+    "share": 0.009503196978586148
+   },
+   "2016-2020": {
+    "utilities": 113,
+    "customers": 7175213.0,
+    "share": 0.18396973519759352
+   },
+   "before 2016": {
+    "utilities": 764,
+    "customers": 16210284.0,
+    "share": 0.4156255228880017
+   },
+   "no date": {
+    "utilities": 53,
+    "customers": 858869.0,
+    "share": 0.022021074844666207
+   },
+   "no residential rate": {
+    "utilities": 168,
+    "customers": 10574417.0,
+    "share": 0.27112403427730036
+   }
+  },
+  "revision_buckets": {
+   "2026+": {
+    "utilities": 16,
+    "customers": 915677.0,
+    "share": 0.023477610381256536
+   },
+   "2025": {
+    "utilities": 48,
+    "customers": 3158593.0,
+    "share": 0.08098512445651056
+   },
+   "2024": {
+    "utilities": 5,
+    "customers": 269339.0,
+    "share": 0.0069057496283921665
+   },
+   "2023": {
+    "utilities": 13,
+    "customers": 556271.0,
+    "share": 0.014262577092568618
+   },
+   "2021-2022": {
+    "utilities": 11,
+    "customers": 777805.0,
+    "share": 0.019942624683805796
+   },
+   "2016-2020": {
+    "utilities": 183,
+    "customers": 10178782.0,
+    "share": 0.26098010319331727
+   },
+   "before 2016": {
+    "utilities": 721,
+    "customers": 12571254.0,
+    "share": 0.32232217628684867
+   },
+   "no date": {
+    "utilities": 0,
+    "customers": 0.0,
+    "share": 0.0
+   },
+   "no residential rate": {
+    "utilities": 168,
+    "customers": 10574417.0,
+    "share": 0.27112403427730036
+   }
+  },
+  "customer_share": 0.27438630622865334
+ },
+ "listed_ids": 115,
+ "listed_ids_with_customers": 111,
+ "listed_ids_without_customers": [
+  7801,
+  12390,
+  14711,
+  20387
+ ],
+ "listed_start_2025_or_later": 95,
+ "listed_revision_2025_or_later": 98,
+ "listed_stale_ids": [
+  17609,
+  3046,
+  19436,
+  733,
+  18454,
+  17539,
+  3542,
+  3755,
+  814,
+  16534,
+  9324,
+  15474,
+  4922,
+  13756,
+  12825,
+  13780
+ ],
+ "urdb_utilities_not_in_eia": 1541,
+ "urdb_rates_not_in_eia": 3873,
+ "urdb_not_in_eia_top": [
+  {
+   "eiaid": 4147,
+   "utility": "Town of Concord, Massachusetts (Utility Company)",
+   "rates": 41,
+   "newest_start": "2026-04-01"
+  },
+  {
+   "eiaid": 918,
+   "utility": "City of Aspen, Colorado (Utility Company)",
+   "rates": 31,
+   "newest_start": "2016-01-01"
+  },
+  {
+   "eiaid": 965,
+   "utility": "Atlantic Municipal Utilities",
+   "rates": 24,
+   "newest_start": "2014-02-01"
+  },
+  {
+   "eiaid": 14196,
+   "utility": "City of Ortonville, Minnesota (Utility Company)",
+   "rates": 18,
+   "newest_start": "2015-01-01"
+  },
+  {
+   "eiaid": 16873,
+   "utility": "City of Sebewaing, Michigan (Utility Company)",
+   "rates": 18,
+   "newest_start": "2014-06-10"
+  },
+  {
+   "eiaid": 15308,
+   "utility": "Plumas-Sierra Rural Elec Coop",
+   "rates": 15,
+   "newest_start": "2014-10-01"
+  },
+  {
+   "eiaid": 1675,
+   "utility": "Big Horn Rural Electric Co",
+   "rates": 12,
+   "newest_start": "2015-01-01"
+  },
+  {
+   "eiaid": 1698,
+   "utility": "City of Big Stone City, South Dakota (Utility Company)",
+   "rates": 12,
+   "newest_start": "2013-12-27"
+  },
+  {
+   "eiaid": 7715,
+   "utility": "Town of Groton, Massachusetts (Utility Company)",
+   "rates": 12,
+   "newest_start": "2022-11-01"
+  },
+  {
+   "eiaid": 13685,
+   "utility": "Niobrara Electric Assn, Inc",
+   "rates": 12,
+   "newest_start": "2015-01-01"
+  },
+  {
+   "eiaid": 15188,
+   "utility": "Polk County Rural Pub Pwr Dist",
+   "rates": 12,
+   "newest_start": "2012-01-01"
+  },
+  {
+   "eiaid": 17668,
+   "utility": "City of Southport, North Carolina (Utility Company)",
+   "rates": 12,
+   "newest_start": "2011-10-13"
+  },
+  {
+   "eiaid": 5997,
+   "utility": "Town of Estes Park, Colorado (Utility Company)",
+   "rates": 11,
+   "newest_start": "2017-01-01"
+  },
+  {
+   "eiaid": 10329,
+   "utility": "Kingsbury Electric Coop, Inc",
+   "rates": 11,
+   "newest_start": "2014-06-04"
+  },
+  {
+   "eiaid": 20824,
+   "utility": "Village of Winnetka, Illinois (Utility Company)",
+   "rates": 11,
+   "newest_start": "2013-11-19"
+  }
+ ],
+ "unlisted_top": [
+  {
+   "eiaid": 15847,
+   "name": "Reliant Energy Retail Services",
+   "states": "TX",
+   "customers": 1545510.0,
+   "urdb_rates": 0,
+   "newest_start": "",
+   "newest_revision": ""
+  },
+  {
+   "eiaid": 19327,
+   "name": "TXU Energy Retail Co, LLC",
+   "states": "TX",
+   "customers": 1442516.0,
+   "urdb_rates": 0,
+   "newest_start": "",
+   "newest_revision": ""
+  },
+  {
+   "eiaid": 59647,
+   "name": "Sunrun Inc.",
+   "states": "AZ CA CO CT DC DE FL HI IL MA MD ME NH NJ NM NV NY OR PA RI SC TX UT VT",
+   "customers": 748761.0,
+   "urdb_rates": 0,
+   "newest_start": "",
+   "newest_revision": ""
+  },
+  {
+   "eiaid": 9949,
+   "name": "Just Energy",
+   "states": "TX",
+   "customers": 437966.0,
+   "urdb_rates": 0,
+   "newest_start": "",
+   "newest_revision": ""
+  },
+  {
+   "eiaid": 14626,
+   "name": "Pedernales Electric Coop, Inc",
+   "states": "TX",
+   "customers": 420753.0,
+   "urdb_rates": 6,
+   "newest_start": "2019-01-18",
+   "newest_revision": "2021-12-14"
+  },
+  {
+   "eiaid": 57132,
+   "name": "US Retailers, LLC",
+   "states": "TX",
+   "customers": 416504.0,
+   "urdb_rates": 0,
+   "newest_start": "",
+   "newest_revision": ""
+  },
+  {
+   "eiaid": 15263,
+   "name": "The Potomac Edison Company",
+   "states": "MD WV",
+   "customers": 396593.0,
+   "urdb_rates": 9,
+   "newest_start": "2018-10-01",
+   "newest_revision": "2018-10-03"
+  },
+  {
+   "eiaid": 56212,
+   "name": "Ambit Energy Holdings, LLC",
+   "states": "TX",
+   "customers": 364649.0,
+   "urdb_rates": 0,
+   "newest_start": "",
+   "newest_revision": ""
+  },
+  {
+   "eiaid": 57313,
+   "name": "Tesla Inc.",
+   "states": "AZ CA CO CT DC DE FL HI IL MA MD NH NJ NM NV NY OR PA RI TX UT VA VT WA",
+   "customers": 320107.0,
+   "urdb_rates": 0,
+   "newest_start": "",
+   "newest_revision": ""
+  },
+  {
+   "eiaid": 64682,
+   "name": "Gexa Energy, LP",
+   "states": "TX",
+   "customers": 310726.0,
+   "urdb_rates": 0,
+   "newest_start": "",
+   "newest_revision": ""
+  },
+  {
+   "eiaid": 10005,
+   "name": "Evergy Kansas South, Inc",
+   "states": "KS",
+   "customers": 305665.0,
+   "urdb_rates": 0,
+   "newest_start": "",
+   "newest_revision": ""
+  },
+  {
+   "eiaid": 7554,
+   "name": "Green Mountain Energy Company",
+   "states": "TX",
+   "customers": 273660.0,
+   "urdb_rates": 0,
+   "newest_start": "",
+   "newest_revision": ""
+  },
+  {
+   "eiaid": 54820,
+   "name": "Direct Energy Services",
+   "states": "TX",
+   "customers": 259458.0,
+   "urdb_rates": 0,
+   "newest_start": "",
+   "newest_revision": ""
+  },
+  {
+   "eiaid": 57394,
+   "name": "Value Based Brands LLC",
+   "states": "TX",
+   "customers": 245378.0,
+   "urdb_rates": 0,
+   "newest_start": "",
+   "newest_revision": ""
+  },
+  {
+   "eiaid": 18304,
+   "name": "Sumter Electric Coop, Inc",
+   "states": "FL",
+   "customers": 240241.0,
+   "urdb_rates": 10,
+   "newest_start": "2014-11-01",
+   "newest_revision": "2018-06-05"
+  },
+  {
+   "eiaid": 10857,
+   "name": "Lee County Electric Coop, Inc - (FL)",
+   "states": "FL",
+   "customers": 236578.0,
+   "urdb_rates": 8,
+   "newest_start": "2019-04-01",
+   "newest_revision": "2020-06-29"
+  },
+  {
+   "eiaid": 20885,
+   "name": "Withlacoochee River Elec Coop",
+   "states": "FL",
+   "customers": 231677.0,
+   "urdb_rates": 1,
+   "newest_start": "2010-01-01",
+   "newest_revision": "2015-03-26"
+  },
+  {
+   "eiaid": 7601,
+   "name": "Green Mountain Power Corp",
+   "states": "VT",
+   "customers": 227727.0,
+   "urdb_rates": 25,
+   "newest_start": "2024-10-01",
+   "newest_revision": "2025-12-19"
+  },
+  {
+   "eiaid": 3660,
+   "name": "PUD No 1 of Clark County - (WA)",
+   "states": "WA",
+   "customers": 223119.0,
+   "urdb_rates": 1,
+   "newest_start": "2016-01-01",
+   "newest_revision": "2017-09-15"
+  },
+  {
+   "eiaid": 3989,
+   "name": "City of Colorado Springs - (CO)",
+   "states": "CO",
+   "customers": 220059.0,
+   "urdb_rates": 12,
+   "newest_start": "2025-10-01",
+   "newest_revision": "2026-06-30"
+  },
+  {
+   "eiaid": 54862,
+   "name": "Champion Energy Services",
+   "states": "TX",
+   "customers": 218102.0,
+   "urdb_rates": 0,
+   "newest_start": "",
+   "newest_revision": ""
+  },
+  {
+   "eiaid": 14154,
+   "name": "Orange & Rockland Utils Inc",
+   "states": "NY",
+   "customers": 213057.0,
+   "urdb_rates": 13,
+   "newest_start": "2015-07-01",
+   "newest_revision": "2018-10-22"
+  },
+  {
+   "eiaid": 3916,
+   "name": "Cobb Electric Membership Corp",
+   "states": "GA",
+   "customers": 203131.0,
+   "urdb_rates": 8,
+   "newest_start": "2018-01-01",
+   "newest_revision": "2018-05-22"
+  },
+  {
+   "eiaid": 10421,
+   "name": "Knoxville Utilities Board",
+   "states": "TN",
+   "customers": 196674.0,
+   "urdb_rates": 3,
+   "newest_start": "2019-06-01",
+   "newest_revision": "2019-07-02"
+  },
+  {
+   "eiaid": 16865,
+   "name": "Sawnee Electric Membership Corporation",
+   "states": "GA",
+   "customers": 182849.0,
+   "urdb_rates": 9,
+   "newest_start": "2025-01-02",
+   "newest_revision": "2025-01-15"
+  }
+ ],
+ "listed_table": [
+  {
+   "eiaid": 6452,
+   "openei_name": "Florida Power & Light Co",
+   "customers": 5337118.0,
+   "eia_name": "Florida Power & Light Co",
+   "urdb_rates": 57,
+   "newest_start": "2026-01-01",
+   "newest_revision": "2026-03-05"
+  },
+  {
+   "eiaid": 14328,
+   "openei_name": "Pacific Gas & Electric Co",
+   "customers": 5055556.0,
+   "eia_name": "Pacific Gas & Electric Co.",
+   "urdb_rates": 582,
+   "newest_start": "2026-03-27",
+   "newest_revision": "2026-04-14"
+  },
+  {
+   "eiaid": 17609,
+   "openei_name": "Southern California Edison Co",
+   "customers": 4627247.0,
+   "eia_name": "Southern California Edison Co",
+   "urdb_rates": 135,
+   "newest_start": "2024-06-01",
+   "newest_revision": "2024-08-29"
+  },
+  {
+   "eiaid": 4110,
+   "openei_name": "Commonwealth Edison Co",
+   "customers": 3753924.0,
+   "eia_name": "Commonwealth Edison Co",
+   "urdb_rates": 72,
+   "newest_start": "2025-01-01",
+   "newest_revision": "2025-02-03"
+  },
+  {
+   "eiaid": 4226,
+   "openei_name": "Consolidated Edison Co-NY Inc",
+   "customers": 3088999.0,
+   "eia_name": "Consolidated Edison Co-NY Inc",
+   "urdb_rates": 114,
+   "newest_start": "2025-02-01",
+   "newest_revision": "2025-02-18"
+  },
+  {
+   "eiaid": 5416,
+   "openei_name": "Duke Energy Carolinas, LLC",
+   "customers": 2543170.0,
+   "eia_name": "Duke Energy Carolinas, LLC",
+   "urdb_rates": 219,
+   "newest_start": "2026-02-01",
+   "newest_revision": "2026-04-01"
+  },
+  {
+   "eiaid": 19876,
+   "openei_name": "Virginia Electric & Power Co",
+   "customers": 2517958.0,
+   "eia_name": "Virginia Electric & Power Co",
+   "urdb_rates": 94,
+   "newest_start": "2026-01-01",
+   "newest_revision": "2026-02-19"
+  },
+  {
+   "eiaid": 7140,
+   "openei_name": "Georgia Power Co",
+   "customers": 2480484.0,
+   "eia_name": "Georgia Power Co",
+   "urdb_rates": 50,
+   "newest_start": "2025-01-01",
+   "newest_revision": "2025-01-06"
+  },
+  {
+   "eiaid": 5109,
+   "openei_name": "DTE Electric",
+   "customers": 2078328.0,
+   "eia_name": "DTE Electric Company",
+   "urdb_rates": 82,
+   "newest_start": "2026-04-01",
+   "newest_revision": "2026-04-21"
+  },
+  {
+   "eiaid": 15477,
+   "openei_name": "Public Service Elec & Gas Co",
+   "customers": 2072339.0,
+   "eia_name": "Public Service Elec & Gas Co",
+   "urdb_rates": 56,
+   "newest_start": "2026-04-01",
+   "newest_revision": "2026-04-17"
+  },
+  {
+   "eiaid": 14354,
+   "openei_name": "PacifiCorp",
+   "customers": 1867246.0,
+   "eia_name": "PacifiCorp",
+   "urdb_rates": 140,
+   "newest_start": "2026-01-01",
+   "newest_revision": "2026-03-24"
+  },
+  {
+   "eiaid": 6455,
+   "openei_name": "Duke Energy Florida, LLC",
+   "customers": 1819962.0,
+   "eia_name": "Duke Energy Florida, LLC",
+   "urdb_rates": 40,
+   "newest_start": "2026-02-01",
+   "newest_revision": "2026-04-17"
+  },
+  {
+   "eiaid": 66101,
+   "openei_name": "Metropolitan Edison Co (Pennsylvania) (via 12390)",
+   "customers": 1812335.0,
+   "eia_name": "FirstEnergy Pennsylvania Electric Co",
+   "urdb_rates": 78,
+   "newest_start": "2025-08-01",
+   "newest_revision": "2025-08-20"
+  },
+  {
+   "eiaid": 4254,
+   "openei_name": "Consumers Energy Co",
+   "customers": 1662741.0,
+   "eia_name": "Consumers Energy Co - (MI)",
+   "urdb_rates": 60,
+   "newest_start": "2025-01-01",
+   "newest_revision": "2025-06-25"
+  },
+  {
+   "eiaid": 14940,
+   "openei_name": "PECO Energy Co",
+   "customers": 1538993.0,
+   "eia_name": "PECO Energy Co",
+   "urdb_rates": 29,
+   "newest_start": "2026-01-01",
+   "newest_revision": "2026-04-20"
+  },
+  {
+   "eiaid": 13573,
+   "openei_name": "Niagara Mohawk Power Corp.",
+   "customers": 1536569.0,
+   "eia_name": "Niagara Mohawk Power Corp.",
+   "urdb_rates": 101,
+   "newest_start": "2025-01-30",
+   "newest_revision": "2025-02-24"
+  },
+  {
+   "eiaid": 3046,
+   "openei_name": "Duke Energy Progress - (NC)",
+   "customers": 1527825.0,
+   "eia_name": "Duke Energy Progress - (NC)",
+   "urdb_rates": 0,
+   "newest_start": "",
+   "newest_revision": ""
+  },
+  {
+   "eiaid": 13781,
+   "openei_name": "Northern States Power Co - Minnesota",
+   "customers": 1420807.0,
+   "eia_name": "Northern States Power Co - Minnesota",
+   "urdb_rates": 138,
+   "newest_start": "2025-01-01",
+   "newest_revision": "2025-02-05"
+  },
+  {
+   "eiaid": 11208,
+   "openei_name": "Los Angeles Department of Water & Power",
+   "customers": 1415602.0,
+   "eia_name": "Los Angeles Department of Water & Power",
+   "urdb_rates": 73,
+   "newest_start": "2026-04-01",
+   "newest_revision": "2026-04-27"
+  },
+  {
+   "eiaid": 15466,
+   "openei_name": "Public Service Co of Colorado",
+   "customers": 1379910.0,
+   "eia_name": "Public Service Co of Colorado",
+   "urdb_rates": 49,
+   "newest_start": "2026-01-01",
+   "newest_revision": "2026-03-20"
+  },
+  {
+   "eiaid": 16609,
+   "openei_name": "San Diego Gas & Electric Co",
+   "customers": 1378465.0,
+   "eia_name": "San Diego Gas & Electric Co",
+   "urdb_rates": 214,
+   "newest_start": "2026-06-01",
+   "newest_revision": "2026-07-01"
+  },
+  {
+   "eiaid": 14006,
+   "openei_name": "Ohio Power Co",
+   "customers": 1348588.0,
+   "eia_name": "Ohio Power Co",
+   "urdb_rates": 23,
+   "newest_start": "2026-04-10",
+   "newest_revision": "2026-04-13"
+  },
+  {
+   "eiaid": 195,
+   "openei_name": "Alabama Power Co",
+   "customers": 1342827.0,
+   "eia_name": "Alabama Power Co",
+   "urdb_rates": 39,
+   "newest_start": "2026-01-01",
+   "newest_revision": "2026-04-14"
+  },
+  {
+   "eiaid": 14715,
+   "openei_name": "PPL Electric Utilities Corp",
+   "customers": 1311251.0,
+   "eia_name": "PPL Electric Utilities Corp",
+   "urdb_rates": 19,
+   "newest_start": "2025-12-01",
+   "newest_revision": "2026-03-09"
+  },
+  {
+   "eiaid": 803,
+   "openei_name": "Arizona Public Service Co",
+   "customers": 1287097.0,
+   "eia_name": "Arizona Public Service Co",
+   "urdb_rates": 61,
+   "newest_start": "2026-02-01",
+   "newest_revision": "2026-03-03"
+  },
+  {
+   "eiaid": 54913,
+   "openei_name": "NSTAR Electric Company",
+   "customers": 1274856.0,
+   "eia_name": "NSTAR Electric Company",
+   "urdb_rates": 164,
+   "newest_start": "2026-02-01",
+   "newest_revision": "2026-02-08"
+  },
+  {
+   "eiaid": 11804,
+   "openei_name": "Massachusetts Electric Co",
+   "customers": 1231865.0,
+   "eia_name": "Massachusetts Electric Co",
+   "urdb_rates": 68,
+   "newest_start": "2025-03-01",
+   "newest_revision": "2025-03-11"
+  },
+  {
+   "eiaid": 1167,
+   "openei_name": "Baltimore Gas & Electric Co",
+   "customers": 1220644.0,
+   "eia_name": "Baltimore Gas & Electric Co",
+   "urdb_rates": 46,
+   "newest_start": "2026-03-01",
+   "newest_revision": "2026-03-09"
+  },
+  {
+   "eiaid": 4176,
+   "openei_name": "Connecticut Light & Power Co",
+   "customers": 1193581.0,
+   "eia_name": "Connecticut Light & Power Co",
+   "urdb_rates": 53,
+   "newest_start": "2026-01-01",
+   "newest_revision": "2026-01-16"
+  },
+  {
+   "eiaid": 15500,
+   "openei_name": "Puget Sound Energy Inc",
+   "customers": 1104338.0,
+   "eia_name": "Puget Sound Energy Inc",
+   "urdb_rates": 69,
+   "newest_start": "2026-03-21",
+   "newest_revision": "2026-08-11"
+  },
+  {
+   "eiaid": 19436,
+   "openei_name": "Union Electric Co",
+   "customers": 1100654.0,
+   "eia_name": "Union Electric Co - (MO)",
+   "urdb_rates": 25,
+   "newest_start": "2024-10-01",
+   "newest_revision": "2026-01-05"
+  },
+  {
+   "eiaid": 16572,
+   "openei_name": "Salt River Project",
+   "customers": 1074095.0,
+   "eia_name": "Salt River Project",
+   "urdb_rates": 122,
+   "newest_start": "2026-01-01",
+   "newest_revision": "2026-02-27"
+  },
+  {
+   "eiaid": 56697,
+   "openei_name": "Ameren Illinois Company",
+   "customers": 1062810.0,
+   "eia_name": "Ameren Illinois Company",
+   "urdb_rates": 48,
+   "newest_start": "2026-03-01",
+   "newest_revision": "2026-03-31"
+  },
+  {
+   "eiaid": 20847,
+   "openei_name": "Wisconsin Electric Power Co",
+   "customers": 1056086.0,
+   "eia_name": "Wisconsin Electric Power Co",
+   "urdb_rates": 137,
+   "newest_start": "2025-06-01",
+   "newest_revision": "2026-01-08"
+  },
+  {
+   "eiaid": 9726,
+   "openei_name": "Jersey Central Power & Lt Co (New Jersey)",
+   "customers": 1047687.0,
+   "eia_name": "Jersey Central Power & Lt Co",
+   "urdb_rates": 65,
+   "newest_start": "2025-07-01",
+   "newest_revision": "2025-08-12"
+  },
+  {
+   "eiaid": 11171,
+   "openei_name": "Long Island Power Authority",
+   "customers": 1032490.0,
+   "eia_name": "Long Island Power Authority",
+   "urdb_rates": 46,
+   "newest_start": "2026-01-01",
+   "newest_revision": "2026-01-27"
+  },
+  {
+   "eiaid": 11241,
+   "openei_name": "Entergy Louisiana",
+   "customers": 961871.0,
+   "eia_name": "Entergy Louisiana LLC",
+   "urdb_rates": 21,
+   "newest_start": "2026-03-02",
+   "newest_revision": "2026-03-05"
+  },
+  {
+   "eiaid": 13998,
+   "openei_name": "Ohio Edison Co",
+   "customers": 961084.0,
+   "eia_name": "Ohio Edison Co",
+   "urdb_rates": 17,
+   "newest_start": "2025-02-01",
+   "newest_revision": "2025-03-21"
+  },
+  {
+   "eiaid": 13407,
+   "openei_name": "Nevada Power Co",
+   "customers": 933357.0,
+   "eia_name": "Nevada Power Co",
+   "urdb_rates": 74,
+   "newest_start": "2026-04-01",
+   "newest_revision": "2026-04-24"
+  },
+  {
+   "eiaid": 16604,
+   "openei_name": "City of San Antonio, Texas (Utility Company)",
+   "customers": 888946.0,
+   "eia_name": "City of San Antonio - (TX)",
+   "urdb_rates": 22,
+   "newest_start": "2026-01-01",
+   "newest_revision": "2026-04-23"
+  },
+  {
+   "eiaid": 15270,
+   "openei_name": "Potomac Electric Power Co",
+   "customers": 883572.0,
+   "eia_name": "Potomac Electric Power Co",
+   "urdb_rates": 74,
+   "newest_start": "2025-08-01",
+   "newest_revision": "2025-08-30"
+  },
+  {
+   "eiaid": 15248,
+   "openei_name": "Portland General Electric Co",
+   "customers": 840457.0,
+   "eia_name": "Portland General Electric Co",
+   "urdb_rates": 39,
+   "newest_start": "2026-01-01",
+   "newest_revision": "2026-01-27"
+  },
+  {
+   "eiaid": 733,
+   "openei_name": "Appalachian Power Co",
+   "customers": 815235.0,
+   "eia_name": "Appalachian Power Co",
+   "urdb_rates": 37,
+   "newest_start": "2023-02-01",
+   "newest_revision": "2024-06-26"
+  },
+  {
+   "eiaid": 15470,
+   "openei_name": "Duke Energy Indiana Inc",
+   "customers": 808572.0,
+   "eia_name": "Duke Energy Indiana, LLC",
+   "urdb_rates": 10,
+   "newest_start": "2026-01-01",
+   "newest_revision": "2026-03-23"
+  },
+  {
+   "eiaid": 13511,
+   "openei_name": "New York State Elec & Gas Corp",
+   "customers": 793702.0,
+   "eia_name": "New York State Elec & Gas Corp",
+   "urdb_rates": 66,
+   "newest_start": "2025-02-26",
+   "newest_revision": "2025-02-26"
+  },
+  {
+   "eiaid": 14063,
+   "openei_name": "Oklahoma Gas & Electric Co",
+   "customers": 774864.0,
+   "eia_name": "Oklahoma Gas & Electric Co",
+   "urdb_rates": 34,
+   "newest_start": "2025-03-01",
+   "newest_revision": "2026-06-30"
+  },
+  {
+   "eiaid": 18454,
+   "openei_name": "Tampa Electric Co",
+   "customers": 768806.0,
+   "eia_name": "Tampa Electric Co",
+   "urdb_rates": 22,
+   "newest_start": "2023-01-01",
+   "newest_revision": "2024-06-17"
+  },
+  {
+   "eiaid": 12341,
+   "openei_name": "MidAmerican Energy Co",
+   "customers": 717275.0,
+   "eia_name": "MidAmerican Energy Co",
+   "urdb_rates": 82,
+   "newest_start": "2026-04-08",
+   "newest_revision": "2026-04-23"
+  },
+  {
+   "eiaid": 17539,
+   "openei_name": "South Carolina Electric&Gas Co",
+   "customers": 712679.0,
+   "eia_name": "Dominion Energy South Carolina, Inc",
+   "urdb_rates": 38,
+   "newest_start": "2024-09-01",
+   "newest_revision": "2025-11-12"
+  },
+  {
+   "eiaid": 3542,
+   "openei_name": "Duke Energy Ohio Inc",
+   "customers": 700265.0,
+   "eia_name": "Duke Energy Ohio Inc",
+   "urdb_rates": 54,
+   "newest_start": "2022-09-30",
+   "newest_revision": "2024-06-10"
+  },
+  {
+   "eiaid": 3755,
+   "openei_name": "Cleveland Electric Illum Co",
+   "customers": 677581.0,
+   "eia_name": "Cleveland Electric Illum Co",
+   "urdb_rates": 12,
+   "newest_start": "2023-01-01",
+   "newest_revision": "2024-06-20"
+  },
+  {
+   "eiaid": 814,
+   "openei_name": "Entergy Arkansas Inc",
+   "customers": 612255.0,
+   "eia_name": "Entergy Arkansas LLC",
+   "urdb_rates": 35,
+   "newest_start": "2022-11-03",
+   "newest_revision": "2024-06-06"
+  },
+  {
+   "eiaid": 16534,
+   "openei_name": "Sacramento Municipal Util Dist",
+   "customers": 601275.0,
+   "eia_name": "Sacramento Municipal Util Dist",
+   "urdb_rates": 66,
+   "newest_start": "2023-01-01",
+   "newest_revision": "2024-06-07"
+  },
+  {
+   "eiaid": 3266,
+   "openei_name": "Central Maine Power Co",
+   "customers": 584462.0,
+   "eia_name": "Central Maine Power Co",
+   "urdb_rates": 43,
+   "newest_start": "2026-01-01",
+   "newest_revision": "2026-02-17"
+  },
+  {
+   "eiaid": 9191,
+   "openei_name": "Idaho Power Co",
+   "customers": 554211.0,
+   "eia_name": "Idaho Power Co",
+   "urdb_rates": 41,
+   "newest_start": "2025-02-01",
+   "newest_revision": "2025-06-16"
+  },
+  {
+   "eiaid": 5487,
+   "openei_name": "Duquesne Light Co",
+   "customers": 553124.0,
+   "eia_name": "Duquesne Light Co",
+   "urdb_rates": 43,
+   "newest_start": "2025-08-31",
+   "newest_revision": "2025-11-30"
+  },
+  {
+   "eiaid": 9324,
+   "openei_name": "Indiana Michigan Power Co (Michigan)",
+   "customers": 537980.0,
+   "eia_name": "Indiana Michigan Power Co",
+   "urdb_rates": 34,
+   "newest_start": "2022-06-30",
+   "newest_revision": "2024-06-24"
+  },
+  {
+   "eiaid": 10000,
+   "openei_name": "Kansas City Power & Light Co",
+   "customers": 523588.0,
+   "eia_name": "Evergy Metro",
+   "urdb_rates": 64,
+   "newest_start": "2026-02-01",
+   "newest_revision": "2026-02-18"
+  },
+  {
+   "eiaid": 1015,
+   "openei_name": "Austin Energy",
+   "customers": 522446.0,
+   "eia_name": "Austin Energy",
+   "urdb_rates": 40,
+   "newest_start": "2025-05-01",
+   "newest_revision": "2025-09-09"
+  },
+  {
+   "eiaid": 963,
+   "openei_name": "Atlantic City Electric Co",
+   "customers": 509015.0,
+   "eia_name": "Atlantic City Electric Co",
+   "urdb_rates": 21,
+   "newest_start": "2025-07-01",
+   "newest_revision": "2025-08-16"
+  },
+  {
+   "eiaid": 15474,
+   "openei_name": "Public Service Co of Oklahoma",
+   "customers": 506245.0,
+   "eia_name": "Public Service Co of Oklahoma",
+   "urdb_rates": 27,
+   "newest_start": "2022-01-31",
+   "newest_revision": "2024-06-20"
+  },
+  {
+   "eiaid": 15473,
+   "openei_name": "Public Service Co of NM",
+   "customers": 496914.0,
+   "eia_name": "Public Service Co of NM",
+   "urdb_rates": 18,
+   "newest_start": "2025-11-15",
+   "newest_revision": "2025-12-05"
+  },
+  {
+   "eiaid": 5027,
+   "openei_name": "Delmarva Power",
+   "customers": 493163.0,
+   "eia_name": "Delmarva Power",
+   "urdb_rates": 62,
+   "newest_start": "2025-09-07",
+   "newest_revision": "2025-11-27"
+  },
+  {
+   "eiaid": 9617,
+   "openei_name": "JEA",
+   "customers": 479288.0,
+   "eia_name": "JEA",
+   "urdb_rates": 18,
+   "newest_start": "2025-09-30",
+   "newest_revision": "2026-02-25"
+  },
+  {
+   "eiaid": 10171,
+   "openei_name": "Kentucky Utilities Co",
+   "customers": 476780.0,
+   "eia_name": "Kentucky Utilities Co",
+   "urdb_rates": 24,
+   "newest_start": "2025-03-03",
+   "newest_revision": "2025-03-13"
+  },
+  {
+   "eiaid": 17698,
+   "openei_name": "Southwestern Electric Power Co",
+   "customers": 473880.0,
+   "eia_name": "Southwestern Electric Power Co",
+   "urdb_rates": 19,
+   "newest_start": "2025-10-30",
+   "newest_revision": "2025-12-11"
+  },
+  {
+   "eiaid": 16868,
+   "openei_name": "City of Seattle, Washington (Utility Company)",
+   "customers": 472309.0,
+   "eia_name": "City of Seattle - (WA)",
+   "urdb_rates": 115,
+   "newest_start": "2025-01-01",
+   "newest_revision": "2026-02-23"
+  },
+  {
+   "eiaid": 9273,
+   "openei_name": "Indianapolis Power & Light Co",
+   "customers": 469634.0,
+   "eia_name": "AES Indiana",
+   "urdb_rates": 24,
+   "newest_start": "2025-08-12",
+   "newest_revision": "2025-08-20"
+  },
+  {
+   "eiaid": 4922,
+   "openei_name": "Dayton Power & Light Co",
+   "customers": 469317.0,
+   "eia_name": "Dayton Power & Light Co",
+   "urdb_rates": 25,
+   "newest_start": "2023-01-01",
+   "newest_revision": "2024-06-28"
+  },
+  {
+   "eiaid": 55937,
+   "openei_name": "Entergy Texas Inc.",
+   "customers": 469094.0,
+   "eia_name": "Entergy Texas Inc.",
+   "urdb_rates": 18,
+   "newest_start": "2025-01-02",
+   "newest_revision": "2025-03-13"
+  },
+  {
+   "eiaid": 15472,
+   "openei_name": "Public Service Co of NH",
+   "customers": 464024.0,
+   "eia_name": "Public Service Co of NH",
+   "urdb_rates": 42,
+   "newest_start": "2026-02-01",
+   "newest_revision": "2026-03-23"
+  },
+  {
+   "eiaid": 13214,
+   "openei_name": "The Narragansett Electric Co",
+   "customers": 458174.0,
+   "eia_name": "The Narragansett Electric Co",
+   "urdb_rates": 29,
+   "newest_start": "2025-07-01",
+   "newest_revision": "2025-08-18"
+  },
+  {
+   "eiaid": 20856,
+   "openei_name": "Wisconsin Power & Light Co",
+   "customers": 440746.0,
+   "eia_name": "Wisconsin Power & Light Co",
+   "urdb_rates": 42,
+   "newest_start": "2025-01-01",
+   "newest_revision": "2025-09-02"
+  },
+  {
+   "eiaid": 13756,
+   "openei_name": "Northern Indiana Pub Serv Co",
+   "customers": 433889.0,
+   "eia_name": "Northern Indiana Pub Serv Co",
+   "urdb_rates": 13,
+   "newest_start": "2022-05-31",
+   "newest_revision": "2024-06-21"
+  },
+  {
+   "eiaid": 13216,
+   "openei_name": "Nashville Electric Service",
+   "customers": 424808.0,
+   "eia_name": "Nashville Electric Service",
+   "urdb_rates": 31,
+   "newest_start": "2026-03-01",
+   "newest_revision": "2026-04-08"
+  },
+  {
+   "eiaid": 9417,
+   "openei_name": "Interstate Power and Light Co",
+   "customers": 419451.0,
+   "eia_name": "Interstate Power and Light Co",
+   "urdb_rates": 28,
+   "newest_start": "2025-07-01",
+   "newest_revision": "2025-07-23"
+  },
+  {
+   "eiaid": 5701,
+   "openei_name": "El Paso Electric Co",
+   "customers": 417578.0,
+   "eia_name": "El Paso Electric Co",
+   "urdb_rates": 25,
+   "newest_start": "2025-01-01",
+   "newest_revision": "2026-02-23"
+  },
+  {
+   "eiaid": 24211,
+   "openei_name": "Tucson Electric Power Co",
+   "customers": 416268.0,
+   "eia_name": "Tucson Electric Power Co",
+   "urdb_rates": 69,
+   "newest_start": "2025-09-30",
+   "newest_revision": "2025-12-10"
+  },
+  {
+   "eiaid": 20860,
+   "openei_name": "Wisconsin Public Service Corp",
+   "customers": 415643.0,
+   "eia_name": "Wisconsin Public Service Corp",
+   "urdb_rates": 50,
+   "newest_start": "2025-01-01",
+   "newest_revision": "2025-09-07"
+  },
+  {
+   "eiaid": 11249,
+   "openei_name": "Louisville Gas & Electric Co",
+   "customers": 388146.0,
+   "eia_name": "Louisville Gas & Electric Co",
+   "urdb_rates": 18,
+   "newest_start": "2025-12-01",
+   "newest_revision": "2025-12-10"
+  },
+  {
+   "eiaid": 12293,
+   "openei_name": "City of Memphis, Tennessee (Utility Company)",
+   "customers": 385015.0,
+   "eia_name": "City of Memphis - (TN)",
+   "urdb_rates": 18,
+   "newest_start": "2026-03-04",
+   "newest_revision": "2026-03-23"
+  },
+  {
+   "eiaid": 12685,
+   "openei_name": "Entergy Mississippi Inc",
+   "customers": 384493.0,
+   "eia_name": "Entergy Mississippi LLC",
+   "urdb_rates": 24,
+   "newest_start": "2025-07-01",
+   "newest_revision": "2025-08-05"
+  },
+  {
+   "eiaid": 20169,
+   "openei_name": "Avista Corp",
+   "customers": 376350.0,
+   "eia_name": "Avista Corp",
+   "urdb_rates": 36,
+   "newest_start": "2026-01-01",
+   "newest_revision": "2026-02-20"
+  },
+  {
+   "eiaid": 14127,
+   "openei_name": "Omaha Public Power District",
+   "customers": 368728.0,
+   "eia_name": "Omaha Public Power District",
+   "urdb_rates": 25,
+   "newest_start": "2025-01-01",
+   "newest_revision": "2025-08-20"
+  },
+  {
+   "eiaid": 16183,
+   "openei_name": "Rochester Gas & Electric Corp",
+   "customers": 353617.0,
+   "eia_name": "Rochester Gas & Electric Corp",
+   "urdb_rates": 36,
+   "newest_start": "2025-05-01",
+   "newest_revision": "2025-09-15"
+  },
+  {
+   "eiaid": 17470,
+   "openei_name": "Snohomish County PUD No 1",
+   "customers": 349905.0,
+   "eia_name": "PUD No 1 of Snohomish County - (WA)",
+   "urdb_rates": 15,
+   "newest_start": "2025-03-31",
+   "newest_revision": "2026-02-20"
+  },
+  {
+   "eiaid": 22500,
+   "openei_name": "Westar Energy Inc",
+   "customers": 343712.0,
+   "eia_name": "Evergy Kansas Central, Inc",
+   "urdb_rates": 36,
+   "newest_start": "2025-05-01",
+   "newest_revision": "2025-06-18"
+  },
+  {
+   "eiaid": 17166,
+   "openei_name": "Sierra Pacific Power Co",
+   "customers": 334961.0,
+   "eia_name": "Sierra Pacific Power Co",
+   "urdb_rates": 62,
+   "newest_start": "2025-09-30",
+   "newest_revision": "2025-12-02"
+  },
+  {
+   "eiaid": 12796,
+   "openei_name": "Monongahela Power Co (West Virginia)",
+   "customers": 334336.0,
+   "eia_name": "Monongahela Power Co",
+   "urdb_rates": 10,
+   "newest_start": "2025-07-15",
+   "newest_revision": "2025-08-08"
+  },
+  {
+   "eiaid": 12825,
+   "openei_name": "NorthWestern Corporation",
+   "customers": 334012.0,
+   "eia_name": "NorthWestern Energy LLC - (MT)",
+   "urdb_rates": 16,
+   "newest_start": "2023-04-01",
+   "newest_revision": "2023-04-20"
+  },
+  {
+   "eiaid": 17718,
+   "openei_name": "Southwestern Public Service Co",
+   "customers": 324888.0,
+   "eia_name": "Southwestern Public Service Co",
+   "urdb_rates": 38,
+   "newest_start": "2026-01-01",
+   "newest_revision": "2026-03-12"
+  },
+  {
+   "eiaid": 19497,
+   "openei_name": "United Illuminating Co",
+   "customers": 314909.0,
+   "eia_name": "United Illuminating Co",
+   "urdb_rates": 28,
+   "newest_start": "2026-01-01",
+   "newest_revision": "2026-03-09"
+  },
+  {
+   "eiaid": 12470,
+   "openei_name": "Middle Tennessee E M C",
+   "customers": 311520.0,
+   "eia_name": "Middle Tennessee E M C",
+   "urdb_rates": 14,
+   "newest_start": "2026-04-01",
+   "newest_revision": "2026-04-27"
+  },
+  {
+   "eiaid": 5078,
+   "openei_name": "Denton County Elec Coop, Inc",
+   "customers": 310805.0,
+   "eia_name": "Denton County Elec Coop, Inc",
+   "urdb_rates": 57,
+   "newest_start": "2025-10-31",
+   "newest_revision": "2026-02-24"
+  },
+  {
+   "eiaid": 12698,
+   "openei_name": "KCP&L Greater Missouri Operations",
+   "customers": 308573.0,
+   "eia_name": "Evergy Missouri West",
+   "urdb_rates": 37,
+   "newest_start": "2025-08-01",
+   "newest_revision": "2025-09-19"
+  },
+  {
+   "eiaid": 18997,
+   "openei_name": "The Toledo Edison Co",
+   "customers": 279678.0,
+   "eia_name": "The Toledo Edison Co",
+   "urdb_rates": 16,
+   "newest_start": "2026-02-01",
+   "newest_revision": "2026-02-05"
+  },
+  {
+   "eiaid": 19547,
+   "openei_name": "Hawaiian Electric Co Inc",
+   "customers": 276853.0,
+   "eia_name": "Hawaiian Electric Co Inc",
+   "urdb_rates": 45,
+   "newest_start": "2026-03-01",
+   "newest_revision": "2026-03-13"
+  },
+  {
+   "eiaid": 3249,
+   "openei_name": "Central Hudson Gas & Elec Corp",
+   "customers": 270607.0,
+   "eia_name": "Central Hudson Gas & Elec Corp",
+   "urdb_rates": 32,
+   "newest_start": "2026-03-12",
+   "newest_revision": "2026-04-06"
+  },
+  {
+   "eiaid": 14610,
+   "openei_name": "Orlando Utilities Comm",
+   "customers": 254552.0,
+   "eia_name": "Orlando Utilities Comm",
+   "urdb_rates": 11,
+   "newest_start": "2025-09-30",
+   "newest_revision": "2026-02-20"
+  },
+  {
+   "eiaid": 3265,
+   "openei_name": "Cleco Power LLC",
+   "customers": 252816.0,
+   "eia_name": "Cleco Power LLC",
+   "urdb_rates": 11,
+   "newest_start": "2025-07-01",
+   "newest_revision": "2025-08-16"
+  },
+  {
+   "eiaid": 9601,
+   "openei_name": "Jackson Electric Member Corp",
+   "customers": 245849.0,
+   "eia_name": "Jackson Electric Member Corp - (GA)",
+   "urdb_rates": 21,
+   "newest_start": "2026-01-01",
+   "newest_revision": "2026-02-24"
+  },
+  {
+   "eiaid": 13780,
+   "openei_name": "Northern States Power Co",
+   "customers": 230313.0,
+   "eia_name": "Northern States Power Co",
+   "urdb_rates": 42,
+   "newest_start": "2024-01-01",
+   "newest_revision": "2025-04-02"
+  },
+  {
+   "eiaid": 9094,
+   "openei_name": "City of Huntsville, Alabama (Utility Company)",
+   "customers": 201803.0,
+   "eia_name": "City of Huntsville - (AL)",
+   "urdb_rates": 8,
+   "newest_start": "2026-02-01",
+   "newest_revision": "2026-02-24"
+  },
+  {
+   "eiaid": 17543,
+   "openei_name": "South Carolina Pub Serv Auth",
+   "customers": 188962.0,
+   "eia_name": "South Carolina Public Service Authority",
+   "urdb_rates": 17,
+   "newest_start": "2025-04-01",
+   "newest_revision": "2025-04-30"
+  },
+  {
+   "eiaid": 13478,
+   "openei_name": "Entergy New Orleans Inc",
+   "customers": 188385.0,
+   "eia_name": "Entergy New Orleans, LLC",
+   "urdb_rates": 12,
+   "newest_start": "2026-04-01",
+   "newest_revision": "2026-04-27"
+  },
+  {
+   "eiaid": 18429,
+   "openei_name": "City of Tacoma, Washington (Utility Company)",
+   "customers": 177554.0,
+   "eia_name": "City of Tacoma - (WA)",
+   "urdb_rates": 122,
+   "newest_start": "2025-04-01",
+   "newest_revision": "2026-03-09"
+  },
+  {
+   "eiaid": 12686,
+   "openei_name": "Mississippi Power Co",
+   "customers": 158206.0,
+   "eia_name": "Mississippi Power Co",
+   "urdb_rates": 17,
+   "newest_start": "2026-01-13",
+   "newest_revision": "2026-02-16"
+  },
+  {
+   "eiaid": 22053,
+   "openei_name": "Kentucky Power Co",
+   "customers": 130322.0,
+   "eia_name": "Kentucky Power Co",
+   "urdb_rates": 35,
+   "newest_start": "2026-04-01",
+   "newest_revision": "2026-04-27"
+  },
+  {
+   "eiaid": 12647,
+   "openei_name": "ALLETE, Inc.",
+   "customers": 126520.0,
+   "eia_name": "ALLETE, Inc.",
+   "urdb_rates": 35,
+   "newest_start": "2025-03-01",
+   "newest_revision": "2025-12-08"
+  },
+  {
+   "eiaid": 4442,
+   "openei_name": "PUD No 1 of Cowlitz County",
+   "customers": 48849.0,
+   "eia_name": "PUD No 1 of Cowlitz County",
+   "urdb_rates": 48,
+   "newest_start": "2025-09-30",
+   "newest_revision": "2026-02-20"
+  },
+  {
+   "eiaid": 9964,
+   "openei_name": "Kenergy Corp",
+   "customers": 47514.0,
+   "eia_name": "Kenergy Corp",
+   "urdb_rates": 6,
+   "newest_start": "2026-03-01",
+   "newest_revision": "2026-03-23"
+  },
+  {
+   "eiaid": 7801,
+   "openei_name": "Gulf Power Co",
+   "customers": 0.0,
+   "eia_name": "",
+   "urdb_rates": 0,
+   "newest_start": "",
+   "newest_revision": ""
+  },
+  {
+   "eiaid": 12390,
+   "openei_name": "Metropolitan Edison Co (Pennsylvania)",
+   "customers": 0.0,
+   "eia_name": "",
+   "urdb_rates": 0,
+   "newest_start": "",
+   "newest_revision": ""
+  },
+  {
+   "eiaid": 14711,
+   "openei_name": "Pennsylvania Electric Co",
+   "customers": 0.0,
+   "eia_name": "",
+   "urdb_rates": 0,
+   "newest_start": "",
+   "newest_revision": ""
+  },
+  {
+   "eiaid": 20387,
+   "openei_name": "West Penn Power Co",
+   "customers": 0.0,
+   "eia_name": "",
+   "urdb_rates": 0,
+   "newest_start": "",
+   "newest_revision": ""
+  }
+ ],
+ "in_scope": {
+  "all": {
+   "utilities": 1206,
+   "customers": 133753618.0,
+   "with_rate_share": 0.9722422835694807,
+   "median_newest_start_year": 2025,
+   "median_newest_revision_year": 2025,
+   "start_recent_share": 0.6789044241031297,
+   "start_old_share": 0.2326541925766823,
+   "revision_recent_share": 0.7072957458242363,
+   "start_buckets": {
+    "2026+": {
+     "utilities": 50,
+     "customers": 51800488.0,
+     "share": 0.38728289204109606
+    },
+    "2025": {
+     "utilities": 82,
+     "customers": 39005435.0,
+     "share": 0.2916215320620336
+    },
+    "2024": {
+     "utilities": 15,
+     "customers": 7744250.0,
+     "share": 0.05789936837446894
+    },
+    "2023": {
+     "utilities": 17,
+     "customers": 4085105.0,
+     "share": 0.030542014945719075
+    },
+    "2021-2022": {
+     "utilities": 13,
+     "customers": 3161279.0,
+     "share": 0.02363509150085196
+    },
+    "2016-2020": {
+     "utilities": 113,
+     "customers": 7175213.0,
+     "share": 0.053645001214098
+    },
+    "before 2016": {
+     "utilities": 764,
+     "customers": 16210284.0,
+     "share": 0.12119510666246053
+    },
+    "no date": {
+     "utilities": 53,
+     "customers": 858869.0,
+     "share": 0.006421276768752528
+    },
+    "no residential rate": {
+     "utilities": 99,
+     "customers": 3712695.0,
+     "share": 0.027757716430519285
+    }
+   },
+   "revision_buckets": {
+    "2026+": {
+     "utilities": 74,
+     "customers": 59274604.0,
+     "share": 0.443162621589795
+    },
+    "2025": {
+     "utilities": 88,
+     "customers": 35328761.0,
+     "share": 0.2641331242344413
+    },
+    "2024": {
+     "utilities": 16,
+     "customers": 11019434.0,
+     "share": 0.08238606300728255
+    },
+    "2023": {
+     "utilities": 14,
+     "customers": 890283.0,
+     "share": 0.0066561414435907075
+    },
+    "2021-2022": {
+     "utilities": 11,
+     "customers": 777805.0,
+     "share": 0.005815207181909652
+    },
+    "2016-2020": {
+     "utilities": 183,
+     "customers": 10178782.0,
+     "share": 0.07610098442346434
+    },
+    "before 2016": {
+     "utilities": 721,
+     "customers": 12571254.0,
+     "share": 0.09398814168899715
+    },
+    "no date": {
+     "utilities": 0,
+     "customers": 0.0,
+     "share": 0.0
+    },
+    "no residential rate": {
+     "utilities": 99,
+     "customers": 3712695.0,
+     "share": 0.027757716430519285
+    }
+   },
+   "customer_share": 1.0
+  },
+  "listed": {
+   "utilities": 111,
+   "customers": 103141027.0,
+   "with_rate_share": 0.9851870294058639,
+   "median_newest_start_year": 2026,
+   "median_newest_revision_year": 2026,
+   "start_recent_share": 0.8579073873290015,
+   "start_old_share": 0.04186945898841981,
+   "revision_recent_share": 0.8777214812879457,
+   "start_buckets": {
+    "2026+": {
+     "utilities": 46,
+     "customers": 51605232.0,
+     "share": 0.5003366119284424
+    },
+    "2025": {
+     "utilities": 49,
+     "customers": 36880217.0,
+     "share": 0.3575707754005591
+    },
+    "2024": {
+     "utilities": 4,
+     "customers": 6670893.0,
+     "share": 0.0646773955430946
+    },
+    "2023": {
+     "utilities": 6,
+     "customers": 3666226.0,
+     "share": 0.03554575813948411
+    },
+    "2021-2022": {
+     "utilities": 5,
+     "customers": 2790634.0,
+     "share": 0.027056488394283682
+    },
+    "2016-2020": {
+     "utilities": 0,
+     "customers": 0.0,
+     "share": 0.0
+    },
+    "before 2016": {
+     "utilities": 0,
+     "customers": 0.0,
+     "share": 0.0
+    },
+    "no date": {
+     "utilities": 0,
+     "customers": 0.0,
+     "share": 0.0
+    },
+    "no residential rate": {
+     "utilities": 1,
+     "customers": 1527825.0,
+     "share": 0.014812970594136124
+    }
+   },
+   "revision_buckets": {
+    "2026+": {
+     "utilities": 58,
+     "customers": 58358927.0,
+     "share": 0.5658168111899836
+    },
+    "2025": {
+     "utilities": 40,
+     "customers": 32170168.0,
+     "share": 0.3119046700979621
+    },
+    "2024": {
+     "utilities": 11,
+     "customers": 10750095.0,
+     "share": 0.10422714716618053
+    },
+    "2023": {
+     "utilities": 1,
+     "customers": 334012.0,
+     "share": 0.003238400951737663
+    },
+    "2021-2022": {
+     "utilities": 0,
+     "customers": 0.0,
+     "share": 0.0
+    },
+    "2016-2020": {
+     "utilities": 0,
+     "customers": 0.0,
+     "share": 0.0
+    },
+    "before 2016": {
+     "utilities": 0,
+     "customers": 0.0,
+     "share": 0.0
+    },
+    "no date": {
+     "utilities": 0,
+     "customers": 0.0,
+     "share": 0.0
+    },
+    "no residential rate": {
+     "utilities": 1,
+     "customers": 1527825.0,
+     "share": 0.014812970594136124
+    }
+   },
+   "customer_share": 0.7711270060747067
+  },
+  "unlisted": {
+   "utilities": 1095,
+   "customers": 30612591.0,
+   "with_rate_share": 0.9286283869274574,
+   "median_newest_start_year": 2015,
+   "median_newest_revision_year": 2017,
+   "start_recent_share": 0.07580129365724057,
+   "start_old_share": 0.8754528814630556,
+   "revision_recent_share": 0.13309131526958956,
+   "start_buckets": {
+    "2026+": {
+     "utilities": 4,
+     "customers": 195256.0,
+     "share": 0.006378290553713666
+    },
+    "2025": {
+     "utilities": 33,
+     "customers": 2125218.0,
+     "share": 0.0694230031035269
+    },
+    "2024": {
+     "utilities": 11,
+     "customers": 1073357.0,
+     "share": 0.03506259891558999
+    },
+    "2023": {
+     "utilities": 11,
+     "customers": 418879.0,
+     "share": 0.013683225964113916
+    },
+    "2021-2022": {
+     "utilities": 8,
+     "customers": 370645.0,
+     "share": 0.012107599778143576
+    },
+    "2016-2020": {
+     "utilities": 113,
+     "customers": 7175213.0,
+     "share": 0.23438764134666026
+    },
+    "before 2016": {
+     "utilities": 764,
+     "customers": 16210284.0,
+     "share": 0.5295299571343046
+    },
+    "no date": {
+     "utilities": 53,
+     "customers": 858869.0,
+     "share": 0.028056070131404428
+    },
+    "no residential rate": {
+     "utilities": 98,
+     "customers": 2184870.0,
+     "share": 0.0713716130725426
+    }
+   },
+   "revision_buckets": {
+    "2026+": {
+     "utilities": 16,
+     "customers": 915677.0,
+     "share": 0.029911777150780867
+    },
+    "2025": {
+     "utilities": 48,
+     "customers": 3158593.0,
+     "share": 0.1031795381188087
+    },
+    "2024": {
+     "utilities": 5,
+     "customers": 269339.0,
+     "share": 0.008798307859664673
+    },
+    "2023": {
+     "utilities": 13,
+     "customers": 556271.0,
+     "share": 0.01817131388845851
+    },
+    "2021-2022": {
+     "utilities": 11,
+     "customers": 777805.0,
+     "share": 0.025408009403712347
+    },
+    "2016-2020": {
+     "utilities": 183,
+     "customers": 10178782.0,
+     "share": 0.33250311938639887
+    },
+    "before 2016": {
+     "utilities": 721,
+     "customers": 12571254.0,
+     "share": 0.4106563211196334
+    },
+    "no date": {
+     "utilities": 0,
+     "customers": 0.0,
+     "share": 0.0
+    },
+    "no residential rate": {
+     "utilities": 98,
+     "customers": 2184870.0,
+     "share": 0.0713716130725426
+    }
+   },
+   "customer_share": 0.22887299392529328
+  }
+ },
+ "out_of_scope": {
+  "utilities": 70,
+  "customers": 8389547.0,
+  "with_rate": 0,
+  "by_ownership": {
+   "Behind the Meter": {
+    "utilities": 8,
+    "customers": 1335050.0
+   },
+   "Retail Power Marketer": {
+    "utilities": 62,
+    "customers": 7054497.0
+   }
+  },
+  "top": [
+   {
+    "eiaid": 15847,
+    "name": "Reliant Energy Retail Services",
+    "ownership": "Retail Power Marketer",
+    "customers": 1545510.0
+   },
+   {
+    "eiaid": 19327,
+    "name": "TXU Energy Retail Co, LLC",
+    "ownership": "Retail Power Marketer",
+    "customers": 1442516.0
+   },
+   {
+    "eiaid": 59647,
+    "name": "Sunrun Inc.",
+    "ownership": "Behind the Meter",
+    "customers": 748761.0
+   },
+   {
+    "eiaid": 9949,
+    "name": "Just Energy",
+    "ownership": "Retail Power Marketer",
+    "customers": 437966.0
+   },
+   {
+    "eiaid": 57132,
+    "name": "US Retailers, LLC",
+    "ownership": "Retail Power Marketer",
+    "customers": 416504.0
+   },
+   {
+    "eiaid": 56212,
+    "name": "Ambit Energy Holdings, LLC",
+    "ownership": "Retail Power Marketer",
+    "customers": 364649.0
+   },
+   {
+    "eiaid": 57313,
+    "name": "Tesla Inc.",
+    "ownership": "Behind the Meter",
+    "customers": 320107.0
+   },
+   {
+    "eiaid": 64682,
+    "name": "Gexa Energy, LP",
+    "ownership": "Retail Power Marketer",
+    "customers": 310726.0
+   },
+   {
+    "eiaid": 7554,
+    "name": "Green Mountain Energy Company",
+    "ownership": "Retail Power Marketer",
+    "customers": 273660.0
+   },
+   {
+    "eiaid": 54820,
+    "name": "Direct Energy Services",
+    "ownership": "Retail Power Marketer",
+    "customers": 259458.0
+   },
+   {
+    "eiaid": 57394,
+    "name": "Value Based Brands LLC",
+    "ownership": "Retail Power Marketer",
+    "customers": 245378.0
+   },
+   {
+    "eiaid": 54862,
+    "name": "Champion Energy Services",
+    "ownership": "Retail Power Marketer",
+    "customers": 218102.0
+   }
+  ]
+ },
+ "meta": {
+  "eia_zip": "f8612025.zip",
+  "eia_members": [
+   "List Serv 2025 WebFiles.docx",
+   "Mergers_2025.xlsx",
+   "Net_Metering_2025.xlsx",
+   "Non_Net_Metering_Distributed_2025.xlsx",
+   "Operational_Data_2025.xlsx",
+   "Reliability_2025.xlsx",
+   "Sales_Ult_Cust_2025.xlsx",
+   "Sales_Ult_Cust_CS_2025.xlsx",
+   "Service_Territory_2025.xlsx",
+   "Short_Form_2025.xlsx",
+   "Utility_Data_2025.xlsx",
+   "Whats New 2025 861WebFiles.docx",
+   "2024 EIA-861 Form.xlsx",
+   "2024 EIA-861 Instructions.pdf",
+   "Advanced_Meters_2025.xlsx",
+   "Average_Bill_2025.xlsx",
+   "Balancing_Authority_2025.xlsx",
+   "Delivery_Companies_2025.xlsx",
+   "Demand_Response_2025.xlsx",
+   "Distribution_Systems_2025.xlsx",
+   "Dynamic_Pricing_2025.xlsx",
+   "Energy_Efficiency_2025.xlsx",
+   "Frame_2025.xlsx"
+  ],
+  "eia_file": "Sales_Ult_Cust_2025.xlsx",
+  "eia_sheet": "States",
+  "eia_sheets": [
+   "States",
+   "Territories",
+   "Decoupled"
+  ],
+  "eia_head": [
+   [
+    "Utility Characteristics",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "RESIDENTIAL",
+    "",
+    "",
+    "COMMERCIAL",
+    "",
+    "",
+    "INDUSTRIAL",
+    "",
+    "",
+    "TRANSPORTATION",
+    "",
+    "",
+    "TOTAL",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Revenues",
+    "Sales",
+    "Customers",
+    "Revenues",
+    "Sales",
+    "Customers",
+    "Revenues",
+    "Sales",
+    "Customers",
+    "Revenues",
+    "Sales",
+    "Customers",
+    "Revenues",
+    "Sales",
+    "Customers"
+   ],
+   [
+    "Data Year",
+    "Utility Number",
+    "Utility Name",
+    "Part",
+    "Service Type",
+    "Data Type O = Observed I = Imputed",
+    "State",
+    "Ownership",
+    "BA Code",
+    "Thousand Dollars",
+    "Megawatthours",
+    "Count",
+    "Thousand Dollars",
+    "Megawatthours",
+    "Count",
+    "Thousand Dollars",
+    "Megawatthours",
+    "Count",
+    "Thousand Dollars",
+    "Megawatthours",
+    "Count",
+    "Thousand Dollars",
+    "Megawatthours",
+    "Count"
+   ],
+   [
+    "2025",
+    "55",
+    "City of Aberdeen - (MS)",
+    "A",
+    "Bundled",
+    "O",
+    "MS",
+    "Municipal",
+    "TVA",
+    "4216",
+    "31966",
+    "2577",
+    "3541",
+    "28066",
+    "691",
+    "6876",
+    "108807",
+    "2",
+    "0",
+    "0",
+    "0",
+    "14633",
+    "168839",
+    "3270"
+   ]
+  ],
+  "eia_parse": {
+   "header_row": 2,
+   "residential_column": 9,
+   "labels": [
+    "residential revenues thousand dollars",
+    " sales megawatthours",
+    " customers count"
+   ],
+   "columns": [
+    "data year",
+    "utility number",
+    "utility name",
+    "part",
+    "service type",
+    "data type o = observed i = imputed",
+    "state",
+    "ownership",
+    "ba code",
+    "thousand dollars",
+    "megawatthours",
+    "count"
+   ]
+  },
+  "eia_year": "2025",
+  "short_form": {
+   "file": "Short_Form_2025.xlsx",
+   "sheet": "861S",
+   "sheets": [
+    "861S"
+   ],
+   "rows": 1717,
+   "head": [
+    [
+     "Data Year",
+     "Utility Number",
+     "Utility Name",
+     "Ownership",
+     "State",
+     "BA Code",
+     "Total Revenue (Thousand Dollars)",
+     "Total Sales (MWh)",
+     "Total Customers",
+     "Water Heater",
+     "Net Metering",
+     "Demand Side Management",
+     "Time Based Programs"
+    ],
+    [
+     "2025",
+     "192",
+     "Akiachak Native Community Electric",
+     "Cooperative",
+     "AK",
+     "NA",
+     "1307.4",
+     "1873",
+     "274",
+     ".",
+     "N",
+     "N",
+     "N"
+    ],
+    [
+     "2025",
+     "878",
+     "Atmautluak Tribal Utilities",
+     "Municipal",
+     "AK",
+     "NA",
+     "699.8",
+     "1042",
+     "104",
+     ".",
+     "N",
+     "N",
+     "N"
+    ],
+    [
+     "2025",
+     "1276",
+     "Barrow Utils & Elec Coop, Inc",
+     "Cooperative",
+     "AK",
+     "NA",
+     "8005",
+     "44915",
+     "1998",
+     ".",
+     "N",
+     "N",
+     "N"
+    ]
+   ]
+  },
+  "urdb_file": "usurdb.json.gz"
+ },
+ "successors": [
+  {
+   "old": 7801,
+   "new": 6452,
+   "urdb_name": "Gulf Power Co",
+   "eia_name": "Florida Power & Light Co",
+   "rates_moved": 18,
+   "applied": true,
+   "reason": ""
+  },
+  {
+   "old": 12390,
+   "new": 66101,
+   "urdb_name": "Metropolitan Edison Co (Pennsylvania)",
+   "eia_name": "FirstEnergy Pennsylvania Electric Co",
+   "rates_moved": 14,
+   "applied": true,
+   "reason": ""
+  },
+  {
+   "old": 14711,
+   "new": 66101,
+   "urdb_name": "Pennsylvania Electric Co (New York)",
+   "eia_name": "FirstEnergy Pennsylvania Electric Co",
+   "rates_moved": 33,
+   "applied": true,
+   "reason": ""
+  },
+  {
+   "old": 14716,
+   "new": 66101,
+   "urdb_name": "Pennsylvania Power Co (Pennsylvania)",
+   "eia_name": "FirstEnergy Pennsylvania Electric Co",
+   "rates_moved": 9,
+   "applied": true,
+   "reason": ""
+  },
+  {
+   "old": 20387,
+   "new": 66101,
+   "urdb_name": "West Penn Power Co",
+   "eia_name": "FirstEnergy Pennsylvania Electric Co",
+   "rates_moved": 22,
+   "applied": true,
+   "reason": ""
+  }
+ ],
+ "short_form": {
+  "short_form_utilities": 1678,
+  "also_long_form": 0,
+  "utilities": 1666,
+  "customers": 4541351.0,
+  "listed": 0,
+  "with_rate_utilities": 1474,
+  "with_rate_utility_share": 0.8847539015606243,
+  "with_rate_customer_share": 0.9130192755415735,
+  "median_newest_start_year_by_utility": 2013,
+  "median_newest_start_year_by_customers": 2013,
+  "old_utility_share": 0.9951980792316927,
+  "buckets": {
+   "2026+": {
+    "utilities": 2,
+    "customers": 15260.0
+   },
+   "2025": {
+    "utilities": 3,
+    "customers": 36371.0
+   },
+   "2024": {
+    "utilities": 0,
+    "customers": 0.0
+   },
+   "2023": {
+    "utilities": 3,
+    "customers": 9640.0
+   },
+   "2021-2022": {
+    "utilities": 1,
+    "customers": 5010.0
+   },
+   "2016-2020": {
+    "utilities": 56,
+    "customers": 202353.0
+   },
+   "before 2016": {
+    "utilities": 1198,
+    "customers": 3424922.0
+   },
+   "no date": {
+    "utilities": 211,
+    "customers": 452785.0
+   },
+   "no residential rate": {
+    "utilities": 192,
+    "customers": 395010.0
+   }
+  }
+ },
+ "utilities_long_plus_short": 2942,
+ "listed_stale": [
+  {
+   "eiaid": 17609,
+   "name": "Southern California Edison Co",
+   "customers": 4627247.0,
+   "approved": 135,
+   "unapproved": 72,
+   "newest_start": "2024-06-01",
+   "newest_revision": "2024-08-29",
+   "other_2025": 0
+  },
+  {
+   "eiaid": 3046,
+   "name": "Duke Energy Progress - (NC)",
+   "customers": 1527825.0,
+   "approved": 0,
+   "unapproved": 0,
+   "newest_start": "",
+   "newest_revision": "",
+   "other_2025": 0
+  },
+  {
+   "eiaid": 19436,
+   "name": "Union Electric Co - (MO)",
+   "customers": 1100654.0,
+   "approved": 25,
+   "unapproved": 0,
+   "newest_start": "2024-10-01",
+   "newest_revision": "2026-01-05",
+   "other_2025": 0
+  },
+  {
+   "eiaid": 733,
+   "name": "Appalachian Power Co",
+   "customers": 815235.0,
+   "approved": 37,
+   "unapproved": 8,
+   "newest_start": "2023-02-01",
+   "newest_revision": "2024-06-26",
+   "other_2025": 0
+  },
+  {
+   "eiaid": 18454,
+   "name": "Tampa Electric Co",
+   "customers": 768806.0,
+   "approved": 22,
+   "unapproved": 9,
+   "newest_start": "2023-01-01",
+   "newest_revision": "2024-06-17",
+   "other_2025": 0
+  },
+  {
+   "eiaid": 17539,
+   "name": "Dominion Energy South Carolina, Inc",
+   "customers": 712679.0,
+   "approved": 38,
+   "unapproved": 0,
+   "newest_start": "2024-09-01",
+   "newest_revision": "2025-11-12",
+   "other_2025": 0
+  },
+  {
+   "eiaid": 3542,
+   "name": "Duke Energy Ohio Inc",
+   "customers": 700265.0,
+   "approved": 54,
+   "unapproved": 22,
+   "newest_start": "2022-09-30",
+   "newest_revision": "2024-06-10",
+   "other_2025": 0
+  },
+  {
+   "eiaid": 3755,
+   "name": "Cleveland Electric Illum Co",
+   "customers": 677581.0,
+   "approved": 12,
+   "unapproved": 5,
+   "newest_start": "2023-01-01",
+   "newest_revision": "2024-06-20",
+   "other_2025": 0
+  },
+  {
+   "eiaid": 814,
+   "name": "Entergy Arkansas LLC",
+   "customers": 612255.0,
+   "approved": 35,
+   "unapproved": 24,
+   "newest_start": "2022-11-03",
+   "newest_revision": "2024-06-06",
+   "other_2025": 0
+  },
+  {
+   "eiaid": 16534,
+   "name": "Sacramento Municipal Util Dist",
+   "customers": 601275.0,
+   "approved": 66,
+   "unapproved": 5,
+   "newest_start": "2023-01-01",
+   "newest_revision": "2024-06-07",
+   "other_2025": 0
+  },
+  {
+   "eiaid": 9324,
+   "name": "Indiana Michigan Power Co",
+   "customers": 537980.0,
+   "approved": 34,
+   "unapproved": 8,
+   "newest_start": "2022-06-30",
+   "newest_revision": "2024-06-24",
+   "other_2025": 0
+  },
+  {
+   "eiaid": 15474,
+   "name": "Public Service Co of Oklahoma",
+   "customers": 506245.0,
+   "approved": 27,
+   "unapproved": 7,
+   "newest_start": "2022-01-31",
+   "newest_revision": "2024-06-20",
+   "other_2025": 0
+  },
+  {
+   "eiaid": 4922,
+   "name": "Dayton Power & Light Co",
+   "customers": 469317.0,
+   "approved": 25,
+   "unapproved": 11,
+   "newest_start": "2023-01-01",
+   "newest_revision": "2024-06-28",
+   "other_2025": 0
+  },
+  {
+   "eiaid": 13756,
+   "name": "Northern Indiana Pub Serv Co",
+   "customers": 433889.0,
+   "approved": 13,
+   "unapproved": 7,
+   "newest_start": "2022-05-31",
+   "newest_revision": "2024-06-21",
+   "other_2025": 0
+  },
+  {
+   "eiaid": 12825,
+   "name": "NorthWestern Energy LLC - (MT)",
+   "customers": 334012.0,
+   "approved": 16,
+   "unapproved": 0,
+   "newest_start": "2023-04-01",
+   "newest_revision": "2023-04-20",
+   "other_2025": 0
+  },
+  {
+   "eiaid": 13780,
+   "name": "Northern States Power Co",
+   "customers": 230313.0,
+   "approved": 42,
+   "unapproved": 0,
+   "newest_start": "2024-01-01",
+   "newest_revision": "2025-04-02",
+   "other_2025": 0
+  }
+ ],
+ "probe": [
+  {
+   "needle": "duke energy",
+   "eiaid": 5416,
+   "utility": "Duke Energy Carolinas, LLC",
+   "sector": "Commercial",
+   "approved": false,
+   "rates": 5,
+   "newest_start": "2022-07-01"
+  },
+  {
+   "needle": "duke energy",
+   "eiaid": 5416,
+   "utility": "Duke Energy Carolinas, LLC",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 40,
+   "newest_start": "2026-01-01"
+  },
+  {
+   "needle": "duke energy",
+   "eiaid": 5416,
+   "utility": "Duke Energy Carolinas, LLC",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 83,
+   "newest_start": "2026-01-01"
+  },
+  {
+   "needle": "duke energy",
+   "eiaid": 5416,
+   "utility": "Duke Energy Carolinas, LLC",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 74,
+   "newest_start": "2026-01-01"
+  },
+  {
+   "needle": "duke energy",
+   "eiaid": 5416,
+   "utility": "Duke Energy Carolinas, LLC (South Carolina)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 45,
+   "newest_start": "2025-10-31"
+  },
+  {
+   "needle": "duke energy",
+   "eiaid": 5416,
+   "utility": "Duke Energy Carolinas, LLC (South Carolina)",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 31,
+   "newest_start": "2025-10-31"
+  },
+  {
+   "needle": "duke energy",
+   "eiaid": 5416,
+   "utility": "Duke Energy Carolinas, LLC (South Carolina)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 48,
+   "newest_start": "2025-10-31"
+  },
+  {
+   "needle": "duke energy",
+   "eiaid": 15470,
+   "utility": "Duke Energy Indiana Inc",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 60,
+   "newest_start": "2026-01-01"
+  },
+  {
+   "needle": "duke energy",
+   "eiaid": 15470,
+   "utility": "Duke Energy Indiana Inc",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 104,
+   "newest_start": "2026-01-01"
+  },
+  {
+   "needle": "duke energy",
+   "eiaid": 15470,
+   "utility": "Duke Energy Indiana Inc",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 10,
+   "newest_start": "2026-01-01"
+  },
+  {
+   "needle": "duke energy",
+   "eiaid": 19446,
+   "utility": "Duke Energy Kentucky, Inc.",
+   "sector": "Commercial",
+   "approved": false,
+   "rates": 8,
+   "newest_start": "2018-05-01"
+  },
+  {
+   "needle": "duke energy",
+   "eiaid": 19446,
+   "utility": "Duke Energy Kentucky, Inc.",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 15,
+   "newest_start": "2017-03-01"
+  },
+  {
+   "needle": "duke energy",
+   "eiaid": 19446,
+   "utility": "Duke Energy Kentucky, Inc.",
+   "sector": "Industrial",
+   "approved": false,
+   "rates": 4,
+   "newest_start": "2018-05-01"
+  },
+  {
+   "needle": "duke energy",
+   "eiaid": 19446,
+   "utility": "Duke Energy Kentucky, Inc.",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 8,
+   "newest_start": "2017-03-01"
+  },
+  {
+   "needle": "duke energy",
+   "eiaid": 19446,
+   "utility": "Duke Energy Kentucky, Inc.",
+   "sector": "Residential",
+   "approved": false,
+   "rates": 1,
+   "newest_start": "2018-05-01"
+  },
+  {
+   "needle": "duke energy",
+   "eiaid": 19446,
+   "utility": "Duke Energy Kentucky, Inc.",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2017-03-01"
+  },
+  {
+   "needle": "duke energy",
+   "eiaid": 3542,
+   "utility": "Duke Energy Ohio Inc",
+   "sector": "Commercial",
+   "approved": false,
+   "rates": 48,
+   "newest_start": "2026-01-02"
+  },
+  {
+   "needle": "duke energy",
+   "eiaid": 3542,
+   "utility": "Duke Energy Ohio Inc",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 102,
+   "newest_start": "2022-09-30"
+  },
+  {
+   "needle": "duke energy",
+   "eiaid": 3542,
+   "utility": "Duke Energy Ohio Inc",
+   "sector": "Residential",
+   "approved": false,
+   "rates": 22,
+   "newest_start": "2026-01-02"
+  },
+  {
+   "needle": "duke energy",
+   "eiaid": 3542,
+   "utility": "Duke Energy Ohio Inc",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 54,
+   "newest_start": "2022-09-30"
+  },
+  {
+   "needle": "gulf power",
+   "eiaid": 7801,
+   "utility": "Gulf Power Co",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 22,
+   "newest_start": "2019-07-11"
+  },
+  {
+   "needle": "gulf power",
+   "eiaid": 7801,
+   "utility": "Gulf Power Co",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 26,
+   "newest_start": "2019-07-11"
+  },
+  {
+   "needle": "gulf power",
+   "eiaid": 7801,
+   "utility": "Gulf Power Co",
+   "sector": "Lighting",
+   "approved": true,
+   "rates": 72,
+   "newest_start": "2014-01-01"
+  },
+  {
+   "needle": "gulf power",
+   "eiaid": 7801,
+   "utility": "Gulf Power Co",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 18,
+   "newest_start": "2019-07-11"
+  },
+  {
+   "needle": "penn power",
+   "eiaid": 20387,
+   "utility": "West Penn Power Co",
+   "sector": "Commercial",
+   "approved": false,
+   "rates": 10,
+   "newest_start": "2025-06-01"
+  },
+  {
+   "needle": "penn power",
+   "eiaid": 20387,
+   "utility": "West Penn Power Co",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 23,
+   "newest_start": "2021-06-01"
+  },
+  {
+   "needle": "penn power",
+   "eiaid": 20387,
+   "utility": "West Penn Power Co",
+   "sector": "Industrial",
+   "approved": false,
+   "rates": 13,
+   "newest_start": "2025-06-01"
+  },
+  {
+   "needle": "penn power",
+   "eiaid": 20387,
+   "utility": "West Penn Power Co",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 32,
+   "newest_start": "2021-06-01"
+  },
+  {
+   "needle": "penn power",
+   "eiaid": 20387,
+   "utility": "West Penn Power Co",
+   "sector": "Residential",
+   "approved": false,
+   "rates": 13,
+   "newest_start": "2025-06-01"
+  },
+  {
+   "needle": "penn power",
+   "eiaid": 20387,
+   "utility": "West Penn Power Co",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 22,
+   "newest_start": "2023-07-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 1618,
+   "utility": "Borough of Berlin, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 7,
+   "newest_start": "2013-06-04"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 1618,
+   "utility": "Borough of Berlin, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 1,
+   "newest_start": ""
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 1823,
+   "utility": "Borough of Blakely, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2008-02-15"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 1823,
+   "utility": "Borough of Blakely, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2008-02-15"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 3170,
+   "utility": "Borough of Catawissa, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 3,
+   "newest_start": "2014-09-30"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 3170,
+   "utility": "Borough of Catawissa, Pennsylvania (Utility Company)",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2014-09-30"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 3170,
+   "utility": "Borough of Catawissa, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2014-09-30"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 3329,
+   "utility": "Borough of Chambersburg, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 5,
+   "newest_start": "2004-05-03"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 3329,
+   "utility": "Borough of Chambersburg, Pennsylvania (Utility Company)",
+   "sector": "Lighting",
+   "approved": true,
+   "rates": 17,
+   "newest_start": "2004-05-03"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 3329,
+   "utility": "Borough of Chambersburg, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2004-04-26"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 5442,
+   "utility": "Borough of Duncannon, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 2,
+   "newest_start": ""
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 5442,
+   "utility": "Borough of Duncannon, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 2,
+   "newest_start": ""
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 5828,
+   "utility": "Borough of Ellwood City, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 3,
+   "newest_start": "2011-01-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 5828,
+   "utility": "Borough of Ellwood City, Pennsylvania (Utility Company)",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2010-12-31"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 5828,
+   "utility": "Borough of Ellwood City, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2011-01-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 5935,
+   "utility": "Borough of Ephrata, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 8,
+   "newest_start": "2015-05-22"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 5935,
+   "utility": "Borough of Ephrata, Pennsylvania (Utility Company)",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 7,
+   "newest_start": "2015-05-22"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 5935,
+   "utility": "Borough of Ephrata, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 3,
+   "newest_start": "2015-05-22"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 7256,
+   "utility": "Borough of Girard, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 6,
+   "newest_start": "2013-02-12"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 7256,
+   "utility": "Borough of Girard, Pennsylvania (Utility Company)",
+   "sector": "Lighting",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2009-01-11"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 7256,
+   "utility": "Borough of Girard, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2013-02-12"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 7359,
+   "utility": "Borough of Goldsboro, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 1,
+   "newest_start": ""
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 7719,
+   "utility": "Borough of Grove City, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 3,
+   "newest_start": "2011-12-19"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 7719,
+   "utility": "Borough of Grove City, Pennsylvania (Utility Company)",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2011-12-19"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 7719,
+   "utility": "Borough of Grove City, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2011-12-19"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 8254,
+   "utility": "Borough of Hatfield, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 3,
+   "newest_start": "2009-01-15"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 8254,
+   "utility": "Borough of Hatfield, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2009-01-15"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 10494,
+   "utility": "Borough of Kutztown, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2012-01-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 10494,
+   "utility": "Borough of Kutztown, Pennsylvania (Utility Company)",
+   "sector": "Industrial",
+   "approved": false,
+   "rates": 1,
+   "newest_start": "2012-01-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 10494,
+   "utility": "Borough of Kutztown, Pennsylvania (Utility Company)",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2012-01-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 10494,
+   "utility": "Borough of Kutztown, Pennsylvania (Utility Company)",
+   "sector": "Lighting",
+   "approved": true,
+   "rates": 3,
+   "newest_start": "2012-01-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 10494,
+   "utility": "Borough of Kutztown, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2012-01-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 10702,
+   "utility": "Borough of Lansdale, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2013-01-31"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 10702,
+   "utility": "Borough of Lansdale, Pennsylvania (Utility Company)",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 4,
+   "newest_start": "2013-01-31"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 10702,
+   "utility": "Borough of Lansdale, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2013-01-31"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 10882,
+   "utility": "Borough of Lehighton, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 3,
+   "newest_start": "2012-01-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 10882,
+   "utility": "Borough of Lehighton, Pennsylvania (Utility Company)",
+   "sector": "Lighting",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2012-01-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 10882,
+   "utility": "Borough of Lehighton, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2012-01-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 10959,
+   "utility": "Borough of Lewisberry, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2014-06-17"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 12474,
+   "utility": "Borough of Middletown, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2010-08-10"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 12474,
+   "utility": "Borough of Middletown, Pennsylvania (Utility Company)",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2010-08-10"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 12474,
+   "utility": "Borough of Middletown, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2010-08-10"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 12523,
+   "utility": "Borough of Mifflinburg, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 6,
+   "newest_start": "2013-12-17"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 12523,
+   "utility": "Borough of Mifflinburg, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2013-12-17"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 13489,
+   "utility": "Borough of New Wilmington, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 4,
+   "newest_start": "2006-01-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 13489,
+   "utility": "Borough of New Wilmington, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2006-01-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 14124,
+   "utility": "Borough of Olyphant, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2011-02-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 14124,
+   "utility": "Borough of Olyphant, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2011-02-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 14792,
+   "utility": "Borough of Perkasie, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 4,
+   "newest_start": "2014-02-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 14792,
+   "utility": "Borough of Perkasie, Pennsylvania (Utility Company)",
+   "sector": "Lighting",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2009-11-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 14792,
+   "utility": "Borough of Perkasie, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2009-11-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 15104,
+   "utility": "Borough of Pitcairn, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 4,
+   "newest_start": ""
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 15104,
+   "utility": "Borough of Pitcairn, Pennsylvania (Utility Company)",
+   "sector": "Lighting",
+   "approved": true,
+   "rates": 2,
+   "newest_start": ""
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 15104,
+   "utility": "Borough of Pitcairn, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 2,
+   "newest_start": ""
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 15541,
+   "utility": "Borough of Quakertown, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2012-09-26"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 15541,
+   "utility": "Borough of Quakertown, Pennsylvania (Utility Company)",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2012-09-26"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 15541,
+   "utility": "Borough of Quakertown, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2012-09-26"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 16375,
+   "utility": "Borough of Royalton, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2011-01-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 16780,
+   "utility": "Borough of Schuylkill Haven, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2010-12-15"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 16780,
+   "utility": "Borough of Schuylkill Haven, Pennsylvania (Utility Company)",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 6,
+   "newest_start": "2010-12-15"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 16780,
+   "utility": "Borough of Schuylkill Haven, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2010-12-15"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 17337,
+   "utility": "Borough of Smethport, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 1,
+   "newest_start": ""
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 17337,
+   "utility": "Borough of Smethport, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 1,
+   "newest_start": ""
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 16853,
+   "utility": "Borough of St Clair, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 4,
+   "newest_start": "2014-05-07"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 16853,
+   "utility": "Borough of St Clair, Pennsylvania (Utility Company)",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2014-05-07"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 16853,
+   "utility": "Borough of St Clair, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 3,
+   "newest_start": "2014-05-07"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 18456,
+   "utility": "Borough of Tarentum, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 3,
+   "newest_start": "2008-04-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 18456,
+   "utility": "Borough of Tarentum, Pennsylvania (Utility Company)",
+   "sector": "Lighting",
+   "approved": true,
+   "rates": 6,
+   "newest_start": "2008-04-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 18456,
+   "utility": "Borough of Tarentum, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2008-04-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 20070,
+   "utility": "Borough of Wampum, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2012-01-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 20070,
+   "utility": "Borough of Wampum, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2012-01-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 20206,
+   "utility": "Borough of Watsontown, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 6,
+   "newest_start": "2014-10-14"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 20206,
+   "utility": "Borough of Watsontown, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2014-10-14"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 20232,
+   "utility": "Borough of Weatherly, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 3,
+   "newest_start": "2012-12-17"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 20232,
+   "utility": "Borough of Weatherly, Pennsylvania (Utility Company)",
+   "sector": "Lighting",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2012-12-17"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 20232,
+   "utility": "Borough of Weatherly, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2012-12-17"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 21160,
+   "utility": "Borough of Zelienople, Pennsylvania (Utility Company)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 2,
+   "newest_start": "2012-05-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 21160,
+   "utility": "Borough of Zelienople, Pennsylvania (Utility Company)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 4,
+   "newest_start": "2012-05-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 40224,
+   "utility": "Central Electric Coop, Inc (Pennsylvania)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 8,
+   "newest_start": "2014-02-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 12390,
+   "utility": "Metropolitan Edison Co (Pennsylvania)",
+   "sector": "Commercial",
+   "approved": false,
+   "rates": 19,
+   "newest_start": "2025-07-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 12390,
+   "utility": "Metropolitan Edison Co (Pennsylvania)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 32,
+   "newest_start": "2023-03-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 12390,
+   "utility": "Metropolitan Edison Co (Pennsylvania)",
+   "sector": "Industrial",
+   "approved": false,
+   "rates": 11,
+   "newest_start": "2025-07-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 12390,
+   "utility": "Metropolitan Edison Co (Pennsylvania)",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 24,
+   "newest_start": "2023-03-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 12390,
+   "utility": "Metropolitan Edison Co (Pennsylvania)",
+   "sector": "Residential",
+   "approved": false,
+   "rates": 7,
+   "newest_start": "2025-07-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 12390,
+   "utility": "Metropolitan Edison Co (Pennsylvania)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 14,
+   "newest_start": "2023-03-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 14711,
+   "utility": "Pennsylvania Electric Co (New York)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 17,
+   "newest_start": "2016-06-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 14711,
+   "utility": "Pennsylvania Electric Co (New York)",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 3,
+   "newest_start": "2014-06-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 14711,
+   "utility": "Pennsylvania Electric Co (New York)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 6,
+   "newest_start": "2016-06-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 14711,
+   "utility": "Pennsylvania Electric Co (Pennsylvania)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 86,
+   "newest_start": "2025-08-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 14711,
+   "utility": "Pennsylvania Electric Co (Pennsylvania)",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 14,
+   "newest_start": "2021-06-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 14711,
+   "utility": "Pennsylvania Electric Co (Pennsylvania)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 27,
+   "newest_start": "2025-08-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 14716,
+   "utility": "Pennsylvania Power Co (Pennsylvania)",
+   "sector": "Commercial",
+   "approved": false,
+   "rates": 12,
+   "newest_start": "2019-06-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 14716,
+   "utility": "Pennsylvania Power Co (Pennsylvania)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 14,
+   "newest_start": "2015-06-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 14716,
+   "utility": "Pennsylvania Power Co (Pennsylvania)",
+   "sector": "Industrial",
+   "approved": false,
+   "rates": 8,
+   "newest_start": "2019-06-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 14716,
+   "utility": "Pennsylvania Power Co (Pennsylvania)",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 3,
+   "newest_start": "2015-06-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 14716,
+   "utility": "Pennsylvania Power Co (Pennsylvania)",
+   "sector": "Residential",
+   "approved": false,
+   "rates": 4,
+   "newest_start": "2019-06-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 14716,
+   "utility": "Pennsylvania Power Co (Pennsylvania)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 9,
+   "newest_start": "2015-06-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 15045,
+   "utility": "Pike County Light & Power Co (Pennsylvania)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 3,
+   "newest_start": "2014-06-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 15045,
+   "utility": "Pike County Light & Power Co (Pennsylvania)",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "1999-05-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 15045,
+   "utility": "Pike County Light & Power Co (Pennsylvania)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 1,
+   "newest_start": "2014-06-01"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 40219,
+   "utility": "United Electric Coop, Inc (Pennsylvania)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 9,
+   "newest_start": "2014-06-27"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 40219,
+   "utility": "United Electric Coop, Inc (Pennsylvania)",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 3,
+   "newest_start": "2014-06-27"
+  },
+  {
+   "needle": "pennsylvania",
+   "eiaid": 40219,
+   "utility": "United Electric Coop, Inc (Pennsylvania)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 3,
+   "newest_start": "2014-06-27"
+  },
+  {
+   "needle": "progress",
+   "eiaid": 5416,
+   "utility": "Progress Energy Carolinas Inc",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 89,
+   "newest_start": "2026-01-01"
+  },
+  {
+   "needle": "progress",
+   "eiaid": 5416,
+   "utility": "Progress Energy Carolinas Inc",
+   "sector": "Residential",
+   "approved": false,
+   "rates": 4,
+   "newest_start": "2022-06-01"
+  },
+  {
+   "needle": "progress",
+   "eiaid": 5416,
+   "utility": "Progress Energy Carolinas Inc",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 65,
+   "newest_start": "2026-01-01"
+  },
+  {
+   "needle": "progress",
+   "eiaid": 5416,
+   "utility": "Progress Energy Carolinas Inc (South Carolina)",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 57,
+   "newest_start": "2026-02-01"
+  },
+  {
+   "needle": "progress",
+   "eiaid": 5416,
+   "utility": "Progress Energy Carolinas Inc (South Carolina)",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 12,
+   "newest_start": "2026-02-01"
+  },
+  {
+   "needle": "progress",
+   "eiaid": 5416,
+   "utility": "Progress Energy Carolinas Inc (South Carolina)",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 32,
+   "newest_start": "2026-02-01"
+  },
+  {
+   "needle": "progress",
+   "eiaid": 6455,
+   "utility": "Progress Energy Florida Inc",
+   "sector": "Commercial",
+   "approved": false,
+   "rates": 19,
+   "newest_start": "2015-04-01"
+  },
+  {
+   "needle": "progress",
+   "eiaid": 6455,
+   "utility": "Progress Energy Florida Inc",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 199,
+   "newest_start": "2026-02-01"
+  },
+  {
+   "needle": "progress",
+   "eiaid": 6455,
+   "utility": "Progress Energy Florida Inc",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 40,
+   "newest_start": "2026-02-01"
+  },
+  {
+   "needle": "southern california edison",
+   "eiaid": 17609,
+   "utility": "Southern California Edison Co",
+   "sector": "",
+   "approved": false,
+   "rates": 1,
+   "newest_start": ""
+  },
+  {
+   "needle": "southern california edison",
+   "eiaid": 17609,
+   "utility": "Southern California Edison Co",
+   "sector": "Commercial",
+   "approved": false,
+   "rates": 551,
+   "newest_start": "2024-09-30"
+  },
+  {
+   "needle": "southern california edison",
+   "eiaid": 17609,
+   "utility": "Southern California Edison Co",
+   "sector": "Commercial",
+   "approved": true,
+   "rates": 662,
+   "newest_start": "2024-09-30"
+  },
+  {
+   "needle": "southern california edison",
+   "eiaid": 17609,
+   "utility": "Southern California Edison Co",
+   "sector": "Industrial",
+   "approved": true,
+   "rates": 4,
+   "newest_start": "2014-01-01"
+  },
+  {
+   "needle": "southern california edison",
+   "eiaid": 17609,
+   "utility": "Southern California Edison Co",
+   "sector": "Lighting",
+   "approved": false,
+   "rates": 1,
+   "newest_start": "2017-01-01"
+  },
+  {
+   "needle": "southern california edison",
+   "eiaid": 17609,
+   "utility": "Southern California Edison Co",
+   "sector": "Residential",
+   "approved": false,
+   "rates": 72,
+   "newest_start": "2023-10-01"
+  },
+  {
+   "needle": "southern california edison",
+   "eiaid": 17609,
+   "utility": "Southern California Edison Co",
+   "sector": "Residential",
+   "approved": true,
+   "rates": 135,
+   "newest_start": "2024-06-01"
+  }
+ ]
+}
