@@ -1,0 +1,81 @@
+{
+ "csv_approved": {
+  "None": 58920
+ },
+ "csv_approved_col": null,
+ "csv_bad_rows": 0,
+ "csv_fetched": "already on the data volume",
+ "csv_header_cols": 737,
+ "csv_label_col": "label",
+ "csv_raw_approved": {
+  "": 58920
+ },
+ "csv_rows": 58920,
+ "disagree_on_approved": 58920,
+ "disagree_sample": [
+  "539f6a0aec4f024411ec8aa3",
+  "539f6a0aec4f024411ec8aa5",
+  "539f6a0aec4f024411ec8aa7",
+  "539f6a0aec4f024411ec8aad",
+  "539f6a0aec4f024411ec8aaf",
+  "539f6a0aec4f024411ec8ab1",
+  "539f6a0aec4f024411ec8ab5",
+  "539f6a0aec4f024411ec8ab9",
+  "539f6a0aec4f024411ec8abb",
+  "539f6a0aec4f024411ec8ac1",
+  "539f6a0aec4f024411ec8ac3",
+  "539f6a0aec4f024411ec8ac9",
+  "539f6a0aec4f024411ec8acb",
+  "539f6a0aec4f024411ec8acd",
+  "539f6a0aec4f024411ec8acf",
+  "539f6a0aec4f024411ec8ad1",
+  "539f6a0aec4f024411ec8ad3",
+  "539f6a0aec4f024411ec8ad7",
+  "539f6a0aec4f024411ec8ad9",
+  "539f6a0aec4f024411ec8adb"
+ ],
+ "false_in_both": 0,
+ "fetch_note": "in the same job (data_key urdb-bulk-2026-10-18)",
+ "in_both": 58920,
+ "in_both_json_approved": {
+  "True": 58920
+ },
+ "in_both_json_not_true_sample": [],
+ "json_approved": {
+  "False": 4360,
+  "None": 18,
+  "True": 58920
+ },
+ "json_records": 63298,
+ "only_in_csv": 0,
+ "only_in_csv_sample": [],
+ "only_in_json": 4378,
+ "only_in_json_json_approved": {
+  "False": 4360,
+  "None": 18
+ },
+ "only_in_json_sample": [
+  "539f6a0bec4f024411ec8b53",
+  "539f6a0bec4f024411ec8b69",
+  "539f6a23ec4f024411ec8b99",
+  "539f6a33ec4f024411ec8c41",
+  "539f6a45ec4f024411ec8d11",
+  "539f6a71ec4f024411ec8fc9",
+  "539f6a7fec4f024411ec904d",
+  "539f6a7fec4f024411ec905f",
+  "539f6aacec4f024411ec92bd",
+  "539f6adaec4f024411ec94c5",
+  "539f6aeaec4f024411ec960b",
+  "539f6afaec4f024411ec970d",
+  "539f6b26ec4f024411ec9921",
+  "539f6b43ec4f024411ec9a43",
+  "539f6b43ec4f024411ec9aa7",
+  "539f6b73ec4f024411ec9ccf",
+  "539f6ba0ec4f024411ec9f47",
+  "539f6bcdec4f024411eca141",
+  "539f6bcdec4f024411eca171",
+  "539f6bceec4f024411eca1df"
+ ],
+ "only_in_json_true_sample": [],
+ "version": "0.2.0"
+}

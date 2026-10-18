@@ -1,5 +1,18 @@
-# Bulk-file check, first run (urdb-bulk-csv-v1, 2026-10-18)
+# Results of 2026-10-18
 
 Made by MV2 of Munim, Inc. with AI agents. CC BY 4.0.
 
-`bulk_csv_v1.md` and `bulk_csv_v1.json` are the raw output of `bulk_csv.py` 0.1.0, pre-registered in [`../../docs/bulk-csv-preregistration.md`](../../docs/bulk-csv-preregistration.md). Its check C2 failed: the CSV bulk file has no approved column (737 columns), so the first run's predictions are not a scored result. What it showed: the CSV has 58,920 rows, exactly the number of approved = true records in the JSON file (63,298 records: 58,920 true, 4,360 false, 18 missing), and every CSV label is in the JSON file. Whether the 58,920 are the same records is tested in the second run, pre-registered in [`../../docs/bulk-csv-v2-preregistration.md`](../../docs/bulk-csv-v2-preregistration.md) before it ran.
+- `bulk_csv_v1.md`, `bulk_csv_v1.json`: raw output of `bulk_csv.py` 0.1.0 (job urdb-bulk-csv-v1), pre-registered in
+  [`../../docs/bulk-csv-preregistration.md`](../../docs/bulk-csv-preregistration.md). Its check C2 failed: the CSV bulk
+  file has no approved column (737 columns), so the first run's predictions are not a scored result.
+- `bulk_csv_v2.md`, `bulk_csv_v2.json`: raw output of `bulk_csv.py` 0.2.0 (job urdb-bulk-csv-v2, both bulk files
+  fetched in the same job), pre-registered in
+  [`../../docs/bulk-csv-v2-preregistration.md`](../../docs/bulk-csv-v2-preregistration.md). All three checks passed and
+  all four predictions held: the CSV's 58,920 rows are exactly the JSON file's 58,920 `approved = true` records, and
+  the 4,378 labels only in the JSON file are its 4,360 unapproved records plus 18 with no flag. Scored in
+  [`../../docs/pending.md`](../../docs/pending.md).
+- `sources.md`, `sources.json`: raw output of `hand_sources.py` 0.1.0 (job urdb-sources-v1): every URL tried for
+  the ten records sampled by the value check, with status, size, hash and every passage containing the URDB value or
+  the rate's name. Nothing in it is a verdict; the scoring is in [`../../docs/values.md`](../../docs/values.md), by
+  the rules in [`../../docs/values-h1-protocol.md`](../../docs/values-h1-protocol.md). The extracted page texts
+  (nine files, up to 127,000 characters each) are not committed; the job writes them to `out/text/`.

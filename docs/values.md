@@ -2,10 +2,13 @@
 
 MV2 of Munim, Inc. Made with AI agents working in his name. Code Apache-2.0; text and results CC BY 4.0.
 
-**Status (2026-10-18):** the check ran once (job urdb-values-v1, sealed container, bulk file read 2026-10-16).
-All 4 consistency checks passed; 3 of the 6 predictions held, and the main one (P3) did not. The hand check (H1)
-is not scored yet: its rules were fixed in [values-h1-protocol.md](values-h1-protocol.md) before any source
-document was read, and the sources are being fetched by a second job.
+**Status (2026-10-18, second update):** the check ran once (job urdb-values-v1, sealed container, bulk file read
+2026-10-16). All 4 consistency checks passed; 3 of the 6 predictions held, and the main one (P3) did not. The hand
+check (H1) has now been scored by the rules fixed in [values-h1-protocol.md](values-h1-protocol.md) before any
+source was read: **it did not reach its threshold.** Only one of the ten records could be read against a source from
+its own period, and that one is an error; none was found real; nine are undecidable because the source could not be
+fetched, could not be read, or is from a different period. A second fetching round with retries and more archived
+URLs is pre-registered below; the rules do not change.
 
 ## Question
 
@@ -70,13 +73,12 @@ Outputs: [results/2026-10-16/value_flags.md](../results/2026-10-16/value_flags.m
 | P6 | $/day share among FIXED_HIGH at least twice its share among checked fixed charges | 6.6% vs 3.6% (1.86x) | **missed** |
 
 The pre-registration said what a miss of P3 would mean: "high outliers are mostly genuine spread, and the check
-is a review queue, not an error finder." That is the pre-registered reading, and it stands until the hand check
-is scored. The reading of the ten URDB pages below points the other way. It is reported here, but it is not H1.
+is a review queue, not an error finder." That is the pre-registered reading. The hand check below did not overturn
+it, because it could not read enough sources; it also found nothing that supports it.
 
 ## Reading the ten URDB pages (not the hand check)
 
 On 2026-10-18 the ten sampled records' pages on apps.openei.org were read. This is what each record itself shows.
-None of these has yet been compared with its source document, which is what H1 needs.
 
 | label | utility, rate (effective) | ratio | what the URDB page shows |
 |---|---|---:|---|
@@ -84,38 +86,69 @@ None of these has yet been compared with its source document, which is what H1 n
 | [539f6a63…](https://apps.openei.org/USURDB/rate/view/539f6a63ec4f024411ec8f0f) | Tri-County Electric Coop (OK), Residential SPS (2014) | 8.4 | 0.728 $/kWh; the co-op's own page gives 0.1095 today (price check, 2026-10-17) |
 | [56688554…](https://apps.openei.org/USURDB/rate/view/566885545457a3aa10b1cdd4) | City of Fort Collins, Residential (2015) | 5.8 | an inclining-block rate whose first block (0-500 kWh, non-summer) is 0.83 $/kWh while the next blocks are 0.08724 and 0.09657: the first block reads like 0.083 with a dropped zero. Only that block is out of line |
 | [539f71a3…](https://apps.openei.org/USURDB/rate/view/539f71a3ec4f024411ece829) | City of Brewster (MN), Rural (2012) | 8.9 | 0.8424 $/kWh; the source is given only as "ISU Archives"; Brewster's 2014 records are 0.095 |
-| [66a4067d…](https://apps.openei.org/USURDB/rate/view/66a4067df593cbf4c40cf3c2) | Denton County Elec Coop (CoServ), Summer Savings (2024) | 5.2 | base prices 0.090705 / 0.214317 / 0.126526 (CoServ's page today: 0.087209 / 0.210821 / 0.123030), plus an adjustment of 0.49 $/kWh in every period, which the record says is "Power Cost Recovery Factor + Securitized Charges Recovery Factor"; on CoServ's page those two sum to -0.0085 $/kWh for October 2026. The other six flagged Denton 2024 records sit at 4.7-5.3x too, which would fit the same adjustment (their pages were not read) |
+| [66a4067d…](https://apps.openei.org/USURDB/rate/view/66a4067df593cbf4c40cf3c2) | Denton County Elec Coop (CoServ), Summer Savings (2024) | 5.2 | base prices 0.090705 / 0.214317 / 0.126526, plus an adjustment of 0.49 $/kWh in every period, which the record says is "Power Cost Recovery Factor + Securitized Charges Recovery Factor". The other six flagged Denton 2024 records sit at 4.7-5.3x too, which would fit the same adjustment (their pages were not read) |
 | [539f6dad…](https://apps.openei.org/USURDB/rate/view/539f6dadec4f024411ecb935) | Met-Ed (PA), Residential TOU (2014) | 56.3 | 6.147 and 1.387 $/kWh; read as cents per kWh they would be ordinary distribution charges |
 | [5b6cb5e3…](https://apps.openei.org/USURDB/rate/view/5b6cb5e35457a37143571c6d) | Umatilla Electric Coop, Seasonal - Occasional Use (2018; not approved) | 149.9 | 9.55 $/kWh; read as cents it would be ordinary |
 | [66d0b734…](https://apps.openei.org/USURDB/rate/view/66d0b7349a60806216040740) | Southern California Edison, TOU-D-PRIME-CPP (2024) | 4.1 | off-peak periods 0.24-0.26 $/kWh, the 4-9 pm periods 1.19-1.41 $/kWh. These may be the critical-peak event prices, which apply only on event days; then the numbers are real and the flag comes from the median-of-periods measure |
 | [6619ad0f…](https://apps.openei.org/USURDB/rate/view/6619ad0f37e2699412070e91) | Portland General Electric, Schedule 7 (2022) | 196.5 | rate 7.522 plus adjustments 14.17325 = 21.7 $/kWh; read as cents per kWh (21.7 cents) it would be ordinary |
 | [66d0b313…](https://apps.openei.org/USURDB/rate/view/66d0b3138f7ae1a1ba001ff8) | Southern California Edison, TOU-D-5-8PM-CPP (2024) | 5.1 | as TOU-D-PRIME-CPP: 5-8 pm periods 1.36-1.55 $/kWh |
 
-On these pages alone, eight of the ten look like entry errors (three cents typed as dollars, three dropped or
-misplaced decimals in the whole price, one in one block, one in the adjustment) and two look like critical-peak
-prices. If the sources bear this out, P3 missed because the test was badly designed rather than because the
-outliers are real:
+On these pages alone, eight of the ten look like entry errors and two look like critical-peak prices. That is a
+hypothesis. The hand check is what the sources say.
 
-- A cents-as-dollars error lands at 100 times the true price, and the true price is not the peer median. Portland
-  General Electric's record is 197x its peers because, read as cents, its price (0.217 $/kWh) is twice its peers'
-  median (0.110); Met-Ed's is 56x. They fall outside [70, 140).
-- An error in one block or in the adjustment moves only part of the price, so Fort Collins (one block of six) and
-  Denton (adjustment) sit at 5-6x, inside [4, 7), the bin P3 treated as "genuine spread".
-- Many [4, 7) flags are clusters of one utility's records that may share one cause (Denton 7, SCE 6, Pepco 4),
-  so the bins may count one cause several times.
+## Hand check (H1): scored 2026-10-18, threshold not reached
 
-This is a hypothesis for the hand check, not a finding.
+`hand_sources.py` 0.1.0 (job urdb-sources-v1, sealed container, 2026-10-18 09:13Z) tried each record's cited source
+directly and as Wayback Machine copies, saved every document and wrote out every passage containing the URDB value
+or the rate's name: [results/2026-10-18/sources.md](../results/2026-10-18/sources.md) (every attempt, every
+passage, unedited) and [sources.json](../results/2026-10-18/sources.json). The scores below apply
+[values-h1-protocol.md](values-h1-protocol.md) as written. Where the letter of two rules pulls apart, the stricter
+one is used and the other reading is stated.
 
-## Hand check (H1)
+| record | source read | what the source states | score |
+|---|---|---|---|
+| Clark Electric Coop, Rate 79 (2007) | none: Wayback copies of the cited tariff sheet for 2008, 2012 and 2014 all return 404 | | undecidable |
+| Tri-County Electric Coop (OK), Residential SPS (effective 2014-01-24) | the cited rules-and-rates PDF, Wayback copy of 2013-09-03 (the 2014 and 2015 requests both resolve to it); the edition is marked "Approved: September 28, 2012, Effective: September 28, 2012" | Residential Service, Rates 20 and 21 (areas served under the Southwestern Public Service purchase power agreement, "SPS PPA"): Energy Charge per kWh **$0.065**; service availability charge $20.00 single-phase | **undecidable** by the period rule: the document is from a visibly different period (2012 edition against a 2014 record), states a different value, in the same units. By the 4x rule alone it would be an error (0.728 is 11 times 0.065, and the co-op's 2026 price is 0.1095). No 2014 edition is archived at the cited URL |
+| City of Fort Collins, Residential Schedule R (2015) | the cited rates page, Wayback copies of 2015-05-03 and 2015-12-28 | the page states no charge; it links to a "2015 Residential Rates Brochure (PDF 99KB)" and to Chapter 26 of the municipal code | undecidable (source does not state the charge; the brochure was not fetched) |
+| City of Brewster (MN), Rural (2012) | none: URDB names only "ISU Archives" | | undecidable (as the protocol said in advance) |
+| Denton County Electric Coop (CoServ), Summer Savings (2024) | CoServ's residential rates page, Wayback copy of 2024-07-18 (also 2024-11-07 and 2025-01-13) | Summer Savings: off-peak **$0.090705**, on-peak **$0.214317** per kWh, the same base prices as the URDB record to the sixth decimal; "PLUS/MINUS the PCRF - $0.005 PLUS the SCRF + $0.0054" in July 2024, that is **+$0.0004 per kWh** for the two factors together (June 2024: +$0.0104; November 2024: -$0.0021; January 2025: -$0.0051, with the SCRF at $0.0049) | **error**: the flagged part is the adjustment (protocol: scored on that part); URDB enters the same two factors as 0.49 $/kWh, more than 4 times the source in the flagged direction (about 50 to 1,000 times, depending on the month). 0.49 is the SCRF of 0.49 cents, or the January 2025 SCRF of $0.0049 with the decimal moved two places |
+| Metropolitan Edison (PA), Residential TOU (2014) | none: the cited FirstEnergy tariff PDF returns 404 both live and in the 2014 Wayback copy | | undecidable |
+| Umatilla Electric Coop, Seasonal - Occasional Use (2018) | the 2018 rate-schedule PDF, Wayback copy of 2019-09-23: 1,048,576 bytes arrived, the PDF has no end-of-file marker and pypdf extracted no text (the transfer was cut off); the other two requests were refused by the archive | | undecidable (source could not be read) |
+| Southern California Edison, TOU-D-PRIME-CPP (2024) | none: library.sce.com no longer resolves, and the archive refused both Wayback requests | | undecidable |
+| Portland General Electric, Schedule 7 (effective 2022) | the cited Sched_007.pdf as served today: Advice No. 23-40, issued 2023-12-19, effective 2024-01-01; both Wayback requests for 2022 and 2023 copies were refused | default plan: Transmission and Related Services **0.678 ¢ per kWh**, Distribution **6.844 ¢ per kWh**, Energy **8.814 ¢ per kWh** (16.3 cents in all) | **undecidable** by the period rule: a 2024 edition against a 2022 record, with different values. The units differ (cents in the schedule, dollars in URDB), and URDB's 7.522 plus 14.173 in adjustments read like cents, but the 2022 figures themselves were not read |
+| Southern California Edison, TOU-D-5-8PM-CPP (2024) | none (as above) | | undecidable |
 
-Not scored yet. Rules: [values-h1-protocol.md](values-h1-protocol.md). H1 holds if at least 5 of the 10 are
-errors by those rules.
+**Score: error 1, real 0, undecidable 9. H1 (at least 5 of 10 errors) is not held.** Under the 4x rule applied
+without regard to period, Tri-County and Portland General would also be errors (3 errors, 0 real, 7 undecidable);
+H1 would still not be held. No record was scored real under either reading.
+
+What this does and does not show:
+
+- The hand check failed on access, not on content. Seven of the ten cited sources could not be fetched or read at
+  all (four hosts gone or 404 live and in the archive, three Wayback requests refused, one transfer cut off), and
+  two more could only be read in an edition from a different year. That is itself a finding about URDB's
+  sources: for records from 2007-2018 the cited document is often gone.
+- The one record read against a source from its own period (Denton, 2024) is an error, and a specific one: the
+  record's base prices match the utility's page exactly, and a 0.49-cent factor is entered as 0.49 dollars. The
+  other six flagged Denton 2024 records sit at the same 4.7-5.3x and were not read.
+- The pre-registered reading of P3 stands, since H1 did not overturn it. Nothing in this run shows that the
+  flagged outliers are real either.
+
+### Second fetching round (hand_sources 0.1.1, job urdb-sources-v2): stated before it runs
+
+Rules unchanged. The fetcher changes in three ways: it retries a URL up to three times with a pause when the
+archive refuses the connection or returns 429 or 503; it re-fetches a PDF that arrives without an end-of-file
+marker and records it as truncated if it still has none; and each record gets extra candidate URLs from its own
+period (archived copies of the utility's rate page, tariff index or brochure, listed in the code). Clark, Brewster
+and the SCE records may still come back empty. A record is scored by the same table above once a source from its
+period is read; records that stay unread stay undecidable. H1's threshold is still 5 of 10.
 
 ## Other things seen in the flag list (not pre-registered, not checked)
 
 - Two of the largest fixed-charge flags are non-residential schedules filed as residential: Baltimore Gas &
   Electric's Schedule T ($2,400/month) and Avista's Schedule 22 "Residential and Farm Large General Service"
-  ($490-900/month, 21 records). The charges may be right; the sector may not.
+  ($490-900/month, 21 records). The charges may be right; the sector may not. (`sector_names.py` now counts these;
+  its first run is pre-registered in [sectors-preregistration.md](sectors-preregistration.md).)
 - Some ENERGY_LOW flags are riders filed as rates (Harbor Springs' "Energy Optimization Plan Surcharge", a KCP&L
   time-of-use adjustment rider at 0.0008 $/kWh) or off-peak water-heating rates, which are cheap for real.
 - At three small utilities (City of Pratt KS, Riverland Energy Coop, City of Ceylon MN) records at about
@@ -129,14 +162,16 @@ errors by those rules.
   residential records are not checked.
 - Energy level reads only the first tier of each period. A rate whose first tier is a small block with an
   unusual price can be flagged without an error.
-- Ten hand checks give a rough hit rate, not a measured one.
+- Ten hand checks give a rough hit rate, not a measured one; one scored record gives none.
 - Nothing here has been corrected in URDB. Check the utility's tariff sheet before correcting anything.
 
 ## Files
 
 `value_flags.py` (0.1.0), `test_value_flags.py`; outputs in `results/2026-10-16/value_flags.{md,json,csv}`
-(one row per flag, with its URDB link). `hand_sources.py` (0.1.0) fetches the sampled records' sources for H1.
+(one row per flag, with its URDB link). `hand_sources.py` (0.1.1; 0.1.0 produced the first round) fetches the
+sampled records' sources for H1; the first round's output is in `results/2026-10-18/sources.{md,json}`.
 
     python value_flags.py --data-dir=DATA --out-dir=out
+    pip install pypdf && python hand_sources.py --data-dir=sources --out-dir=sources-out
 
 `DATA` holds `usurdb.json.gz`; `value_flags.py` imports `urdb_audit.py` from the same folder.

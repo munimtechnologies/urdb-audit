@@ -22,11 +22,11 @@ The tools:
   household and compares the result with what EIA-861 says those households paid. See [docs/price.md](docs/price.md).
 - `value_flags.py` (0.1.0, results new in 0.5.0) compares every residential record's energy price and fixed charge
   with the same utility's other residential records. See [docs/values.md](docs/values.md).
-- `hand_sources.py` (0.1.0, new in 0.5.0) fetches the source documents behind sampled records, directly and from
-  the Wayback Machine, for scoring hand checks.
-- `bulk_csv.py` (0.2.0) compares the bulk CSV download with the JSON one; its second run is pre-registered in
-  [docs/bulk-csv-v2-preregistration.md](docs/bulk-csv-v2-preregistration.md).
-- `sector_names.py` (0.1.0, new) finds records whose own name disagrees with their sector, such as Residential
+- `hand_sources.py` (0.1.1) fetches the source documents behind sampled records, directly and from
+  the Wayback Machine, for scoring hand checks; the first round's output is in `results/2026-10-18/sources.md`.
+- `bulk_csv.py` (0.2.0) compares the bulk CSV download with the JSON one. Its second run (0.5.1) is scored in
+  [docs/pending.md](docs/pending.md): the CSV is exactly the approved set.
+- `sector_names.py` (0.1.0) finds records whose own name disagrees with their sector, such as Residential
   records named "Industrial ..." or "General Service ...", and Commercial or Industrial records named
   "Residential". Its first run is pre-registered in
   [docs/sectors-preregistration.md](docs/sectors-preregistration.md).
@@ -36,7 +36,7 @@ The tools:
 Full write-up: [docs/values.md](docs/values.md); pre-registration: [docs/values-preregistration.md](docs/values-preregistration.md);
 hand-check rules: [docs/values-h1-protocol.md](docs/values-h1-protocol.md). Outputs:
 [results/2026-10-16/value_flags.md](results/2026-10-16/value_flags.md), [value_flags.csv](results/2026-10-16/value_flags.csv)
-(one row per flag, with its URDB link).
+(one row per flag, with its URDB link); hand-check sources: [results/2026-10-18/sources.md](results/2026-10-18/sources.md).
 
 - Of 14,707 residential records with an EIA id, 11,292 energy prices and 10,394 fixed charges had at least three
   peers at the same utility. **265 records at 99 utilities are 4x or more away from their peers** (58 energy high,
@@ -46,9 +46,12 @@ hand-check rules: [docs/values-h1-protocol.md](docs/values-h1-protocol.md). Outp
 - **The pre-registered decimal-shift test missed**: 33 high energy flags sit at 4-7x and only 12 at 7-14x.
   Recent records (2020+) are flagged as often as old ones (0.85% vs 0.60%). 3 of 6 predictions held; all 4
   consistency checks passed.
-- Read on their URDB pages, eight of the ten randomly sampled high-energy records look like entry errors (cents
-  typed as dollars, dropped zeros, a 0.49 $/kWh adjustment) and two like critical-peak prices. That reading is
-  not the hand check: the sources are being fetched, and the rules for scoring them were published first.
+- **The hand check of ten sampled flags did not reach its threshold (0.5.1).** By rules published before any
+  source was read: 1 error, 0 real, 9 undecidable. Seven of the ten cited sources could not be fetched or read
+  (hosts gone, archive refusals, one transfer cut off) and two could only be read in an edition from another year.
+  The one record read against its own period, CoServ's 2024 Summer Savings rate, matches the utility's archived page
+  to the sixth decimal in its base prices and enters a 0.49-cent recovery factor as 0.49 dollars per kWh. A second
+  fetching round with retries and more archived URLs is stated in docs/values.md before it runs.
 
 ## Price (bulk file read 2026-10-16, EIA-861 2025)
 
@@ -90,9 +93,10 @@ Full write-up: [docs/freshness.md](docs/freshness.md). Outputs: [results/2026-10
 - All 4 consistency checks and all 8 predictions written before the run held. An old effective date is a reason
   to look, not proof that a tariff changed. No utility has been checked against its tariff sheets.
 
-## Review queue (same bulk file)
+## Review queue and the two bulk files (same bulk file; CSV fetched 2026-10-18)
 
-Full write-up: [docs/pending.md](docs/pending.md); pre-registration: [docs/pending-preregistration.md](docs/pending-preregistration.md).
+Full write-up: [docs/pending.md](docs/pending.md); pre-registrations: [docs/pending-preregistration.md](docs/pending-preregistration.md),
+[docs/bulk-csv-v2-preregistration.md](docs/bulk-csv-v2-preregistration.md).
 
 - **4,360 of 63,298 records (6.9%) have `approved = false`**, 62% of them commercial. The queue is an old backlog:
   the median record was last edited about 7.4 years before the file was read, 55.8% in 2015-2019, and only 8.9%
@@ -100,10 +104,13 @@ Full write-up: [docs/pending.md](docs/pending.md); pre-registration: [docs/pendi
 - **Approving all of it would close little of the gap.** The in-scope share with a 2025+ residential rate would go
   from 67.9% to at most 72.7% (73.8% with the Progress rates under 3046). Off OpenEI's list: 7.6% to 8.5%. The gap
   off the list is mostly rates never entered, not rates waiting for review.
-- **The bulk link says "Download All Approved Rates"**, but the json.gz holds those 4,360 unapproved records. Filter
-  on `approved` if you want approved rates only.
-- All 5 consistency checks passed; 4 of the 8 predictions held. The 4 misses (we expected a recent queue) are
-  written up as misses. Two waiting records were checked against their URDB pages and match the bulk file.
+- **Both bulk links say "Download All Approved Rates". The CSV is exactly that; the JSON file is not.** The CSV's
+  58,920 rows are the JSON file's 58,920 `approved = true` records, label for label (100%), and the 4,378 labels
+  only in the JSON file are its 4,360 unapproved records plus 18 with no flag. All 3 checks passed and all 4
+  predictions held (0.5.1). Filter the json.gz on `approved` if you want approved rates only.
+- All 5 consistency checks of the queue census passed; 4 of its 8 predictions held. The 4 misses (we expected a
+  recent queue) are written up as misses. Two waiting records were checked against their URDB pages and match the
+  bulk file.
 
 ## Structural audit (bulk file read 2026-10-15)
 
@@ -192,6 +199,7 @@ python pending.py --data-dir=DATA --utilities=out/utilities.csv --out-dir=pendin
 python urdb_price.py --data-dir=DATA --out-dir=price --as-of=2026-10-16
 python value_flags.py --data-dir=DATA --out-dir=values
 python sector_names.py --data-dir=DATA --out-dir=sectors
+python bulk_csv.py --data-dir=DATA --out-dir=bulk  # downloads usurdb.csv.gz too
 pip install pypdf                                  # hand_sources.py reads PDF tariffs
 python hand_sources.py --data-dir=sources --out-dir=sources-out
 ```
@@ -208,8 +216,9 @@ URDB pages), `flags.csv` (one row per rate and check), `schema_profile.json` and
 file when it's installed. The 2026-10-15 audit came from a sealed container run
 (python:3.12, ijson 3.3.0; unit tests passed first, then the audit took 34 s). The 2026-10-16 freshness census
 came from the same kind of run (23 unit tests passed, then 31 s), and so did the review-queue census (9 unit tests
-passed, then 21 s), the price check (32 unit tests passed, then 18 s) and the value check (24 tests run, one
-failing on a bug in a test helper that was fixed before publication; see docs/values.md, check C2).
+passed, then 21 s), the price check (32 unit tests passed, then 18 s), the value check (24 tests run, one
+failing on a bug in a test helper that was fixed before publication; see docs/values.md, check C2), the bulk-file
+comparison (7 tests passed, then 9 s) and the first hand-check fetching round (8 tests passed, then 18 s).
 
 ## Licence
 
