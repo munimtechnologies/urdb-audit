@@ -11,15 +11,40 @@ period index in a 12 x 24 weekday or weekend schedule. That index selects a peri
 the schedule points at a period that doesn't exist, or a tier can never be reached, a
 calculator has to fail or guess.
 
-Four tools:
+The tools:
 
 - `urdb_audit.py` (0.1.2) checks the structure of every rate in the bulk download.
 - `freshness.py` (0.2.0) measures how current URDB's residential rates are, weighted by the
   households each utility serves (EIA-861). See [docs/freshness.md](docs/freshness.md).
 - `pending.py` (0.1.0) counts URDB's unapproved records and how much of the freshness gap they
   explain. See [docs/pending.md](docs/pending.md).
-- `urdb_price.py` (0.2.0, new in 0.4.0) bills each utility's standard residential tariff for its average
+- `urdb_price.py` (0.2.0) bills each utility's standard residential tariff for its average
   household and compares the result with what EIA-861 says those households paid. See [docs/price.md](docs/price.md).
+- `value_flags.py` (0.1.0, results new in 0.5.0) compares every residential record's energy price and fixed charge
+  with the same utility's other residential records. See [docs/values.md](docs/values.md).
+- `hand_sources.py` (0.1.0, new in 0.5.0) fetches the source documents behind sampled records, directly and from
+  the Wayback Machine, for scoring hand checks.
+- `bulk_csv.py` (0.2.0) compares the bulk CSV download with the JSON one; its second run is pre-registered in
+  [docs/bulk-csv-v2-preregistration.md](docs/bulk-csv-v2-preregistration.md).
+
+## Values (bulk file read 2026-10-16)
+
+Full write-up: [docs/values.md](docs/values.md); pre-registration: [docs/values-preregistration.md](docs/values-preregistration.md);
+hand-check rules: [docs/values-h1-protocol.md](docs/values-h1-protocol.md). Outputs:
+[results/2026-10-16/value_flags.md](results/2026-10-16/value_flags.md), [value_flags.csv](results/2026-10-16/value_flags.csv)
+(one row per flag, with its URDB link).
+
+- Of 14,707 residential records with an EIA id, 11,292 energy prices and 10,394 fixed charges had at least three
+  peers at the same utility. **265 records at 99 utilities are 4x or more away from their peers** (58 energy high,
+  71 energy low, 136 fixed high); 235 of them are approved records.
+- **The check finds the three entry errors the price check found by hand** (Elmhurst Mutual, Tri-County OK,
+  Mississippi Power R-60), each at about 8-10x.
+- **The pre-registered decimal-shift test missed**: 33 high energy flags sit at 4-7x and only 12 at 7-14x.
+  Recent records (2020+) are flagged as often as old ones (0.85% vs 0.60%). 3 of 6 predictions held; all 4
+  consistency checks passed.
+- Read on their URDB pages, eight of the ten randomly sampled high-energy records look like entry errors (cents
+  typed as dollars, dropped zeros, a 0.49 $/kWh adjustment) and two like critical-peak prices. That reading is
+  not the hand check: the sources are being fetched, and the rules for scoring them were published first.
 
 ## Price (bulk file read 2026-10-16, EIA-861 2025)
 
@@ -155,16 +180,21 @@ charge at all.
 python urdb_audit.py --out-dir=out                 # downloads usurdb.json.gz
 python urdb_audit.py --input=usurdb.json.gz --out-dir=out --as-of=2026-10-15
 python -m unittest -v test_urdb_audit test_urdb_audit_wording test_freshness test_pending test_urdb_price
+python -m unittest -v test_value_flags test_hand_sources test_bulk_csv
 
 pip install ijson openpyxl                         # freshness.py reads the EIA-861 workbooks
 python freshness.py --data-dir=DATA --out-dir=out --as-of=2026-10-16
 python pending.py --data-dir=DATA --utilities=out/utilities.csv --out-dir=pending --as-of=2026-10-16
 python urdb_price.py --data-dir=DATA --out-dir=price --as-of=2026-10-16
+python value_flags.py --data-dir=DATA --out-dir=values
+pip install pypdf                                  # hand_sources.py reads PDF tariffs
+python hand_sources.py --data-dir=sources --out-dir=sources-out
 ```
 
-`DATA` for `freshness.py`, `pending.py` and `urdb_price.py` holds `usurdb.json.gz` and EIA's `f8612025.zip`.
-`listed_utilities.csv` is OpenEI's list of annually updated utilities, copied from the wiki on 2026-10-16.
-`urdb_price.py` imports `urdb_audit.py` and `freshness.py` from the same folder.
+`DATA` for `freshness.py`, `pending.py`, `urdb_price.py` and `value_flags.py` holds `usurdb.json.gz` and EIA's
+`f8612025.zip`. `listed_utilities.csv` is OpenEI's list of annually updated utilities, copied from the wiki on
+2026-10-16. `urdb_price.py` imports `urdb_audit.py` and `freshness.py` from the same folder; `value_flags.py`
+imports `urdb_audit.py`.
 
 Audit outputs: `audit.md` and `audit.json` (counts per check, for all rates and for current ones,
 by sector, the utilities with the most current rates in error, examples linked to their
@@ -173,7 +203,8 @@ URDB pages), `flags.csv` (one row per rate and check), `schema_profile.json` and
 file when it's installed. The 2026-10-15 audit came from a sealed container run
 (python:3.12, ijson 3.3.0; unit tests passed first, then the audit took 34 s). The 2026-10-16 freshness census
 came from the same kind of run (23 unit tests passed, then 31 s), and so did the review-queue census (9 unit tests
-passed, then 21 s) and the price check (32 unit tests passed, then 18 s).
+passed, then 21 s), the price check (32 unit tests passed, then 18 s) and the value check (24 tests run, one
+failing on a bug in a test helper that was fixed before publication; see docs/values.md, check C2).
 
 ## Licence
 

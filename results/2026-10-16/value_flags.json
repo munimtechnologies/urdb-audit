@@ -1,0 +1,87 @@
+{
+ "tool": "urdb-values 0.1.0",
+ "source": "usurdb.json.gz",
+ "records": 63298,
+ "residential_records": 14707,
+ "utilities": 2668,
+ "factor": 4.0,
+ "min_peers": 3,
+ "fixed_gap": 20.0,
+ "checked": {
+  "energy": 11292,
+  "fixed": 10394
+ },
+ "flags": {
+  "ENERGY_HIGH": 58,
+  "ENERGY_LOW": 71,
+  "FIXED_HIGH": 136
+ },
+ "flagged_utilities": 99,
+ "flagged_approved": 235,
+ "energy_high_ratio_bins": {
+  "4-7": 33,
+  "7-14": 12,
+  "14-70": 6,
+  "70-140": 5,
+  "140+": 2
+ },
+ "signatures": {
+  "ENERGY_HIGH": {
+   "none": 41,
+   "x100": 5,
+   "x10": 12
+  },
+  "ENERGY_LOW": {
+   "none": 45,
+   "x10": 21,
+   "x100": 5
+  },
+  "FIXED_HIGH": {
+   "none": 93,
+   "per day": 4,
+   "x10": 39
+  }
+ },
+ "energy_high_by_created": {
+  "before 2015": {
+   "checked": 4364,
+   "energy_high": 26,
+   "rate": 0.005957836846929423
+  },
+  "2015-2019": {
+   "checked": 3999,
+   "energy_high": 7,
+   "rate": 0.0017504376094023505
+  },
+  "2020+": {
+   "checked": 2929,
+   "energy_high": 25,
+   "rate": 0.008535336292249915
+  },
+  "unknown": {
+   "checked": 0,
+   "energy_high": 0,
+   "rate": null
+  }
+ },
+ "fixed_units": {
+  "checked": 10394,
+  "checked_per_day": 369,
+  "share_per_day_checked": 0.035501250721570135,
+  "flagged": 136,
+  "flagged_per_day": 9,
+  "share_per_day_flagged": 0.0661764705882353
+ },
+ "sample": [
+  "539fb469ec4f024bc1dbe953",
+  "539f6a63ec4f024411ec8f0f",
+  "566885545457a3aa10b1cdd4",
+  "539f71a3ec4f024411ece829",
+  "66a4067df593cbf4c40cf3c2",
+  "539f6dadec4f024411ecb935",
+  "5b6cb5e35457a37143571c6d",
+  "66d0b7349a60806216040740",
+  "6619ad0f37e2699412070e91",
+  "66d0b3138f7ae1a1ba001ff8"
+ ]
+}
