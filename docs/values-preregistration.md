@@ -61,3 +61,17 @@ P3 true and H1 true: a within-utility check finds URDB entry errors at a useful 
 decimals, and the flag list is worth sending to OpenEI (as part of the held note, after a human check). P3 false:
 high outliers are mostly genuine spread, and the check is a review queue, not an error finder. Either way the
 flag list is published with the counts.
+
+## Amendment 2026-10-18 (~01:00Z, written before urdb-values-v1 ran; the job was still queued)
+
+The test run before publishing (2026-10-17) found a bug in one test, not in value_flags.py: the helper that
+builds a test record formatted the utility name with `"U%d" % eid`, which raises a TypeError when the test passes
+no EIA id (`test_non_residential_and_missing_id_skipped`). The other 23 of 24 tests passed. The fixed test file
+(`"U%s" % eid`) is committed with value_flags.py. value_flags.py, the thresholds, the data and the predictions are
+unchanged.
+
+The queued job urdb-values-v1 still runs the old test file, so its run-01 will show that one error. Re-queuing
+the job would only move it to the back of a shared compute queue. C2 is therefore read as follows, decided now and
+before any output exists: **C2 passes if run-01 shows 24 tests run with exactly one error, in
+`test_non_residential_and_missing_id_skipped`, raised in the test helper `rate()`, and no other failure or error;
+and the fixed test file passes in full before value_flags.py is published.** Any other failure fails C2.
