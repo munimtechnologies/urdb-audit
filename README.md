@@ -26,10 +26,27 @@ The tools:
   the Wayback Machine, for scoring hand checks; the first round's output is in `results/2026-10-18/sources.md`.
 - `bulk_csv.py` (0.2.0) compares the bulk CSV download with the JSON one. Its second run (0.5.1) is scored in
   [docs/pending.md](docs/pending.md): the CSV is exactly the approved set.
-- `sector_names.py` (0.1.0) finds records whose own name disagrees with their sector, such as Residential
-  records named "Industrial ..." or "General Service ...", and Commercial or Industrial records named
-  "Residential". Its first run is pre-registered in
-  [docs/sectors-preregistration.md](docs/sectors-preregistration.md).
+- `sector_names.py` (0.1.0, results new in 0.6.0) finds records whose own name disagrees with their sector, such as
+  Residential records named "General Service ..." or "Commercial ...", and Commercial or Industrial records named
+  "Residential". See [docs/sectors.md](docs/sectors.md).
+
+## Sectors (bulk file read 2026-10-16)
+
+Full write-up: [docs/sectors.md](docs/sectors.md); pre-registration: [docs/sectors-preregistration.md](docs/sectors-preregistration.md).
+Outputs: [results/2026-10-16/sector_names.md](results/2026-10-16/sector_names.md),
+[sector_names.csv](results/2026-10-16/sector_names.csv) (one row per flag, with its URDB link).
+
+- **250 of 14,707 Residential records (1.7%) at 118 utilities are named as something else**: general service 152,
+  irrigation 39, commercial 24, GS 17, pumping 10, government 4, industrial 3. 97% are approved. They carry a demand
+  charge five times as often as other Residential records (22.8% vs 4.6%).
+- **It is an old-entry problem**: 2.7% of Residential records created before 2015 are flagged, 0.4% of those
+  created since 2020.
+- **397 Commercial or Industrial records (0.9%) are named as residential**, at 91 utilities.
+- All 4 checks passed; 5 of 6 predictions held (the flags are spread across more utilities than predicted). On their
+  URDB pages, 9 of 10 sampled flagged Residential records contradict their sector and 1 is a co-op general-service
+  rate that homes take; 9 of 10 sampled Commercial records named residential are for dwellings, though 5 of those
+  are Con Edison multiple-dwelling building classifications, which may be filed as Commercial on purpose. Both hand
+  checks held by the rules published first; for most pages only the name speaks, and docs/sectors.md says so.
 
 ## Values (bulk file read 2026-10-16)
 
@@ -218,7 +235,8 @@ file when it's installed. The 2026-10-15 audit came from a sealed container run
 came from the same kind of run (23 unit tests passed, then 31 s), and so did the review-queue census (9 unit tests
 passed, then 21 s), the price check (32 unit tests passed, then 18 s), the value check (24 tests run, one
 failing on a bug in a test helper that was fixed before publication; see docs/values.md, check C2), the bulk-file
-comparison (7 tests passed, then 9 s) and the first hand-check fetching round (8 tests passed, then 18 s).
+comparison (7 tests passed, then 9 s), the first hand-check fetching round (8 tests passed, then 18 s) and the
+sector check (12 tests passed, then 24 s).
 
 ## Licence
 

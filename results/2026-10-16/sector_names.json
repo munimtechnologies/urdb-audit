@@ -1,0 +1,199 @@
+{
+ "tool": "urdb-sectors 0.1.0",
+ "source": "usurdb.json.gz",
+ "records": 63298,
+ "sectors": {
+  "Commercial": 30693,
+  "Residential": 14707,
+  "Industrial": 11497,
+  "Lighting": 6380,
+  "(none)": 21
+ },
+ "residential_with_eiaid": 14707,
+ "name_words_by_sector": {
+  "Commercial": {
+   "records": 30693,
+   "res_only": 391,
+   "nonres_only": 21362,
+   "both": 94,
+   "neither": 8846
+  },
+  "Residential": {
+   "records": 14707,
+   "res_only": 12485,
+   "nonres_only": 250,
+   "both": 307,
+   "neither": 1665
+  },
+  "Industrial": {
+   "records": 11497,
+   "res_only": 6,
+   "nonres_only": 8193,
+   "both": 1,
+   "neither": 3297
+  },
+  "Lighting": {
+   "records": 6380,
+   "res_only": 30,
+   "nonres_only": 5347,
+   "both": 83,
+   "neither": 920
+  },
+  "(none)": {
+   "records": 21,
+   "res_only": 0,
+   "nonres_only": 4,
+   "both": 0,
+   "neither": 17
+  }
+ },
+ "flags": {
+  "RES_NAMED_NONRES": 250,
+  "NONRES_NAMED_RES": 397
+ },
+ "res_named_nonres": {
+  "records": 250,
+  "share_of_residential": 0.016998708098184538,
+  "approved": 243,
+  "share_approved": 0.972,
+  "utilities": 118,
+  "with_demand": 57,
+  "share_with_demand": 0.228,
+  "other_residential_share_with_demand": 0.04592930760185377,
+  "demand_min_50kw_or_more": 7,
+  "description_nonres_word": 93,
+  "description_res_word": 43,
+  "with_description": 161
+ },
+ "res_named_nonres_by_created": {
+  "before 2015": {
+   "residential": 7475,
+   "res_named_nonres": 201,
+   "rate": 0.02688963210702341
+  },
+  "2015-2019": {
+   "residential": 4262,
+   "res_named_nonres": 37,
+   "rate": 0.008681370248709526
+  },
+  "2020+": {
+   "residential": 2970,
+   "res_named_nonres": 12,
+   "rate": 0.00404040404040404
+  },
+  "unknown": {
+   "residential": 0,
+   "res_named_nonres": 0,
+   "rate": null
+  }
+ },
+ "top_utilities": [
+  {
+   "utility": "Sierra Pacific Power Co (Nevada)",
+   "eiaid": 17166,
+   "records": 13
+  },
+  {
+   "utility": "Cornhusker Public Power Dist",
+   "eiaid": 4373,
+   "records": 11
+  },
+  {
+   "utility": "Sumter Electric Coop, Inc",
+   "eiaid": 18304,
+   "records": 8
+  },
+  {
+   "utility": "PacifiCorp (Wyoming)",
+   "eiaid": 14354,
+   "records": 8
+  },
+  {
+   "utility": "Big Horn Rural Electric Co",
+   "eiaid": 1675,
+   "records": 6
+  },
+  {
+   "utility": "Orange & Rockland Utils Inc",
+   "eiaid": 14154,
+   "records": 6
+  },
+  {
+   "utility": "San Miguel Power Assn, Inc",
+   "eiaid": 16622,
+   "records": 5
+  },
+  {
+   "utility": "Harney Electric Coop, Inc (Nevada)",
+   "eiaid": 11589,
+   "records": 4
+  },
+  {
+   "utility": "Nodak Electric Coop Inc",
+   "eiaid": 12301,
+   "records": 4
+  },
+  {
+   "utility": "Cotton Electric Coop, Inc",
+   "eiaid": 4401,
+   "records": 4
+  }
+ ],
+ "top_utilities_share": 0.276,
+ "res_named_nonres_keywords": {
+  "general serv": 152,
+  "irrigat": 39,
+  "commercial": 24,
+  "gs": 17,
+  "power service": 12,
+  "pumping": 10,
+  "small power": 5,
+  "government": 4,
+  "industrial": 3,
+  "gs2": 3,
+  "non-res": 3,
+  "street light": 2,
+  "oil field": 1,
+  "area light": 1,
+  "gs1": 1,
+  "gs3": 1,
+  "nonres": 1,
+  "business": 1,
+  "public authorit": 1
+ },
+ "nonres_named_res": {
+  "records": 397,
+  "by_sector": {
+   "Commercial": 391,
+   "Industrial": 6
+  },
+  "share_of_commercial_industrial": 0.009409812751836928,
+  "approved": 392,
+  "utilities": 91
+ },
+ "rule_violations": 0,
+ "sample": [
+  "58a393eb5457a3627071d20a",
+  "53cec3d25257a31c7c503cf8",
+  "539f71a3ec4f024411ece7ed",
+  "539fb422ec4f024bc1dbe5cf",
+  "53c7f7d95257a3615c4c6fef",
+  "539f6cfaec4f024411ecb091",
+  "59023d315457a37968cd3b42",
+  "539fba7bec4f024bc1dc2e83",
+  "539fbdb6ec4f024c27d87ebf",
+  "681a518c4fe44610ca022238"
+ ],
+ "sample_nonres_named_res": [
+  "539fc204ec4f024c27d8ad21",
+  "59bc0e0f5457a3571242da68",
+  "539f71e9ec4f024411eceb89",
+  "5bb64a9d5457a37e1b68a12b",
+  "5cd2f0685457a3fe7154e9d1",
+  "63112cbb7ba4d524a82241da",
+  "539fb834ec4f024bc1dc1447",
+  "539fc909ec4f024d2f53ed3c",
+  "539f7161ec4f024411ece517",
+  "654543d2c23c3ff1e80338f4"
+ ]
+}
