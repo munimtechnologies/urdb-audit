@@ -26,6 +26,10 @@ The tools:
   the Wayback Machine, for scoring hand checks.
 - `bulk_csv.py` (0.2.0) compares the bulk CSV download with the JSON one; its second run is pre-registered in
   [docs/bulk-csv-v2-preregistration.md](docs/bulk-csv-v2-preregistration.md).
+- `sector_names.py` (0.1.0, new) finds records whose own name disagrees with their sector, such as Residential
+  records named "Industrial ..." or "General Service ...", and Commercial or Industrial records named
+  "Residential". Its first run is pre-registered in
+  [docs/sectors-preregistration.md](docs/sectors-preregistration.md).
 
 ## Values (bulk file read 2026-10-16)
 
@@ -180,21 +184,22 @@ charge at all.
 python urdb_audit.py --out-dir=out                 # downloads usurdb.json.gz
 python urdb_audit.py --input=usurdb.json.gz --out-dir=out --as-of=2026-10-15
 python -m unittest -v test_urdb_audit test_urdb_audit_wording test_freshness test_pending test_urdb_price
-python -m unittest -v test_value_flags test_hand_sources test_bulk_csv
+python -m unittest -v test_value_flags test_hand_sources test_bulk_csv test_sector_names
 
 pip install ijson openpyxl                         # freshness.py reads the EIA-861 workbooks
 python freshness.py --data-dir=DATA --out-dir=out --as-of=2026-10-16
 python pending.py --data-dir=DATA --utilities=out/utilities.csv --out-dir=pending --as-of=2026-10-16
 python urdb_price.py --data-dir=DATA --out-dir=price --as-of=2026-10-16
 python value_flags.py --data-dir=DATA --out-dir=values
+python sector_names.py --data-dir=DATA --out-dir=sectors
 pip install pypdf                                  # hand_sources.py reads PDF tariffs
 python hand_sources.py --data-dir=sources --out-dir=sources-out
 ```
 
-`DATA` for `freshness.py`, `pending.py`, `urdb_price.py` and `value_flags.py` holds `usurdb.json.gz` and EIA's
-`f8612025.zip`. `listed_utilities.csv` is OpenEI's list of annually updated utilities, copied from the wiki on
-2026-10-16. `urdb_price.py` imports `urdb_audit.py` and `freshness.py` from the same folder; `value_flags.py`
-imports `urdb_audit.py`.
+`DATA` for `freshness.py`, `pending.py`, `urdb_price.py`, `value_flags.py` and `sector_names.py` holds
+`usurdb.json.gz` and EIA's `f8612025.zip`. `listed_utilities.csv` is OpenEI's list of annually updated utilities,
+copied from the wiki on 2026-10-16. `urdb_price.py` imports `urdb_audit.py` and `freshness.py` from the same folder;
+`value_flags.py` and `sector_names.py` import `urdb_audit.py`.
 
 Audit outputs: `audit.md` and `audit.json` (counts per check, for all rates and for current ones,
 by sector, the utilities with the most current rates in error, examples linked to their
