@@ -23,7 +23,8 @@ The tools:
 - `value_flags.py` (0.1.0, results new in 0.5.0) compares every residential record's energy price and fixed charge
   with the same utility's other residential records. See [docs/values.md](docs/values.md).
 - `hand_sources.py` (0.1.1) fetches the source documents behind sampled records, directly and from
-  the Wayback Machine, for scoring hand checks; the first round's output is in `results/2026-10-18/sources.md`.
+  the Wayback Machine, for scoring hand checks; the two rounds' output is in `results/2026-10-18/sources.md` and
+  `sources-v2.md`.
 - `bulk_csv.py` (0.2.0) compares the bulk CSV download with the JSON one. Its second run (0.5.1) is scored in
   [docs/pending.md](docs/pending.md): the CSV is exactly the approved set.
 - `sector_names.py` (0.1.0, results new in 0.6.0) finds records whose own name disagrees with their sector, such as
@@ -53,7 +54,8 @@ Outputs: [results/2026-10-16/sector_names.md](results/2026-10-16/sector_names.md
 Full write-up: [docs/values.md](docs/values.md); pre-registration: [docs/values-preregistration.md](docs/values-preregistration.md);
 hand-check rules: [docs/values-h1-protocol.md](docs/values-h1-protocol.md). Outputs:
 [results/2026-10-16/value_flags.md](results/2026-10-16/value_flags.md), [value_flags.csv](results/2026-10-16/value_flags.csv)
-(one row per flag, with its URDB link); hand-check sources: [results/2026-10-18/sources.md](results/2026-10-18/sources.md).
+(one row per flag, with its URDB link); hand-check sources: [results/2026-10-18/sources.md](results/2026-10-18/sources.md)
+and [sources-v2.md](results/2026-10-18/sources-v2.md).
 
 - Of 14,707 residential records with an EIA id, 11,292 energy prices and 10,394 fixed charges had at least three
   peers at the same utility. **265 records at 99 utilities are 4x or more away from their peers** (58 energy high,
@@ -63,12 +65,13 @@ hand-check rules: [docs/values-h1-protocol.md](docs/values-h1-protocol.md). Outp
 - **The pre-registered decimal-shift test missed**: 33 high energy flags sit at 4-7x and only 12 at 7-14x.
   Recent records (2020+) are flagged as often as old ones (0.85% vs 0.60%). 3 of 6 predictions held; all 4
   consistency checks passed.
-- **The hand check of ten sampled flags did not reach its threshold (0.5.1).** By rules published before any
-  source was read: 1 error, 0 real, 9 undecidable. Seven of the ten cited sources could not be fetched or read
-  (hosts gone, archive refusals, one transfer cut off) and two could only be read in an edition from another year.
-  The one record read against its own period, CoServ's 2024 Summer Savings rate, matches the utility's archived page
-  to the sixth decimal in its base prices and enters a 0.49-cent recovery factor as 0.49 dollars per kWh. A second
-  fetching round with retries and more archived URLs is stated in docs/values.md before it runs.
+- **The hand check of ten sampled flags did not reach its threshold, after two fetching rounds (0.6.1).** By rules
+  published before any source was read: 2 errors, 0 real, 8 undecidable (5 needed). Both records that could be read
+  against a source from their own period are entry errors with one part off by 10x or 100x and the rest matching the
+  utility to the last decimal: CoServ's 2024 Summer Savings rate enters a 0.49-cent recovery factor as 0.49 dollars
+  per kWh, and Fort Collins' 2015 residential rate has 0.83 $/kWh for a block its own 2015 rates page gives as
+  $0.08300. For the other eight the cited source is gone: 404 live and in every archived year, an archived copy
+  stored cut off, no document named, or only another year's edition. H1 is closed.
 
 ## Price (bulk file read 2026-10-16, EIA-861 2025)
 
@@ -235,8 +238,8 @@ file when it's installed. The 2026-10-15 audit came from a sealed container run
 came from the same kind of run (23 unit tests passed, then 31 s), and so did the review-queue census (9 unit tests
 passed, then 21 s), the price check (32 unit tests passed, then 18 s), the value check (24 tests run, one
 failing on a bug in a test helper that was fixed before publication; see docs/values.md, check C2), the bulk-file
-comparison (7 tests passed, then 9 s), the first hand-check fetching round (8 tests passed, then 18 s) and the
-sector check (12 tests passed, then 24 s).
+comparison (7 tests passed, then 9 s), the first hand-check fetching round (8 tests passed, then 18 s), the
+sector check (12 tests passed, then 24 s) and the second fetching round (14 tests passed).
 
 ## Licence
 

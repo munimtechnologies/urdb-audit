@@ -16,3 +16,7 @@ Made by MV2 of Munim, Inc. with AI agents. CC BY 4.0.
   the rate's name. Nothing in it is a verdict; the scoring is in [`../../docs/values.md`](../../docs/values.md), by
   the rules in [`../../docs/values-h1-protocol.md`](../../docs/values-h1-protocol.md). The extracted page texts
   (nine files, up to 127,000 characters each) are not committed; the job writes them to `out/text/`.
+- `sources-v2.md`, `sources-v2.json`: the same for the second round, `hand_sources.py` 0.1.1 (job urdb-sources-v2:
+  retries, truncated-PDF detection, extra archived URLs from each record's period). It found one new period-matched
+  source (Fort Collins' 2015 electric rates page); H1 ends at 2 errors, 0 real, 8 undecidable, scored in
+  [`../../docs/values.md`](../../docs/values.md). Page texts again not committed.
